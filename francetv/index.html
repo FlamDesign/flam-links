@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>france.tv × Flicks · AdPause Shop & Short Ads (concept)</title>
+<title>france.tv × Flicks · AdPause Shop et Short Ads (concept)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,10 +19,10 @@ img{display:block}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px;background:radial-gradient(1200px 700px at 70% 40%,#1b1320 0%,#060607 60%)}
 #side{width:330px;flex:none;align-self:center}
 #side .brandline{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#d9d9de}
-#side h1{font-size:34px;line-height:1.08;margin:14px 0 10px;font-weight:800;letter-spacing:-.4px}
+#side h1{font-size:32px;line-height:1.1;margin:14px 0 22px;font-weight:800;letter-spacing:-.4px}
 #side p{color:#a8a8ae;font-size:15px;line-height:1.45;margin:0 0 18px}
 .flist{display:flex;flex-direction:column;gap:8px}
-.fitem{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:14px;background:#151517;border:1px solid #232327;transition:.2s}
+.fitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;background:#151517;border:1px solid #232327;transition:.2s}
 .fitem:hover{border-color:#47404d;background:#1a171c}
 .fitem.on{border-color:var(--purple);background:#1e1622}
 .fitem i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#2b2b30;display:grid;place-items:center;font-size:12px;font-weight:700}
@@ -334,11 +334,10 @@ body.mobile #runway .rhost{top:calc(max(8px,env(safe-area-inset-top)) + 46px)}
 <body>
 <div id="stage">
   <aside id="side">
-    <div class="brandline"><span class="logo sm">france<span class="dot"></span><span class="tv">tv</span></span><span style="color:#5d5d63">×</span><span>Flicks by Flam</span></div>
-    <h1>The pause screen and the Shorts feed, now shoppable inside the video.</h1>
-    <p>Zero latency interactive videos running in FranceTV Publicité's new AdPause Shop and Short Ads placements in the france.tv app. Tap a look, a colour or a shade and the video switches instantly.</p>
+    <div class="brandline"><span class="logo sm">france<span class="dot"></span><span class="tv">tv</span></span><span style="color:#5d5d63">×</span><span>Flicks</span></div>
+    <h1>La pause et les Shorts deviennent shoppables, dans la vidéo.</h1>
     <div class="flist" id="flist"></div>
-    <div class="concept"><b>Concept by Flam.</b> Not the live france.tv app. Advertisers are real; programmes, shorts, ratings and counts are invented.</div>
+    <div class="concept">Concept par Flam</div>
   </aside>
   <div id="deviceWrap"><div id="device"><div id="screen">
     <div class="sbar"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8 .5 10.4 10.4 0 0 0 .6 3.5l1.2 1.2A8.7 8.7 0 0 1 8 2.2zm0 3.4c1.5 0 2.8.6 3.8 1.5L13 5.9a7.3 7.3 0 0 0-10 0l1.2 1.2c1-.9 2.3-1.5 3.8-1.5zM8 9a2 2 0 0 0-1.4.6L8 11l1.4-1.4A2 2 0 0 0 8 9z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><rect x="25" y="4.5" width="1.5" height="4" rx=".7" fill="#fff" opacity=".5"/></svg></span></div>
@@ -396,7 +395,7 @@ body.mobile #runway .rhost{top:calc(max(8px,env(safe-area-inset-top)) + 46px)}
   </div></div></div>
 </div>
 <button id="fmtBtn" onclick="openFmt()">Formats <em id="fmtCount">5</em></button>
-<div id="sheetFmt" onclick="if(event.target===this)closeFmt()"><div class="in"><h3>Flicks in the france.tv app</h3><div class="sub">Concept by Flam. Not the live app. Tap a placement to jump to it.</div><div class="flist" id="flist2"></div></div></div>
+<div id="sheetFmt" onclick="if(event.target===this)closeFmt()"><div class="in"><h3>Les Flicks sur france.tv</h3><div class="sub">Concept par Flam</div><div class="flist" id="flist2"></div></div></div>
 
 <script>
 "use strict";
@@ -496,7 +495,7 @@ function mount(host){
   s.timer = setTimeout(() => {
     if(s.ready || s.error || !s.mounted) return;
     host.querySelector(".fstate")?.classList.add("hide");
-    if(!host.querySelector(".fwarn")) host.insertAdjacentHTML("beforeend", `<span class="fwarn">No ready signal from this Flick yet</span>`);
+    if(!host.querySelector(".fwarn")) host.insertAdjacentHTML("beforeend", `<span class="fwarn">Le Flick ne répond pas encore</span>`);
     console.warn("[flicks] no ready signal from", s.key, f.src || f.url);
   }, 10000);
 }
@@ -521,7 +520,7 @@ window.addEventListener("message", e => {
   else if(m.type === "error"){
     s.error = true; clearTimeout(s.timer); console.error("[flicks] render error", s.key, m.msg);
     const st = host.querySelector(".fstate"); st.className = "fstate err";
-    st.innerHTML = `<div><b>Flick failed to load</b><br>${esc(m.msg)}</div>`;
+    st.innerHTML = `<div><b>Le Flick n'a pas pu se charger</b><br>${esc(m.msg)}</div>`;
   }
   else if(m.type === "cta"){
     const real = /^https?:\/\//.test(m.url||"") && !/\$\{/.test(m.url) ? m.url : "";
@@ -789,11 +788,11 @@ function go(v, idx){
   markFmt();
 }
 const FORMATS = [
-  { n:"AdPause Shop · Zara", d:"Pause the episode in full screen: the multi-product Flick takes the pause screen. Switch jacket and trousers, then shop.", run(){ openAdPause("zara"); } },
-  { n:"AdPause Shop · L'Oréal Paris", d:"Same pause screen, beauty brand: switch the eye look inside the video.", run(){ openAdPause("loreal"); } },
-  { n:"Short Ads · Zara", d:"The multi-product Flick in the Shorts feed, with a Zara slider skin and shoppable thumbnails.", run(){ openShort(1); } },
-  { n:"Short Ads · L'Oréal Paris", d:"Hair colour Flick in the feed, with a branded poll and a slider skin.", run(){ openShort(3); } },
-  { n:"Short Ads · Zara runway", d:"Paris runway reel with shoppable thumbnails that open the runway Flick: 12 tops, 10 dresses.", run(){ openShort(5); } }
+  { n:"AdPause Shop · Zara", run(){ openAdPause("zara"); } },
+  { n:"AdPause Shop · L'Oréal Paris", run(){ openAdPause("loreal"); } },
+  { n:"Short Ads · Zara", run(){ openShort(1); } },
+  { n:"Short Ads · L'Oréal Paris", run(){ openShort(3); } },
+  { n:"Short Ads · Défilé Zara", run(){ openShort(5); } }
 ];
 function openAdPause(which){
   if(view !== "prog") go("prog");
@@ -806,7 +805,7 @@ function openShort(i){
   if(view !== "shorts") go("shorts", i); else scrollToShort(i, true);
 }
 function fmtList(target){
-  target.innerHTML = FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b><span>${f.d}</span></div></button>`).join("");
+  target.innerHTML = FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b></div></button>`).join("");
 }
 function runFmt(i){ closeFmt(); FORMATS[i].run(); }
 function markFmt(){
