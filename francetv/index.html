@@ -278,6 +278,7 @@ body.mobile .band{bottom:calc(16px + env(safe-area-inset-bottom))}
 .band .bi{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)}
 .band .bi img{width:40px;height:52px;border-radius:7px;object-fit:cover;object-position:50% 20%}
 .band .bi .n{font-size:11.5px;font-weight:600;max-width:110px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.band .bi[style*="flex:1"] .n{max-width:none;white-space:normal}
 .band .bi .p{font-size:12px;font-weight:700;margin-top:2px}
 .band .bi .go{font-size:11px;font-weight:700;color:#111;background:#fff;border-radius:999px;padding:4px 9px;margin-left:2px}
 /* branded poll (sondage brandé) */
@@ -366,16 +367,16 @@ body.mobile.inLand.rot #fmtBtn{top:24%;left:auto;right:8px;transform-origin:top 
 
     <!-- PROGRAMME -->
     <section class="view" id="vProg">
-      <button class="back" onclick="go('home')" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="back" onclick="back()" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="scroll"><div id="progBody"></div></div>
     </section>
 
     <!-- SHORTS -->
     <section class="view" id="vShorts">
-      <div class="stop"><button onclick="go('home')" aria-label="Retour" class="cbtn" style="background:rgba(0,0,0,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tt">Les Shorts qui nous font du bien<small>france.tv</small></div><button class="cbtn" style="background:rgba(0,0,0,.35)" aria-label="Son" onclick="toast('Son coupé dans la démo')"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+      <div class="stop"><button onclick="back()" aria-label="Retour" class="cbtn" style="background:rgba(0,0,0,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tt">Les Shorts qui nous font du bien<small>france.tv</small></div><button class="cbtn" style="background:rgba(0,0,0,.35)" aria-label="Son" onclick="toast('Son coupé dans la démo')"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5m0-5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
       <div class="sfeed" id="sfeed"></div>
       <div id="runway">
-        <div class="rbar"><button class="cbtn" onclick="closeRunway()" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt">Zara · Défilé de Noël<small>Publicité · Flick</small></div><span class="pubtag">Publicité</span></div>
+        <div class="rbar"><button class="cbtn" onclick="back()" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="tt">Zara · Défilé de Noël<small>Publicité · Flick</small></div><span class="pubtag">Publicité</span></div>
         <div class="rhost"><div class="fhost" id="runwayHost" style="position:absolute;inset:0;background:#000"><div class="fstate load"></div></div></div>
       </div>
     </section>
@@ -387,7 +388,7 @@ body.mobile.inLand.rot #fmtBtn{top:24%;left:auto;right:8px;transform-origin:top 
         <div class="ctrl" id="lCtrl">
           <div class="row"><div class="ltitle" id="lTitle"></div><span></span></div>
           <div class="mid"><button aria-label="Reculer de 10 s" onclick="seek(-10)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15" font-size="6.5" fill="#fff" stroke="none" text-anchor="middle" font-family="Outfit">10</text></svg></button><button class="pp" id="lPP" aria-label="Pause" onclick="togglePlay()"></button><button aria-label="Avancer de 10 s" onclick="seek(10)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/><text x="12" y="15" font-size="6.5" fill="#fff" stroke="none" text-anchor="middle" font-family="Outfit">10</text></svg></button></div>
-          <div class="tl"><span id="lCur">00:00</span><div class="bar"><b id="lBar"></b></div><span id="lDur">52:10</span><button aria-label="Quitter le plein écran" onclick="exitLand()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>
+          <div class="tl"><span id="lCur">00:00</span><div class="bar"><b id="lBar"></b></div><span id="lDur">52:10</span><button aria-label="Quitter le plein écran" onclick="back()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>
         </div>
         <div class="hint" id="lHint" style="bottom:86px">Mettez en pause pour voir l'AdPause Shop</div>
       </div>
@@ -399,7 +400,7 @@ body.mobile.inLand.rot #fmtBtn{top:24%;left:auto;right:8px;transform-origin:top 
         </div>
         <div class="adbox" id="adbox"></div>
       </div>
-      <button class="xland" onclick="exitLand()" aria-label="Quitter le plein écran"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="xland" onclick="back()" aria-label="Quitter le plein écran"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
 
     <nav class="tabbar" id="tabbar">
@@ -409,12 +410,12 @@ body.mobile.inLand.rot #fmtBtn{top:24%;left:auto;right:8px;transform-origin:top 
       <button class="tab" onclick="toast('Seuls l\'accueil, le lecteur et les Shorts sont actifs dans la démo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon france·tv</button>
     </nav>
 
-    <div id="exit"><div class="in"><h4>Vous quittez france.tv</h4><div class="u" id="exitUrl"></div><div class="row"><button onclick="closeExit()">Rester</button><a id="exitGo" href="#" target="_blank" rel="noopener" onclick="closeExit()">Ouvrir le site</a></div></div></div>
+    <div id="exit"><div class="in"><h4>Vous quittez france.tv</h4><div class="u" id="exitUrl"></div><div class="row"><button onclick="back()">Rester</button><a id="exitGo" href="#" target="_blank" rel="noopener" onclick="closeExit()">Ouvrir le site</a></div></div></div>
     <div class="toast" id="toast"></div>
   </div></div></div>
 </div>
 <button id="fmtBtn" onclick="openFmt()">Explore Flicks <em id="fmtCount">5</em></button>
-<div id="sheetFmt" onclick="if(event.target===this)closeFmt()"><div class="in"><h3>Les Flicks sur france.tv</h3><div class="sub">Concept par Flam</div><div class="flist" id="flist2"></div></div></div>
+<div id="sheetFmt" onclick="if(event.target===this)back()"><div class="in"><h3>Les Flicks sur france.tv</h3><div class="sub">Concept par Flam</div><div class="flist" id="flist2"></div></div></div>
 
 <script>
 "use strict";
@@ -488,7 +489,8 @@ function ztList(sku){
 function ztHTML(mode, sku){
   const L = ztList(sku);
   if(mode === "car") return L.slice(0,3).map((l,i)=>`<div class="it${i?"":" zt-on"}" onclick="openExit('https://www.zara.com/fr/')"><div class="ph"><img src="${l.t}" alt="${esc(l.n)}"></div><div class="p">${l.p}</div>${i?"":'<div class="tag">Dans la vidéo</div>'}</div>`).join("");
-  return L.slice(0,5).map((l,i)=>`<div class="bi${i?"":" zt-on"}" onclick="openExit('https://www.zara.com/fr/')"><img src="${l.t}" alt=""><div>${i?"":'<div class="tag">Dans la vidéo</div>'}<div class="n">${esc(l.n)}</div><div class="p">${l.p}</div></div><span class="go">Acheter</span></div>`).join("");
+  const l = L[0];
+  return `<div class="bi" style="flex:1" onclick="openExit('https://www.zara.com/fr/')"><img src="${l.t}" alt=""><div style="flex:1;min-width:0"><div class="n" style="max-width:none">${esc(l.n)}</div><div class="p">${l.p}</div></div><span class="go">Acheter</span></div>`;
 }
 function ztUpdate(slot, sku){
   const host = document.querySelector(`.fhost[data-slot="${slot}"]`); if(!host) return;
@@ -586,7 +588,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let toastT; function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); }
 function host(u){ try{ return new URL(u).host.replace(/^www\./,""); }catch(e){ return u; } }
-function openExit(u){ $("exitUrl").textContent = host(u); $("exitGo").href = u; const ex = $("exit"); (inLand ? $("land") : $("screen")).appendChild(ex); ex.classList.add("on"); }
+function openExit(u){ $("exitUrl").textContent = host(u); $("exitGo").href = u; const ex = $("exit"); (inLand ? $("land") : $("screen")).appendChild(ex); if(ex.classList.contains("on")) return; ex.classList.add("on"); pushNav(); }
 function closeExit(){ $("exit").classList.remove("on"); }
 const CH = { 2:"#e4252c", 3:"#3d8cf0", 4:"#a24bd8", 5:"#2bb673" };
 const ICON = {
@@ -680,7 +682,7 @@ function enterLand(){
   $("lTitle").innerHTML = `${PROG.show}<small>${PROG.ep}</small>`;
   $("land").classList.add("on"); $("pHint")?.remove();
   $("lHint").style.display = playing ? "" : "none";
-  layout(); syncTime();
+  layout(); syncTime(); pushNav();
 }
 function exitLand(){
   closeAd(); inLand = false; document.body.classList.remove("inLand");
@@ -763,11 +765,9 @@ function renderShorts(){
     if(s.kind === "ad-loreal"){
       const fH = Math.min(slotH, Math.round((W-24)*16/9)), fW = Math.round(fH*9/16);
       return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead(`<img src="img/loreal_w.png" alt="L'Oréal Paris">`,"lo","L'Oréal Paris")}
-        <div class="fslot" style="bottom:186px">${slotHTML("loreal_eyes", Math.min(W-24, fH-54), Math.min(W-24, fH-54))}</div>
-        <div class="skin lo" style="bottom:146px"><span class="w"><img src="img/loreal_w.png" alt="L'Oréal Paris"></span><span class="trk"><b></b></span><span class="t">Maquillage</span></div>
-        <div class="poll" id="poll"><div class="q"><small>Sondage · L'Oréal Paris</small></div><div style="font-weight:700;font-size:14.5px;margin:-2px 0 8px">Vous osez la couleur sur les yeux ?</div>
-          <div class="opts">${[["Oui, toujours",41],["Pour les fêtes",44],["Plutôt nude",15]].map(o=>`<button class="o" onclick="vote(this)" data-p="${o[1]}"><i></i><span>${o[0]}</span><em>${o[1]} %</em></button>`).join("")}</div>
-          <div class="thx">Merci ! Touchez une teinte dans la vidéo pour l'essayer.</div></div></div>`;
+        <div class="fslot">${slotHTML("loreal_eyes", Math.min(W-24, slotH), Math.min(W-24, slotH))}</div>
+        <div class="skin lo" style="bottom:92px"><span class="w"><img src="img/loreal_w.png" alt="L'Oréal Paris"></span><span class="trk"><b></b></span><span class="t">Maquillage</span></div>
+        <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.loreal-paris.fr/')"><div><div class="n">Maquillage des yeux · 3 teintes</div><div class="p">Touchez une teinte dans la vidéo pour l'essayer</div></div><span class="go">Découvrir</span></div></div></div>`;
     }
     if(s.kind === "ad-valentino"){
       const fW = Math.min(W-24, slotH), fH = fW;
@@ -811,7 +811,7 @@ function scrollToShort(i, smooth){
   $("sfeed").scrollTo({ top: el.offsetTop, behavior: smooth ? "smooth" : "auto" });
 }
 function openRunway(){
-  const r = $("runway"); r.classList.add("on");
+  const r = $("runway"); if(r.classList.contains("on")) return; r.classList.add("on"); pushNav();
   document.querySelectorAll("#sfeed video.advid").forEach(v => v.pause());
   const h = $("runwayHost");
   if(!h.dataset.slot){ h.dataset.slot = "s"+(++slotN); SLOTS[h.dataset.slot] = { key:"runway", mounted:false }; }
@@ -827,6 +827,7 @@ function closeRunway(){
    ===================================================================== */
 let view = "home";
 function go(v, idx){
+  const changed = v !== view;
   if(inLand) exitLand();
   if(view === "shorts" && v !== "shorts"){ document.querySelectorAll("#sfeed .short.active").forEach(deactivate); closeRunway(); }
   view = v; document.body.classList.toggle("onShorts", v === "shorts");
@@ -836,6 +837,7 @@ function go(v, idx){
   if(v === "prog"){ renderProg(); playing = true; syncTime(); $("vProg").querySelector(".scroll").scrollTop = 0; }
   if(v === "shorts"){ renderShorts(); requestAnimationFrame(() => scrollToShort(idx || 0, false)); }
   markFmt();
+  if(changed) pushNav();
 }
 const FORMATS = [
   { n:"AdPause Shop · Zara", run(){ openAdPause("zara"); } },
@@ -857,14 +859,14 @@ function openShort(i){
 function fmtList(target){
   target.innerHTML = FORMATS.map((f,i) => `<button class="fitem" data-f="${i}" onclick="runFmt(${i})"><i>${i+1}</i><div><b>${f.n}</b></div></button>`).join("");
 }
-function runFmt(i){ closeFmt(); FORMATS[i].run(); }
+function runFmt(i){ if(isOn("sheetFmt") && history.state && history.state.o === "fmt"){ pendingRun = i; history.back(); return; } closeFmt(); FORMATS[i].run(); }
 function markFmt(){
   let on = -1;
   if(inLand && $("ap").classList.contains("on")) on = $("adbox").querySelector('[data-slot]') && SLOTS[$("adbox").querySelector('[data-slot]').dataset.slot]?.key === "runway" ? 0 : 1;
   else if(view === "shorts") on = {1:2, 3:3, 5:4}[activeShort] ?? -1;
   document.querySelectorAll(".fitem").forEach(b => b.classList.toggle("on", +b.dataset.f === on));
 }
-function openFmt(){ $("sheetFmt").classList.add("on"); }
+function openFmt(){ if(isOn("sheetFmt")) return; $("sheetFmt").classList.add("on"); pushNav(); }
 function closeFmt(){ $("sheetFmt").classList.remove("on"); }
 new MutationObserver(markFmt).observe($("ap"), { attributes:true, attributeFilter:["class"] });
 
@@ -891,11 +893,44 @@ function layout(){
   }
 }
 addEventListener("resize", () => { layout(); if(view === "shorts"){ const i = activeShort; renderShorts(); requestAnimationFrame(() => scrollToShort(Math.max(0,i), false)); } });
-addEventListener("keydown", e => { if(e.key === "Escape"){ closeExit(); closeFmt(); if($("runway").classList.contains("on")) closeRunway(); else if(inLand) exitLand(); } });
+addEventListener("keydown", e => { if(e.key === "Escape") back(); });
+
+
+
+/* ---------- back navigation: every screen and sheet is a history entry, so the in-app back buttons and the
+   phone's back gesture go to the previous screen instead of leaving the demo ---------- */
+let restoring = false, pendingRun = null;
+const isOn = id => $(id).classList.contains("on");
+function snap(){ return { ftv:1, v:view, l:inLand, o: isOn("sheetFmt") ? "fmt" : isOn("exit") ? "exit" : isOn("runway") ? "runway" : "" }; }
+function pushNav(){ if(!restoring) history.pushState(snap(), ""); }
+function same(a, b){ return a && b && a.v === b.v && a.l === b.l && a.o === b.o; }
+/* Close the top screen: through history when it has its own entry, directly otherwise. */
+function back(){
+  const st = history.state, cur = snap();
+  if(st && st.ftv && same(st, cur) && history.length > 1 && st.root !== true) { history.back(); return; }
+  if(cur.o === "fmt") closeFmt(); else if(cur.o === "exit") closeExit(); else if(cur.o === "runway") closeRunway();
+  else if(inLand) exitLand(); else if(view !== "home") go("home");
+}
+function applySnap(st){
+  st = st && st.ftv ? st : { v:"home", l:false, o:"" };
+  restoring = true;
+  try {
+    if(isOn("sheetFmt") && st.o !== "fmt") closeFmt();
+    if(isOn("exit") && st.o !== "exit") closeExit();
+    if(isOn("runway") && st.o !== "runway") closeRunway();
+    if(view !== st.v) go(st.v);
+    if(inLand && !st.l) exitLand();
+    if(!inLand && st.l && view === "prog") enterLand();
+    if(st.o === "fmt" && !isOn("sheetFmt")) openFmt();
+  } finally { restoring = false; }
+  if(pendingRun !== null){ const i = pendingRun; pendingRun = null; FORMATS[i].run(); }
+}
+addEventListener("popstate", e => applySnap(e.state));
 
 /* boot */
 fmtList($("flist")); fmtList($("flist2")); $("fmtCount").textContent = FORMATS.length;
 renderHome(); layout(); startTick();
+history.replaceState({ ftv:1, v:"home", l:false, o:"", root:true }, "");
 const q = new URLSearchParams(location.search).get("f");
 if(q && FORMATS[+q-1]) setTimeout(() => FORMATS[+q-1].run(), 300);
 </script>
