@@ -469,15 +469,14 @@ const FLICKS = {
    The shoppable tiles follow the look on screen: runway.html reports it (message type "look"). */
 const ZP = [
   ["DEMO0001","t","Gilet à boutons dorés",44.9],["07034543","t","Chemise rayée à volants",49.9],["02008104","t","Blouse imprimé cachemire",36.9],
-  ["03564184","t","Chemise rayée à sequins",41.9],["08101561","t","Blouse en velours à nœuds",54.9],["02298150","t","Blouse satinée col bijou",44.9],
-  ["04387267","t","Chemise effet cuir à nœud",41.9],["07484155","t","Blouse avec dentelle",36.9],["01971154","t","Chemise en popeline mixte",36.9],
-  ["01390707","t","Chemise à carreaux ZW Collection",49.9],["08050758","t","Chemise basique en popeline",29.9],["05039869302","t","Top dos nu",36.9],
-  ["04772263","d","Robe courte en velours à brandebourgs",29.9],["04764901","d","Robe mi-longue drapée en velours",49.9],
-  ["04772923","d","Robe courte avec cape en tulle",49.9],["04772242","d","Robe mi-longue drapée à épaulettes",49.9],
-  ["07827777","d","Robe courte à manches plissées",29.9],["04772268","d","Robe courte à ceinture sequins",49.9],
-  ["04770469","d","Robe nuisette en dentelle",49.9],["08293896","d","Robe courte satinée en dentelle",49.9],
-  ["04813843","d","Robe mi-longue dos nu à sequins",69.9],["08002566","d","Robe longue satinée",49.9],
-  ["04772265","d","Robe courte brodée à brandebourgs",81.9]
+  ["08050758","t","Chemise basique en popeline",29.9],["07484155","t","Blouse avec dentelle",36.9],["03564184","t","Chemise rayée à sequins",41.9],
+  ["04387267","t","Chemise effet cuir à lavallière",41.9],["08101561","t","Blouse en velours à nœuds",54.9],["01390707","t","Chemise à carreaux",49.9],
+  ["02298150","t","Blouse satinée col bijou",44.9],["01971154","t","Chemise en popeline mixte",36.9],["05039869302","t","Top dos nu",36.9],
+  ["04764901","d","Robe mi-longue drapée en velours",49.9],["04772263","d","Robe courte en velours",29.9],
+  ["04813843","d","Robe mi-longue dos nu à sequins",69.9],["04772242","d","Robe mi-longue drapée à épaulettes",49.9],
+  ["08002566","d","Robe longue satinée",49.9],["04772923","d","Robe courte avec cape en tulle",49.9],
+  ["08293896","d","Robe courte satinée en dentelle",49.9],["04772265","d","Robe courte brodée à brandebourgs",81.9],
+  ["04770469","d","Robe nuisette en dentelle",49.9],["07827777","d","Robe courte à manches plissées",29.9]
 ].map(([sku,c,n,p]) => ({ sku, c, n, p: p.toFixed(2).replace(".", ",") + " €", t: TS + "shop/img/photos/" + sku + "/01.jpg" }));
 function ztList(sku){
   const cur = ZP.find(x => x.sku === sku) || ZP[0];
