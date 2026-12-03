@@ -33,7 +33,7 @@ img{display:block}
 .concept b{color:#bdbdc3;font-weight:600}
 
 #deviceWrap{position:relative;flex:none;display:grid;place-items:center}
-#device{position:relative;width:418px;height:872px;border-radius:64px;padding:14px;background:#0a0a0b;box-shadow:0 0 0 2px #2c2c30,0 0 0 9px #141416,0 40px 120px rgba(0,0,0,.6);transform-origin:center center;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#device{position:absolute;left:50%;top:50%;margin:-436px 0 0 -209px;width:418px;height:872px;border-radius:64px;padding:14px;background:#0a0a0b;box-shadow:0 0 0 2px #2c2c30,0 0 0 9px #141416,0 40px 120px rgba(0,0,0,.6);transform-origin:center center;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 #device::after{content:"";position:absolute;top:24px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000;z-index:60;transition:opacity .3s}
 #device.land::after{opacity:0}
 #screen{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:var(--bg)}
@@ -42,7 +42,7 @@ img{display:block}
 body.mobile #stage{display:block;padding:0;background:var(--bg)}
 body.mobile #side{display:none}
 body.mobile #deviceWrap{display:block;width:100%;height:100%}
-body.mobile #device{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;background:var(--bg);transform:none!important}
+body.mobile #device{position:relative;left:auto;top:auto;margin:0;width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;background:var(--bg);transform:none!important}
 body.mobile #device::after{display:none}
 body.mobile #screen{width:100%;height:100%;border-radius:0}
 body.mobile .sbar{display:none}
@@ -274,11 +274,11 @@ body.mobile .band{bottom:calc(16px + env(safe-area-inset-bottom))}
 /* branded poll (sondage brandé) */
 .poll{position:absolute;z-index:8;left:14px;right:14px;bottom:24px;border-radius:16px;padding:12px;background:rgba(10,10,10,.82);backdrop-filter:blur(12px);border:1px solid #b39257}
 body.mobile .poll{bottom:calc(16px + env(safe-area-inset-bottom))}
-.poll .q{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.poll .q{font-size:14px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
 .poll .q small{font-weight:600;font-size:10.5px;color:#d8b878;letter-spacing:.4px;text-transform:uppercase}
-.poll .opts{display:flex;flex-direction:column;gap:6px}
-.poll .o{position:relative;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:13.5px;font-weight:600;overflow:hidden;text-align:left;width:100%}
-.poll .o i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(216,184,120,.35);transition:width .6s ease;font-style:normal}
+.poll .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.poll .o{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:46px;padding:6px 6px;border-radius:10px;background:rgba(255,255,255,.08);font-size:12.5px;line-height:1.15;font-weight:600;overflow:hidden;text-align:center;width:100%}
+.poll .o i{position:absolute;left:0;right:0;bottom:0;height:0;width:auto!important;background:rgba(216,184,120,.35);transition:height .6s ease;font-style:normal}
 .poll .o span,.poll .o em{position:relative;font-style:normal}
 .poll .o em{opacity:0;transition:opacity .4s}
 .poll.done .o em{opacity:1}
@@ -712,8 +712,8 @@ function renderShorts(){
     if(s.kind === "ad-loreal"){
       const fH = Math.min(slotH, Math.round((W-24)*16/9)), fW = Math.round(fH*9/16);
       return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead("L'ORÉAL<br>PARIS","lo","L'Oréal Paris")}
-        <div class="fslot" style="bottom:200px">${slotHTML("loreal_hair", Math.round((fH-68)*9/16), fH-68)}</div>
-        <div class="skin lo" style="bottom:166px"><span class="w">L'ORÉAL PARIS</span><span class="trk"><b></b></span><span class="t">Coloration</span></div>
+        <div class="fslot" style="bottom:186px">${slotHTML("loreal_hair", Math.round((fH-54)*9/16), fH-54)}</div>
+        <div class="skin lo" style="bottom:146px"><span class="w">L'ORÉAL PARIS</span><span class="trk"><b></b></span><span class="t">Coloration</span></div>
         <div class="poll" id="poll"><div class="q"><small>Sondage · L'Oréal Paris</small></div><div style="font-weight:700;font-size:14.5px;margin:-2px 0 8px">Vous changez de couleur cet hiver ?</div>
           <div class="opts">${[["Oui, j'ose",48],["Juste quelques reflets",37],["Pas cette fois",15]].map(o=>`<button class="o" onclick="vote(this)" data-p="${o[1]}"><i></i><span>${o[0]}</span><em>${o[1]} %</em></button>`).join("")}</div>
           <div class="thx">Merci ! Touchez une nuance dans la vidéo pour l'essayer.</div></div></div>`;
@@ -731,7 +731,7 @@ function renderShorts(){
 function vote(btn){
   const poll = btn.closest(".poll"); if(poll.classList.contains("done")) return;
   btn.classList.add("me"); poll.classList.add("done");
-  poll.querySelectorAll(".o").forEach(o => { o.querySelector("i").style.width = o.dataset.p + "%"; });
+  poll.querySelectorAll(".o").forEach(o => { o.querySelector("i").style.height = o.dataset.p + "%"; });
 }
 let sio = null, activeShort = -1;
 function observeShorts(){
