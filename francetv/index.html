@@ -193,6 +193,13 @@ body.mobile #vProg .scroll{top:env(safe-area-inset-top)}
 .adbox .fhost{position:relative;border-radius:12px;overflow:hidden;background:#111;flex:none}
 .adinfo{width:222px;display:flex;flex-direction:column;min-height:0}
 .adinfo .br{display:flex;align-items:center;gap:8px}
+
+.ftv{height:22px;width:auto;display:block}.ftv.sm{height:16px}.ftv.xs{height:12px;display:inline-block}
+.scap .ch2 .lg img{height:9px;width:auto;display:block}
+.bl img{display:block;max-width:76%;max-height:46%;object-fit:contain}
+.skin .w img{height:13px;width:auto;display:block}.skin.lo .w img{height:16px}
+.zt-on .ph,.band .bi.zt-on{outline:2px solid #fff;outline-offset:-2px}
+.car .it .tag,.band .bi .tag{font-size:9.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#d8b878}
 .bl{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:10px;letter-spacing:-.2px;flex:none;overflow:hidden}
 .bl.zara{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:11px;letter-spacing:.5px}
 .bl.lo{background:#000;color:#fff;font-size:8.5px;letter-spacing:.2px}
@@ -343,7 +350,7 @@ body.mobile.inLand.rot #fmtBtn{top:24%;left:auto;right:8px;transform-origin:top 
 <body>
 <div id="stage">
   <aside id="side">
-    <div class="brandline"><span class="logo sm">france<span class="dot"></span><span class="tv">tv</span></span><span style="color:#5d5d63">×</span><span>Flicks</span></div>
+    <div class="brandline"><img class="ftv sm" src="img/francetv.png" alt="france.tv"><span style="color:#5d5d63">×</span><span>Flicks</span></div>
     <h1>La pause et les Shorts deviennent shoppables, dans la vidéo.</h1>
     <div class="flist" id="flist"></div>
     <div class="concept">Concept par Flam</div>
@@ -454,16 +461,46 @@ const FLICKS = {
   zara: { kind:"url", name:"Zara", url:"https://serve-dev.ads.flamapp.ai/embed?ad=flCQX4ThyZ2B4cQlMAQD2pu5", w:360, h:640, site:"https://www.zara.com/fr/" },
   loreal_hair: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_w6l3nz/ad.js", w:360, h:640, site:"https://www.loreal-paris.fr/" },
   loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.fr/" },
-  runway: { kind:"url", name:"Zara", url:TS+"index.html?c=tops", w:390, h:844, site:"https://www.zara.com/fr/" },
-  valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.sephora.fr/valentino/VALEN-HubPage.html" }
+  runway: { kind:"url", name:"Zara", url:"runway.html?c=tops", sync:true, w:390, h:844, site:"https://www.zara.com/fr/" },
+  valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.valentino-beauty.fr/" }
 };
+
+/* Zara runway products (same data as the Flick: names translated, prices as the Flick shows them).
+   The shoppable tiles follow the look on screen: runway.html reports it (message type "look"). */
+const ZP = [
+  ["DEMO0001","t","Gilet à boutons dorés",44.9],["07034543","t","Chemise rayée à volants",49.9],["02008104","t","Blouse imprimé cachemire",36.9],
+  ["03564184","t","Chemise rayée à sequins",41.9],["08101561","t","Blouse en velours à nœuds",54.9],["02298150","t","Blouse satinée col bijou",44.9],
+  ["04387267","t","Chemise effet cuir à nœud",41.9],["07484155","t","Blouse avec dentelle",36.9],["01971154","t","Chemise en popeline mixte",36.9],
+  ["01390707","t","Chemise à carreaux ZW Collection",49.9],["08050758","t","Chemise basique en popeline",29.9],["05039869302","t","Top dos nu",36.9],
+  ["04772263","d","Robe courte en velours à brandebourgs",29.9],["04764901","d","Robe mi-longue drapée en velours",49.9],
+  ["04772923","d","Robe courte avec cape en tulle",49.9],["04772242","d","Robe mi-longue drapée à épaulettes",49.9],
+  ["07827777","d","Robe courte à manches plissées",29.9],["04772268","d","Robe courte à ceinture sequins",49.9],
+  ["04770469","d","Robe nuisette en dentelle",49.9],["08293896","d","Robe courte satinée en dentelle",49.9],
+  ["04813843","d","Robe mi-longue dos nu à sequins",69.9],["08002566","d","Robe longue satinée",49.9],
+  ["04772265","d","Robe courte brodée à brandebourgs",81.9]
+].map(([sku,c,n,p]) => ({ sku, c, n, p: p.toFixed(2).replace(".", ",") + " €", t: TS + "shop/img/photos/" + sku + "/01.jpg" }));
+function ztList(sku){
+  const cur = ZP.find(x => x.sku === sku) || ZP[0];
+  return [cur, ...ZP.filter(x => x.c === cur.c && x !== cur)];
+}
+function ztHTML(mode, sku){
+  const L = ztList(sku);
+  if(mode === "car") return L.slice(0,3).map((l,i)=>`<div class="it${i?"":" zt-on"}" onclick="openExit('https://www.zara.com/fr/')"><div class="ph"><img src="${l.t}" alt="${esc(l.n)}"></div><div class="p">${l.p}</div>${i?"":'<div class="tag">Dans la vidéo</div>'}</div>`).join("");
+  return L.slice(0,5).map((l,i)=>`<div class="bi${i?"":" zt-on"}" onclick="openExit('https://www.zara.com/fr/')"><img src="${l.t}" alt=""><div>${i?"":'<div class="tag">Dans la vidéo</div>'}<div class="n">${esc(l.n)}</div><div class="p">${l.p}</div></div><span class="go">Acheter</span></div>`).join("");
+}
+function ztUpdate(slot, sku){
+  const host = document.querySelector(`.fhost[data-slot="${slot}"]`); if(!host) return;
+  const box = host.closest(".short, #adbox"); const el = box && box.querySelector("[data-zt]"); if(!el) return;
+  if(el.dataset.sku === sku) return;
+  el.dataset.sku = sku; el.innerHTML = ztHTML(el.dataset.zt, sku); el.scrollLeft = 0;
+}
 function tagDoc(slot, f){
   const bridge = `/* Phones with hardware AV1 fail to play some Flicks: hide AV1 so the player uses VP9, HEVC or H.264. */(function(){var av=function(s){return /av01|av1/i.test(String(s||''))};try{if(window.VideoDecoder&&VideoDecoder.isConfigSupported){var o=VideoDecoder.isConfigSupported.bind(VideoDecoder);VideoDecoder.isConfigSupported=function(q){return q&&av(q.codec)?Promise.resolve({supported:false,config:q}):o(q)}}}catch(e){}try{var mc=navigator.mediaCapabilities;if(mc&&mc.decodingInfo){var od=mc.decodingInfo.bind(mc);mc.decodingInfo=function(q){return q&&q.video&&av(q.video.contentType)?Promise.resolve({supported:false,smooth:false,powerEfficient:false}):od(q)}}}catch(e){}try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&k.indexOf('vrtx_cap_')===0)sessionStorage.removeItem(k)}}catch(e){}})();(function(){var S=${JSON.stringify(slot)};function t(m){m.flam=1;m.slot=S;try{parent.postMessage(m,"*")}catch(e){}}
 window.open=function(u){t({type:"cta",url:String(u||"")});return null};
 window.__vxOpen=function(u){t({type:"cta",url:u||""});return true};
 window.ExitApi={exit:function(n,u){t({type:"cta",url:u||""})}};
 document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[target=_blank]");if(a){e.preventDefault();t({type:"cta",url:a.href})}},true);
-function hook(v){if(v.__flam)return;v.__flam=1;
+function hook(v){if(v.__flam)return;v.__flam=1;(function nocta(){var r=v.shadowRoot;if(r&&!r.querySelector("style[data-flam-nocta]")){var st=document.createElement("style");st.setAttribute("data-flam-nocta","");st.textContent="[data-vertex-trigger=cta],[data-click-action=link]{display:none!important}";r.appendChild(st)}setTimeout(nocta,400)})();
 v.addEventListener("vertex-ready",function(){t({type:"ready"})});
 v.addEventListener("vertex-error",function(e){var d=e.detail||{};if(d.recovered||d.severity==="warning"){t({type:"warn",msg:(d.code||d.message||"")+""});return}t({type:"error",msg:(d.message||d.code||"render error")+""})});
 v.addEventListener("vertex-cta",function(e){var d=e.detail||{};t({type:"cta",url:d.url||""})});
@@ -497,7 +534,7 @@ function mount(host){
   fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("scrolling","no");
   fr.width = f.w; fr.height = f.h; fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
   if(f.kind === "tag") fr.srcdoc = tagDoc(id, f);
-  else { fr.src = f.url; fr.addEventListener("load", () => setReady(id), { once:true }); }
+  else { fr.src = f.sync ? f.url + (f.url.includes("?") ? "&" : "?") + "slot=" + id : f.url; fr.addEventListener("load", () => setReady(id), { once:true }); }
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
     const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
   fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);
@@ -526,6 +563,7 @@ window.addEventListener("message", e => {
   const host = document.querySelector(`.fhost[data-slot="${m.slot}"]`);
   if(!host || e.source !== host.querySelector("iframe")?.contentWindow) return;
   if(m.type === "ready") setReady(m.slot);
+  else if(m.type === "look") ztUpdate(m.slot, m.sku);
   else if(m.type === "warn") console.info("[flicks] recovered warning", s.key, m.msg);
   else if(m.type === "error"){
     s.error = true; clearTimeout(s.timer); console.error("[flicks] render error", s.key, m.msg);
@@ -567,7 +605,7 @@ const chBadge = n => `<span class="ch"><i style="background:${CH[n]}"></i>${n}</
    ===================================================================== */
 function renderHome(){
   $("homeScroll").innerHTML = `
-  <div class="app-top"><span class="logo">france<span class="dot"></span><span class="tv">tv</span></span><div class="top-ic"><span class="cbtn">${ICON.cast}</span><span class="cbtn">${ICON.search}</span></div></div>
+  <div class="app-top"><img class="ftv" src="img/francetv.png" alt="france.tv"><div class="top-ic"><span class="cbtn">${ICON.cast}</span><span class="cbtn">${ICON.search}</span></div></div>
   <div class="hero" onclick="openProg()"><img src="${IMG.hero}" alt=""><div class="in"><div class="pills"><span class="pill">Séries &amp; fictions</span><span class="pill">Nouvelle saison</span></div><h2>Les Rives</h2><p>Un été de secrets sur la côte méditerranéenne</p><span class="wbtn">${ICON.play}Regarder</span></div></div>
   <div class="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
   <div class="sec"><h3>Reprendre la lecture</h3><div class="rail">
@@ -606,7 +644,7 @@ function renderProg(){
   <div class="pinfo">
     <div class="show">${PROG.show}</div>
     <h1>S2 E4 · Le phare</h1>
-    <div class="meta"><span class="logo sm">france<span class="dot"></span><span class="tv">tv</span></span><span class="sep"></span><span>Séries dramatiques</span><span>·</span><span>Vidéo</span><span>·</span><span>52 min</span></div>
+    <div class="meta"><img class="ftv xs" src="img/francetv.png" alt="france.tv"><span class="sep"></span><span>Séries dramatiques</span><span>·</span><span>Vidéo</span><span>·</span><span>52 min</span></div>
     <div class="meta" style="margin-top:6px"><span>Français</span></div>
     <div class="tags"><span class="tg">Nouvel épisode</span><span class="tg d">Tous publics</span><span class="tg d">AD</span></div>
     <div class="avail">Disponible jusqu'au 02/03/2027</div>
@@ -664,18 +702,18 @@ function showAd(){
     const fW = Math.round(fH*390/844);
     box.innerHTML = `<span class="adlbl">Publicité</span>${slotHTML("runway", fW, fH)}
       <div class="adinfo">
-        <div class="br"><span class="bl zara">ZARA</span><div><div class="bn">Zara</div><div class="bs">zara.com · Sponsorisé</div></div></div>
+        <div class="br"><span class="bl zara"><img src="img/zara_b.png" alt="Zara"></span><div><div class="bn">Zara</div><div class="bs">zara.com · Sponsorisé</div></div></div>
         <h4>Le défilé Zara : hauts et robes</h4>
         <div class="stars"><b>★★★★★</b>4,6 · 2 318 avis</div>
         <div class="note" style="margin-top:6px">Choisissez un look dans la vidéo pour le voir défiler.</div>
         <a class="ctab" href="#" onclick="openExit('https://www.zara.com/fr/');return false">Voir sur zara.com</a>
-        <div class="car">${LOOKS_TOPS.slice(0,3).map(l=>`<div class="it" onclick="openExit('https://www.zara.com/fr/')"><div class="ph"><img src="${TS+l.t}" alt="${esc(l.n)}"></div><div class="p">${l.p}</div></div>`).join("")}</div>
+        <div class="car" data-zt="car">${ztHTML("car")}</div>
       </div>`;
   } else {
     const fW = fH;
     box.innerHTML = `<span class="adlbl">Publicité</span>${slotHTML("loreal_eyes", fW, fH)}
       <div class="adinfo">
-        <div class="br"><span class="bl lo">L'ORÉAL<br>PARIS</span><div><div class="bn">L'Oréal Paris</div><div class="bs">loreal-paris.fr · Sponsorisé</div></div></div>
+        <div class="br"><span class="bl lo"><img src="img/loreal_w.png" alt="L'Oréal Paris"></span><div><div class="bn">L'Oréal Paris</div><div class="bs">loreal-paris.fr · Sponsorisé</div></div></div>
         <h4>Un regard qui brille en un seul geste</h4>
         <div class="stars"><b>★★★★★</b>4,5 · 1 742 avis</div>
         <div class="note" style="margin-top:6px">Touchez une teinte dans la vidéo pour la voir sur le regard.</div>
@@ -712,36 +750,36 @@ function renderShorts(){
   const slotH = Hs - (document.body.classList.contains("mobile") ? 98 + 132 : 142 + 132);
   $("sfeed").innerHTML = SHORTS.map((s,i) => {
     if(s.kind === "org") return `<div class="short" data-i="${i}" style="--dur:${s.dur}s"><img class="bgimg" src="${s.src}" alt=""><div class="grad"></div>${sideHTML(["12,4 k","3 218","8 902","5 116"][i%4])}
-      <div class="scap"><div class="ch2"><span class="lg"><span class="logo sm" style="font-size:9px">•<span class="tv">tv</span></span></span>${s.show}</div><p><b>${s.title}.</b> ${s.txt}</p><span class="gbtn">Voir le programme</span></div><div class="slider"><b></b></div></div>`;
+      <div class="scap"><div class="ch2"><span class="lg"><img src="img/francetv_mark.png" alt="france.tv"></span>${s.show}</div><p><b>${s.title}.</b> ${s.txt}</p><span class="gbtn">Voir le programme</span></div><div class="slider"><b></b></div></div>`;
     if(s.kind === "ad-zara"){
       const fH = Math.min(slotH, Math.round((W-24)*844/390)), fW = Math.round(fH*390/844);
-      return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead("ZARA","zara","Zara")}
+      return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead('<img src="img/zara_b.png" alt="Zara">',"zara","Zara")}
         <div class="fslot">${slotHTML("runway", fW, fH)}</div>
-        <div class="skin"><span class="w">ZARA</span><span class="trk"><b></b></span><span class="t">Le défilé</span></div>
-        <div class="band">${LOOKS_TOPS.slice(0,5).map(l=>`<div class="bi" onclick="openExit('https://www.zara.com/fr/')"><img src="${TS+l.t}" alt=""><div><div class="n">${l.n}</div><div class="p">${l.p}</div></div><span class="go">Acheter</span></div>`).join("")}</div></div>`;
+        <div class="skin"><span class="w"><img src="img/zara_b.png" alt="Zara"></span><span class="trk"><b></b></span><span class="t">Le défilé</span></div>
+        <div class="band" data-zt="band">${ztHTML("band")}</div></div>`;
     }
     if(s.kind === "ad-loreal"){
       const fH = Math.min(slotH, Math.round((W-24)*16/9)), fW = Math.round(fH*9/16);
-      return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead("L'ORÉAL<br>PARIS","lo","L'Oréal Paris")}
-        <div class="fslot" style="bottom:186px">${slotHTML("loreal_hair", Math.round((fH-54)*9/16), fH-54)}</div>
-        <div class="skin lo" style="bottom:146px"><span class="w">L'ORÉAL PARIS</span><span class="trk"><b></b></span><span class="t">Coloration</span></div>
-        <div class="poll" id="poll"><div class="q"><small>Sondage · L'Oréal Paris</small></div><div style="font-weight:700;font-size:14.5px;margin:-2px 0 8px">Vous changez de couleur cet hiver ?</div>
-          <div class="opts">${[["Oui, j'ose",48],["Juste quelques reflets",37],["Pas cette fois",15]].map(o=>`<button class="o" onclick="vote(this)" data-p="${o[1]}"><i></i><span>${o[0]}</span><em>${o[1]} %</em></button>`).join("")}</div>
-          <div class="thx">Merci ! Touchez une nuance dans la vidéo pour l'essayer.</div></div></div>`;
+      return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead(`<img src="img/loreal_w.png" alt="L'Oréal Paris">`,"lo","L'Oréal Paris")}
+        <div class="fslot" style="bottom:186px">${slotHTML("loreal_eyes", Math.min(W-24, fH-54), Math.min(W-24, fH-54))}</div>
+        <div class="skin lo" style="bottom:146px"><span class="w"><img src="img/loreal_w.png" alt="L'Oréal Paris"></span><span class="trk"><b></b></span><span class="t">Maquillage</span></div>
+        <div class="poll" id="poll"><div class="q"><small>Sondage · L'Oréal Paris</small></div><div style="font-weight:700;font-size:14.5px;margin:-2px 0 8px">Vous osez la couleur sur les yeux ?</div>
+          <div class="opts">${[["Oui, toujours",41],["Pour les fêtes",44],["Plutôt nude",15]].map(o=>`<button class="o" onclick="vote(this)" data-p="${o[1]}"><i></i><span>${o[0]}</span><em>${o[1]} %</em></button>`).join("")}</div>
+          <div class="thx">Merci ! Touchez une teinte dans la vidéo pour l'essayer.</div></div></div>`;
     }
     if(s.kind === "ad-valentino"){
       const fW = Math.min(W-24, slotH), fH = fW;
-      return `<div class="short ad vbg" data-i="${i}" style="--dur:${s.dur}s">${adHead("VALENTINO<br>BEAUTY","va","Valentino Beauty")}
+      return `<div class="short ad vbg" data-i="${i}" style="--dur:${s.dur}s">${adHead('<img src="img/valentino_b.png" alt="Valentino Beauty">',"va","Valentino Beauty")}
         <div class="fslot">${slotHTML("valentino", fW, fH)}</div>
-        <div class="skin" style="bottom:92px"><span class="w">VALENTINO</span><span class="trk"><b></b></span><span class="t">Born in Roma</span></div>
-        <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.sephora.fr/valentino/VALEN-HubPage.html')"><div><div class="n">Born in Roma · 3 parfums</div><div class="p">Touchez un flacon dans la vidéo pour changer de parfum</div></div><span class="go">Découvrir</span></div></div></div>`;
+        <div class="skin" style="bottom:92px"><span class="w"><img src="img/valentino_b.png" alt="Valentino Beauty"></span><span class="trk"><b></b></span><span class="t">Born in Roma</span></div>
+        <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.valentino-beauty.fr/')"><div><div class="n">Born in Roma · 3 parfums</div><div class="p">Touchez un flacon dans la vidéo pour changer de parfum</div></div><span class="go">Découvrir</span></div></div></div>`;
     }
   }).join("");
   observeShorts();
 }
 function vote(btn){
   const poll = btn.closest(".poll"); if(poll.classList.contains("done")) return;
-  btn.classList.add("me"); poll.classList.add("done"); poll.querySelector(".q small").textContent = "Merci ! Touchez une nuance dans la vidéo";
+  btn.classList.add("me"); poll.classList.add("done"); poll.querySelector(".q small").textContent = "Merci ! Touchez une teinte dans la vidéo";
   poll.querySelectorAll(".o").forEach(o => { o.querySelector("i").style.height = o.dataset.p + "%"; });
 }
 let sio = null, activeShort = -1;
