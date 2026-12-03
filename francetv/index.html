@@ -196,6 +196,8 @@ body.mobile #vProg .scroll{top:env(safe-area-inset-top)}
 .bl{width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-weight:800;font-size:10px;letter-spacing:-.2px;flex:none;overflow:hidden}
 .bl.zara{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:11px;letter-spacing:.5px}
 .bl.lo{background:#000;color:#fff;font-size:8.5px;letter-spacing:.2px}
+.bl.va{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:6.2px;letter-spacing:.3px;line-height:1.1;text-align:center}
+.short.vbg{background:radial-gradient(circle at 50% 40%,#5a2f3a,#1a0d12 75%)}
 .adinfo .bn{font-weight:700;font-size:14px}
 .adinfo .bs{font-size:11.5px;color:#9b9ba1}
 .adinfo h4{margin:10px 0 4px;font-size:16px;line-height:1.2;font-weight:700}
@@ -452,7 +454,8 @@ const FLICKS = {
   zara: { kind:"url", name:"Zara", url:"https://serve-dev.ads.flamapp.ai/embed?ad=flCQX4ThyZ2B4cQlMAQD2pu5", w:360, h:640, site:"https://www.zara.com/fr/" },
   loreal_hair: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_w6l3nz/ad.js", w:360, h:640, site:"https://www.loreal-paris.fr/" },
   loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.fr/" },
-  runway: { kind:"url", name:"Zara", url:TS+"index.html?c=tops", w:390, h:844, site:"https://www.zara.com/fr/" }
+  runway: { kind:"url", name:"Zara", url:TS+"index.html?c=tops", w:390, h:844, site:"https://www.zara.com/fr/" },
+  valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.sephora.fr/valentino/VALEN-HubPage.html" }
 };
 function tagDoc(slot, f){
   const bridge = `/* Phones with hardware AV1 fail to play some Flicks: hide AV1 so the player uses VP9, HEVC or H.264. */(function(){var av=function(s){return /av01|av1/i.test(String(s||''))};try{if(window.VideoDecoder&&VideoDecoder.isConfigSupported){var o=VideoDecoder.isConfigSupported.bind(VideoDecoder);VideoDecoder.isConfigSupported=function(q){return q&&av(q.codec)?Promise.resolve({supported:false,config:q}):o(q)}}}catch(e){}try{var mc=navigator.mediaCapabilities;if(mc&&mc.decodingInfo){var od=mc.decodingInfo.bind(mc);mc.decodingInfo=function(q){return q&&q.video&&av(q.video.contentType)?Promise.resolve({supported:false,smooth:false,powerEfficient:false}):od(q)}}}catch(e){}try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&k.indexOf('vrtx_cap_')===0)sessionStorage.removeItem(k)}}catch(e){}})();(function(){var S=${JSON.stringify(slot)};function t(m){m.flam=1;m.slot=S;try{parent.postMessage(m,"*")}catch(e){}}
@@ -699,7 +702,7 @@ const SHORTS = [
   { kind:"org", title:"Marcher en forêt", src:IMG.forest, show:"Échappées locales", txt:"Vingt minutes sous les arbres, et le rythme cardiaque ralentit. On vous explique pourquoi.", dur:10 },
   { kind:"ad-loreal", dur:18 },
   { kind:"org", title:"La soupe de grand-mère", src:IMG.soup, show:"La Table du dimanche", txt:"Poireaux, pommes de terre, une noix de beurre. La recette qui réchauffe tout l'hiver.", dur:10 },
-  { kind:"ad-runway", dur:14 },
+  { kind:"ad-valentino", dur:16 },
   { kind:"org", title:"Paris au ralenti", src:IMG.paris, show:"France 5", txt:"Un dimanche matin, avant que la ville ne se réveille.", dur:10 }
 ];
 function sideHTML(likes){ return `<div class="side"><div>${ICON.heart}${likes}</div><div>${ICON.share}Partager</div><div>${ICON.plus}Ma liste</div></div>`; }
@@ -726,12 +729,12 @@ function renderShorts(){
           <div class="opts">${[["Oui, j'ose",48],["Juste quelques reflets",37],["Pas cette fois",15]].map(o=>`<button class="o" onclick="vote(this)" data-p="${o[1]}"><i></i><span>${o[0]}</span><em>${o[1]} %</em></button>`).join("")}</div>
           <div class="thx">Merci ! Touchez une nuance dans la vidéo pour l'essayer.</div></div></div>`;
     }
-    if(s.kind === "ad-runway"){
-      return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s"><video class="advid" muted loop playsinline preload="none" data-src="${TS}m/home/ad.575e2664.mp4" poster="${TS}m/home/poster.6affc78a.jpg"></video><div class="grad"></div>${adHead("ZARA","zara","Zara")}
-        <div class="ovl"><small>Défilé de Noël</small><b>Le défilé,\nà votre taille</b><span>Hauts · 12 looks · Robes · 10 looks</span></div>
-        <button class="cta2" onclick="openRunway()"><span>Ouvrir le défilé</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
-        <div class="skin" style="bottom:92px"><span class="w">ZARA</span><span class="trk"><b></b></span><span class="t">Défilé</span></div>
-        <div class="band">${LOOKS_TOPS.map(l=>`<div class="bi" onclick="openRunway()"><img src="${TS+l.t}" alt=""><div><div class="n">${l.n}</div><div class="p">${l.p}</div></div><span class="go">Voir</span></div>`).join("")}</div></div>`;
+    if(s.kind === "ad-valentino"){
+      const fW = Math.min(W-24, slotH), fH = fW;
+      return `<div class="short ad vbg" data-i="${i}" style="--dur:${s.dur}s">${adHead("VALENTINO<br>BEAUTY","va","Valentino Beauty")}
+        <div class="fslot">${slotHTML("valentino", fW, fH)}</div>
+        <div class="skin" style="bottom:92px"><span class="w">VALENTINO</span><span class="trk"><b></b></span><span class="t">Born in Roma</span></div>
+        <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.sephora.fr/valentino/VALEN-HubPage.html')"><div><div class="n">Born in Roma · 3 parfums</div><div class="p">Touchez un flacon dans la vidéo pour changer de parfum</div></div><span class="go">Découvrir</span></div></div></div>`;
     }
   }).join("");
   observeShorts();
@@ -799,7 +802,7 @@ const FORMATS = [
   { n:"AdPause Shop · L'Oréal Paris", run(){ openAdPause("loreal"); } },
   { n:"Short Ads · Zara", run(){ openShort(1); } },
   { n:"Short Ads · L'Oréal Paris", run(){ openShort(3); } },
-  { n:"Short Ads · Défilé Zara", run(){ openShort(5); } }
+  { n:"Short Ads · Valentino Beauty", run(){ openShort(5); } }
 ];
 function openAdPause(which){
   if(view !== "prog") go("prog");
