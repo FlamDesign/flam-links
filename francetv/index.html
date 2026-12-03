@@ -658,13 +658,13 @@ function showAd(){
   const boxH = H - 32, fH = boxH - 24;
   const box = $("adbox");
   if(which === "zara"){
-    const fW = Math.round(fH*9/16);
-    box.innerHTML = `<span class="adlbl">Publicité</span>${slotHTML("zara", fW, fH)}
+    const fW = Math.round(fH*390/844);
+    box.innerHTML = `<span class="adlbl">Publicité</span>${slotHTML("runway", fW, fH)}
       <div class="adinfo">
         <div class="br"><span class="bl zara">ZARA</span><div><div class="bn">Zara</div><div class="bs">zara.com · Sponsorisé</div></div></div>
-        <h4>Composez la tenue : veste et pantalon</h4>
+        <h4>Le défilé Zara : hauts et robes</h4>
         <div class="stars"><b>★★★★★</b>4,6 · 2 318 avis</div>
-        <div class="note" style="margin-top:6px">Touchez la veste ou le pantalon dans la vidéo pour changer de modèle.</div>
+        <div class="note" style="margin-top:6px">Choisissez un look dans la vidéo pour le voir défiler.</div>
         <a class="ctab" href="#" onclick="openExit('https://www.zara.com/fr/');return false">Voir sur zara.com</a>
         <div class="car">${LOOKS_TOPS.slice(0,3).map(l=>`<div class="it" onclick="openExit('https://www.zara.com/fr/')"><div class="ph"><img src="${TS+l.t}" alt="${esc(l.n)}"></div><div class="p">${l.p}</div></div>`).join("")}</div>
       </div>`;
@@ -711,10 +711,10 @@ function renderShorts(){
     if(s.kind === "org") return `<div class="short" data-i="${i}" style="--dur:${s.dur}s"><img class="bgimg" src="${s.src}" alt=""><div class="grad"></div>${sideHTML(["12,4 k","3 218","8 902","5 116"][i%4])}
       <div class="scap"><div class="ch2"><span class="lg"><span class="logo sm" style="font-size:9px">•<span class="tv">tv</span></span></span>${s.show}</div><p><b>${s.title}.</b> ${s.txt}</p><span class="gbtn">Voir le programme</span></div><div class="slider"><b></b></div></div>`;
     if(s.kind === "ad-zara"){
-      const fH = Math.min(slotH, Math.round((W-24)*16/9)), fW = Math.round(fH*9/16);
+      const fH = Math.min(slotH, Math.round((W-24)*844/390)), fW = Math.round(fH*390/844);
       return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${adHead("ZARA","zara","Zara")}
-        <div class="fslot">${slotHTML("zara", fW, fH)}</div>
-        <div class="skin"><span class="w">ZARA</span><span class="trk"><b></b></span><span class="t">Nouvelle collection</span></div>
+        <div class="fslot">${slotHTML("runway", fW, fH)}</div>
+        <div class="skin"><span class="w">ZARA</span><span class="trk"><b></b></span><span class="t">Le défilé</span></div>
         <div class="band">${LOOKS_TOPS.slice(0,5).map(l=>`<div class="bi" onclick="openExit('https://www.zara.com/fr/')"><img src="${TS+l.t}" alt=""><div><div class="n">${l.n}</div><div class="p">${l.p}</div></div><span class="go">Acheter</span></div>`).join("")}</div></div>`;
     }
     if(s.kind === "ad-loreal"){
@@ -817,7 +817,7 @@ function fmtList(target){
 function runFmt(i){ closeFmt(); FORMATS[i].run(); }
 function markFmt(){
   let on = -1;
-  if(inLand && $("ap").classList.contains("on")) on = $("adbox").querySelector('[data-slot]') && SLOTS[$("adbox").querySelector('[data-slot]').dataset.slot]?.key === "zara" ? 0 : 1;
+  if(inLand && $("ap").classList.contains("on")) on = $("adbox").querySelector('[data-slot]') && SLOTS[$("adbox").querySelector('[data-slot]').dataset.slot]?.key === "runway" ? 0 : 1;
   else if(view === "shorts") on = {1:2, 3:3, 5:4}[activeShort] ?? -1;
   document.querySelectorAll(".fitem").forEach(b => b.classList.toggle("on", +b.dataset.f === on));
 }
