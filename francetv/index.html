@@ -344,6 +344,9 @@ body.mobile #vProg .scroll{top:calc(env(safe-area-inset-top) + 44px)}
 body.mobile .stop{padding-top:calc(max(10px,env(safe-area-inset-top)) + 44px)}
 body.mobile .sad-head{top:calc(max(10px,env(safe-area-inset-top)) + 90px)}
 body.mobile .short .fslot{top:calc(max(10px,env(safe-area-inset-top)) + 132px)}
+/* Explore Flicks sheet follows the player: landscape when the pause demo is in landscape */
+body.mobile.inLand.rot #sheetFmt{inset:auto;left:50%;top:50%;width:var(--LW,100vh);height:var(--LH,100vw);transform:translate(-50%,-50%) rotate(90deg)}
+body.mobile.inLand #sheetFmt .in{left:50%;right:auto;width:min(560px,92%);transform:translateX(-50%);max-height:86%;padding-bottom:18px}
 body.mobile.inLand.rot #fmtBtn{top:24%;left:auto;right:8px;transform-origin:top right;transform:rotate(90deg) translateX(50%)}
 </style>
 </head>
@@ -874,7 +877,7 @@ function layout(){
   const land = $("land"), dev = $("device");
   if(mobile){
     const portrait = innerHeight >= innerWidth;
-    if(portrait){ land.style.setProperty("--W", innerHeight+"px"); land.style.setProperty("--H", innerWidth+"px"); land.classList.remove("flat"); document.body.classList.add("rot"); }
+    if(portrait){ land.style.setProperty("--W", innerHeight+"px"); land.style.setProperty("--H", innerWidth+"px"); land.classList.remove("flat"); document.body.classList.add("rot"); document.documentElement.style.setProperty("--LW", innerHeight+"px"); document.documentElement.style.setProperty("--LH", innerWidth+"px"); }
     else { land.style.setProperty("--W", innerWidth+"px"); land.style.setProperty("--H", innerHeight+"px"); land.classList.add("flat"); document.body.classList.remove("rot"); }
     dev.classList.remove("land");
   } else {
