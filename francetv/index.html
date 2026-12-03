@@ -51,6 +51,8 @@ body.mobile .app-top{padding-top:max(10px,env(safe-area-inset-top))}
 body.mobile #fmtBtn{display:flex;position:fixed;z-index:400;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:rgba(176,94,196,.95);font-weight:600;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 #fmtBtn em{font-style:normal;background:#fff;color:#5d2a6b;border-radius:999px;padding:0 7px;font-size:12px}
 body.mobile.inLand #fmtBtn{display:none}
+body.mobile.onShorts #fmtBtn{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 4px);right:56px;padding:6px 10px;font-size:12px}
+body.mobile.onShorts .stop .tt{padding-right:92px;font-size:14.5px}
 #sheetFmt{position:fixed;inset:0;z-index:500;display:none;background:rgba(0,0,0,.55)}
 #sheetFmt.on{display:block}
 #sheetFmt .in{position:absolute;left:0;right:0;bottom:0;background:#141416;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:80%;overflow:auto}
@@ -284,7 +286,7 @@ body.mobile .poll{bottom:calc(16px + env(safe-area-inset-bottom))}
 .poll.done .o em{opacity:1}
 .poll .o.me{outline:1.5px solid #d8b878}
 .poll .thx{font-size:11.5px;color:#cfcfd4;margin-top:8px;display:none}
-.poll.done .thx{display:block}
+.poll.done .thx{display:none}
 .short.ad .side{bottom:300px}
 .short video.advid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cta2{position:absolute;z-index:8;left:14px;right:14px;bottom:162px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:14px}
@@ -730,7 +732,7 @@ function renderShorts(){
 }
 function vote(btn){
   const poll = btn.closest(".poll"); if(poll.classList.contains("done")) return;
-  btn.classList.add("me"); poll.classList.add("done");
+  btn.classList.add("me"); poll.classList.add("done"); poll.querySelector(".q small").textContent = "Merci ! Touchez une nuance dans la vidéo";
   poll.querySelectorAll(".o").forEach(o => { o.querySelector("i").style.height = o.dataset.p + "%"; });
 }
 let sio = null, activeShort = -1;
@@ -778,7 +780,7 @@ let view = "home";
 function go(v, idx){
   if(inLand) exitLand();
   if(view === "shorts" && v !== "shorts"){ document.querySelectorAll("#sfeed .short.active").forEach(deactivate); closeRunway(); }
-  view = v;
+  view = v; document.body.classList.toggle("onShorts", v === "shorts");
   ["home","prog","shorts"].forEach(k => $( "v"+k[0].toUpperCase()+k.slice(1) ).classList.toggle("on", k === v));
   $("tabbar").style.display = v === "home" ? "" : "none";
   document.querySelectorAll(".tab").forEach((b,i) => b.classList.toggle("on", v==="home"&&i===0));
