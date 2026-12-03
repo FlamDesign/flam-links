@@ -4,6 +4,6 @@ A concept demo of the france.tv mobile app with Flicks, Flam's zero latency inte
 
 Built by Flam for partner conversations. Not affiliated with or endorsed by France Télévisions, FranceTV Publicité or the advertisers shown.
 
-Advertisers: Zara, L'Oréal Paris, Valentino Beauty. Programmes, shorts, ratings, review counts and poll results are invented. Prices on the Zara looks come from Flam's runway demo data. Brand logos are the brands' own (france.tv, Zara, L'Oréal Paris, Valentino Beauty), in img/. Photos via Unsplash.
+Advertisers: Zara, L'Oréal Paris, Valentino Beauty. Programmes, shorts, ratings and review counts are invented. Prices on the Zara looks come from Flam's runway demo data. Brand logos are the brands' own (france.tv, Zara, L'Oréal Paris, Valentino Beauty), in img/. Photos via Unsplash.
 
-Notes: the platform draws its own labels and overlays around each Flick (Publicité label, slider skin, shoppable band, poll), never on top of the Flick's own variant controls.
+Notes: the platform draws its own labels and overlays around each Flick (Publicité label, slider skin, shoppable card), never on top of the Flick's own variant controls.
