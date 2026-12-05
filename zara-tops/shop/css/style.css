@@ -207,3 +207,7 @@ img { display: block; max-width: 100%; }
   .bag-total { padding-left: 12px; gap: 12px; font-size: 11px; }
   .bag-total .btn { width: 130px; }
 }
+
+/* the real ZARA logo (svg) in place of the typed wordmark */
+.logo { transform: none; letter-spacing: 0; line-height: 0; display: inline-block; }
+.logo svg.zlogo { height: .8em; width: auto; display: block; fill: currentColor; }
