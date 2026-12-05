@@ -71,8 +71,11 @@ const CSS = `
 .hubroot #ctr button { pointer-events: auto; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: var(--glass); color: #fff; cursor: pointer;
   transition: transform .18s ease }
 .hubroot #ctr button:active { transform: scale(.9) }
-.hubroot #sound { width: 36px; height: 36px }
-.hubroot #sound svg { width: 19px; height: 19px }
+.hubroot #top #sound { pointer-events: auto; flex: none; width: 36px; height: 36px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: var(--glass); color: #fff;
+  display: grid; place-items: center; cursor: pointer; transition: transform .12s ease }
+.hubroot #top #sound:active { transform: scale(.88) }
+.hubroot #top #sound svg { width: 19px; height: 19px; stroke-width: 0 }
+.hubroot #top #sound ~ #checkout { margin-left: 6px }
 .hubroot #play { width: 59px; height: 59px }
 .hubroot #play svg { width: 22px; height: 22px; margin-left: 3px }
 .hubroot #ring { position: absolute; z-index: 2; left: 0; right: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; pointer-events: auto }
@@ -214,8 +217,8 @@ function mount(host, opts = {}) {
   root.className = 'hubroot' + (opts.inset ? ' inset' : '');
   root.innerHTML = `<div id="stage" role="img" aria-label="The model walking the runway in the chosen look"><img id="poster" alt=""></div>
 <div id="ui"><div id="disc"></div><div id="shadeB"></div>
-<div id="top"><button id="back" type="button" aria-label="Back">${ICON.back}</button><span class="brand">ZARA</span>${opts.deep ? '<a id="deep" href="deep/">Deep dive</a>' : ''}<a id="checkout" href="shop/bag.html" aria-label="Bag">${ICON.bag}<b id="count" hidden>0</b></a></div>
-<div id="hold" hidden>${ICON.off}<span>Tap for sound</span></div><div id="ctr" hidden><button id="sound" type="button" aria-label="Sound" aria-pressed="true"></button><button id="play" type="button" aria-label="Play">${ICON.play}</button></div>
+<div id="top"><button id="back" type="button" aria-label="Back">${ICON.back}</button><span class="brand">ZARA</span>${opts.deep ? '<a id="deep" href="deep/">Deep dive</a>' : ''}<button id="sound" type="button" aria-label="Sound" aria-pressed="true"></button><a id="checkout" href="shop/bag.html" aria-label="Bag">${ICON.bag}<b id="count" hidden>0</b></a></div>
+<div id="hold" hidden>${ICON.off}<span>Tap for sound</span></div><div id="ctr" hidden><button id="play" type="button" aria-label="Play">${ICON.play}</button></div>
 <div id="ring" role="listbox" tabindex="0" aria-label="Looks" aria-orientation="horizontal"></div>
 <div id="cats" role="group" aria-label="Categories"></div>
 <div id="info"><p id="name" aria-hidden="true"></p><p id="price"></p></div>
