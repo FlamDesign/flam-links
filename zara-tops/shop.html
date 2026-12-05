@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>Product Looks Demo</title>
+<!--
+  The v3 home page: the product looks hub full screen. The hub itself is hub.js (asked 30 Nov: the reels page opens the
+  same hub in a drawer, without an iframe), which says what it does; this page only mounts it, on the category asked for
+  by ?c= (?c=dress), with the deep dive link. Nothing here may describe how the looks are made; the deep dive (deep/)
+  does that, behind its own gate.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #000; color: #fff;
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif }
+  #boot { position: fixed; left: 16px; right: 16px; top: 42%; margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(140,24,24,.92); text-align: center }
+</style>
+</head>
+<body>
+<p id="boot" role="alert" hidden></p>
+<script>
+'use strict';
+const s = document.createElement('script');
+s.src = 'hub.js?v=' + Date.now();                   // never a cached copy: python's server sends no cache headers
+const mount = (cat, look) => Hub.mount(document.body, { cat, look, inset: true, deep: false });
+// Back from the shop (30 Nov: on an iPhone the hub showed E22 after the cart: a page Safari restores from its back/forward
+// cache cannot load its videos again): never resumed. The site serves it no-store, a page restored anyway reloads itself,
+// and the hub comes back on its category and look; the bag survives (hub-back).
+let back = null;
+try {
+  const t = (performance.getEntriesByType('navigation')[0] || {}).type;
+  back = JSON.parse(sessionStorage.getItem('hub-restore') || 'null'); sessionStorage.removeItem('hub-restore');
+  if (!(t === 'back_forward' || (t === 'reload' && sessionStorage.getItem('hub-back')))) back = null;
+} catch (e) {}
+s.onload = () => { window.hub = back ? mount(back.cat, back.look) : mount(new URLSearchParams(location.search).get('c') || ''); };
+addEventListener('pagehide', () => { try { if (window.hub) { const st = hub.state(); sessionStorage.setItem('hub-restore', JSON.stringify({ cat: (st.cat || '').toLowerCase(), look: st.sel })); } } catch (e) {} });
+addEventListener('pageshow', e => { if (e.persisted) { try { sessionStorage.setItem('hub-back', '1'); } catch (er) {} location.reload(); } });
+s.onerror = () => { const b = document.getElementById('boot'); b.hidden = false; b.textContent = 'Something went wrong (E25). Reload the page.'; };
+document.head.append(s);
+</script>
+</body>
+</html>

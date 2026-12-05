@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZARA Clone | Log in or register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-banner">Demo clone · dummy login · not affiliated with Zara</div>
+  <div class="auth">
+    <div class="auth-form">
+      <a href="index.html" class="logo">ZARA</a>
+      <div id="step"></div>
+    </div>
+    <div class="auth-img" id="authImg" aria-hidden="true"></div>
+  </div>
+  <script src="js/products-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const { Auth, toast, DEMO } = ZC;
+    const loginPick = ZC.PRODUCTS.find((p) => p.photos.some((x) => x.kind === 'a')) || ZC.PRODUCTS[0];
+    if (loginPick) document.getElementById('authImg').innerHTML = `<img src="${ZC.heroPhoto(loginPick)}" alt="">`;
+    const step = document.getElementById('step');
+    const next = new URLSearchParams(location.search).get('next') || 'account.html';
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let email = '';
+
+    if (Auth.current()) location.replace(next);
+
+    const field = (id, label, type = 'text', extra = '') => `
+      <div class="field" id="f-${id}"><label for="${id}">${label}</label>
+        <input id="${id}" type="${type}" ${extra}>${type === 'password' ? '<button type="button" class="eye" data-eye="' + id + '">Show</button>' : ''}
+        <div class="msg"></div></div>`;
+    const setErr = (id, msg) => { const f = document.getElementById('f-' + id); f.classList.toggle('err', !!msg); f.querySelector('.msg').textContent = msg || ''; };
+    const wireEyes = () => document.querySelectorAll('[data-eye]').forEach((b) => (b.onclick = () => {
+      const i = document.getElementById(b.dataset.eye); const show = i.type === 'password';
+      i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show';
+    }));
+
+    function stepEmail() {
+      step.innerHTML = `
+        <h1>Log in or register</h1>
+        <form id="form" novalidate>${field('email', 'Email', 'email', 'autocomplete="email" autofocus')}
+          <button class="btn">Continue</button></form>
+        <div class="auth-hint">Dummy login — try <b>${DEMO.email}</b> / <b>${DEMO.password}</b>, or enter any new email to create a local test account.</div>
+        <div class="alt">
+          <h2>Access with</h2>
+          <p>Social login is not wired up in this demo.</p>
+          <button class="btn ghost" data-social>Continue with QR</button>
+          <button class="btn ghost" data-social>Continue with Google</button>
+          <button class="btn ghost" data-social>Continue with Apple</button>
+        </div>`;
+      document.querySelectorAll('[data-social]').forEach((b) => (b.onclick = () => toast('Social login is not available in the demo')));
+      document.getElementById('email').value = email;
+      document.getElementById('form').onsubmit = (e) => {
+        e.preventDefault();
+        email = document.getElementById('email').value.trim();
+        if (!emailRe.test(email)) return setErr('email', 'Enter a valid email address.');
+        Auth.exists(email) ? stepPassword() : stepRegister();
+      };
+    }
+
+    function whoRow() { return `<div class="who"><span>${email}</span><a href="#" class="link-under" id="change">Change</a></div>`; }
+    function wireChange() { document.getElementById('change').onclick = (e) => { e.preventDefault(); stepEmail(); }; }
+
+    function stepPassword() {
+      step.innerHTML = `<h1>Log in</h1>${whoRow()}
+        <form id="form" novalidate>${field('password', 'Password', 'password', 'autocomplete="current-password" autofocus')}
+          <button class="btn">Log in</button></form>
+        <p style="margin-top:18px"><a href="#" class="link-under" id="forgot">Have you forgotten your password?</a></p>`;
+      wireChange(); wireEyes();
+      document.getElementById('forgot').onclick = (e) => { e.preventDefault(); toast('Password reset is not part of the demo'); };
+      document.getElementById('form').onsubmit = (e) => {
+        e.preventDefault();
+        const r = Auth.login(email, document.getElementById('password').value);
+        if (!r.ok) return setErr('password', r.msg);
+        location.href = next;
+      };
+    }
+
+    function stepRegister() {
+      step.innerHTML = `<h1>Create your account</h1>${whoRow()}
+        <form id="form" novalidate>
+          ${field('name', 'Name', 'text', 'autocomplete="name" autofocus')}
+          ${field('phone', 'Phone (optional)', 'tel', 'autocomplete="tel"')}
+          ${field('password', 'Password', 'password', 'autocomplete="new-password"')}
+          <button class="btn">Create account</button></form>
+        <div class="auth-hint">This only creates an account in your browser's localStorage. Don't use a real password.</div>`;
+      wireChange(); wireEyes();
+      document.getElementById('form').onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const password = document.getElementById('password').value;
+        let bad = false;
+        setErr('name', name ? '' : (bad = true, 'Enter your name.'));
+        setErr('password', password.length >= 6 ? '' : (bad = true, 'Use at least 6 characters.'));
+        if (bad) return;
+        const r = Auth.register({ email, password, name, phone });
+        if (!r.ok) return setErr('name', r.msg);
+        location.href = next;
+      };
+    }
+
+    stepEmail();
+  </script>
+</body>
+</html>

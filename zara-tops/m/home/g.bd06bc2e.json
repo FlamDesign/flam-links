@@ -1,0 +1,439 @@
+{
+ "route": "tile_s24",
+ "looks": [
+  "Original",
+  "07034543",
+  "02008104",
+  "08050758",
+  "07484155",
+  "03564184",
+  "04387267",
+  "08101561",
+  "01390707",
+  "02298150",
+  "01971154",
+  "05039869302"
+ ],
+ "files": {
+  "base_full.hevc": {
+   "bytes": 1499676,
+   "what": "the base as a complete video: the Original"
+  },
+  "base_shared.bin": {
+   "bytes": 532935,
+   "what": "the base without the replaced tiles: shared by every look"
+  },
+  "looks/Original.tiles": {
+   "bytes": 967763,
+   "what": "what a switch to Original downloads: its tile slices"
+  },
+  "play/Original.mp4": {
+   "bytes": 1504654,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/07034543.tiles": {
+   "bytes": 1121400,
+   "what": "what a switch to 07034543 downloads: its tile slices"
+  },
+  "play/07034543.mp4": {
+   "bytes": 1658291,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/02008104.tiles": {
+   "bytes": 1184360,
+   "what": "what a switch to 02008104 downloads: its tile slices"
+  },
+  "play/02008104.mp4": {
+   "bytes": 1721251,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/08050758.tiles": {
+   "bytes": 740592,
+   "what": "what a switch to 08050758 downloads: its tile slices"
+  },
+  "play/08050758.mp4": {
+   "bytes": 1277483,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/07484155.tiles": {
+   "bytes": 872919,
+   "what": "what a switch to 07484155 downloads: its tile slices"
+  },
+  "play/07484155.mp4": {
+   "bytes": 1409810,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/03564184.tiles": {
+   "bytes": 963179,
+   "what": "what a switch to 03564184 downloads: its tile slices"
+  },
+  "play/03564184.mp4": {
+   "bytes": 1500070,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/04387267.tiles": {
+   "bytes": 858600,
+   "what": "what a switch to 04387267 downloads: its tile slices"
+  },
+  "play/04387267.mp4": {
+   "bytes": 1395491,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/08101561.tiles": {
+   "bytes": 1012072,
+   "what": "what a switch to 08101561 downloads: its tile slices"
+  },
+  "play/08101561.mp4": {
+   "bytes": 1548963,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/01390707.tiles": {
+   "bytes": 1093656,
+   "what": "what a switch to 01390707 downloads: its tile slices"
+  },
+  "play/01390707.mp4": {
+   "bytes": 1630547,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/02298150.tiles": {
+   "bytes": 782531,
+   "what": "what a switch to 02298150 downloads: its tile slices"
+  },
+  "play/02298150.mp4": {
+   "bytes": 1319422,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/01971154.tiles": {
+   "bytes": 845360,
+   "what": "what a switch to 01971154 downloads: its tile slices"
+  },
+  "play/01971154.mp4": {
+   "bytes": 1382251,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "looks/05039869302.tiles": {
+   "bytes": 825509,
+   "what": "what a switch to 05039869302 downloads: its tile slices"
+  },
+  "play/05039869302.mp4": {
+   "bytes": 1362400,
+   "what": "playable: the base with the look's tiles spliced in (bit-exact)"
+  },
+  "audio.m4a": {
+   "bytes": 343495,
+   "what": "the experience's only audio: the base loop's own AAC track, copied; every look plays over it"
+  }
+ },
+ "base_keyframes": [
+  0,
+  24,
+  48,
+  72,
+  96,
+  120,
+  144,
+  168,
+  192,
+  216,
+  240,
+  264,
+  288,
+  312,
+  336
+ ],
+ "look_keyframes": [
+  0,
+  24,
+  48,
+  72,
+  96,
+  120,
+  144,
+  168,
+  192,
+  216,
+  240,
+  264,
+  288,
+  312,
+  336
+ ],
+ "grid": [
+  {
+   "frames": [
+    0,
+    24
+   ],
+   "cols": [
+    256
+   ],
+   "rows": [
+    448,
+    1600
+   ],
+   "set": [
+    3
+   ],
+   "area": 0.4578
+  },
+  {
+   "frames": [
+    24,
+    48
+   ],
+   "cols": [],
+   "rows": [
+    320,
+    1536
+   ],
+   "set": [
+    1
+   ],
+   "area": 0.6333
+  },
+  {
+   "frames": [
+    48,
+    72
+   ],
+   "cols": [
+    256
+   ],
+   "rows": [
+    320,
+    1792
+   ],
+   "set": [
+    3
+   ],
+   "area": 0.5849
+  },
+  {
+   "frames": [
+    72,
+    96
+   ],
+   "cols": [],
+   "rows": [
+    256,
+    1536
+   ],
+   "set": [
+    1
+   ],
+   "area": 0.6667
+  },
+  {
+   "frames": [
+    96,
+    120
+   ],
+   "cols": [],
+   "rows": [
+    256,
+    1472
+   ],
+   "set": [
+    1
+   ],
+   "area": 0.6333
+  },
+  {
+   "frames": [
+    120,
+    144
+   ],
+   "cols": [
+    256
+   ],
+   "rows": [
+    192,
+    1728
+   ],
+   "set": [
+    3
+   ],
+   "area": 0.6104
+  },
+  {
+   "frames": [
+    144,
+    168
+   ],
+   "cols": [
+    256
+   ],
+   "rows": [
+    320,
+    1664
+   ],
+   "set": [
+    3
+   ],
+   "area": 0.5341
+  },
+  {
+   "frames": [
+    168,
+    192
+   ],
+   "cols": [
+    256
+   ],
+   "rows": [
+    448,
+    1600
+   ],
+   "set": [
+    3
+   ],
+   "area": 0.4578
+  },
+  {
+   "frames": [
+    192,
+    216
+   ],
+   "cols": [
+    256,
+    768
+   ],
+   "rows": [
+    448,
+    1152
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1738
+  },
+  {
+   "frames": [
+    216,
+    240
+   ],
+   "cols": [
+    320,
+    768
+   ],
+   "rows": [
+    512,
+    1216
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1521
+  },
+  {
+   "frames": [
+    240,
+    264
+   ],
+   "cols": [
+    320,
+    768
+   ],
+   "rows": [
+    512,
+    1280
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1659
+  },
+  {
+   "frames": [
+    264,
+    288
+   ],
+   "cols": [
+    256,
+    704
+   ],
+   "rows": [
+    512,
+    1152
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1383
+  },
+  {
+   "frames": [
+    288,
+    312
+   ],
+   "cols": [
+    256,
+    704
+   ],
+   "rows": [
+    512,
+    1088
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1244
+  },
+  {
+   "frames": [
+    312,
+    336
+   ],
+   "cols": [
+    256,
+    768
+   ],
+   "rows": [
+    512,
+    1216
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1738
+  },
+  {
+   "frames": [
+    336,
+    339
+   ],
+   "cols": [
+    256,
+    768
+   ],
+   "rows": [
+    448,
+    1216
+   ],
+   "set": [
+    4
+   ],
+   "area": 0.1896
+  }
+ ],
+ "audio": {
+  "file": "audio.m4a",
+  "bytes": 343495,
+  "s": 14.112,
+  "note": "the base loop's own track, shared by every look; downloaded once; not in totals (video only)"
+ },
+ "totals": {
+  "original_only": 1499676,
+  "one_switch_mean": 2437078,
+  "one_switch_min": 2241290,
+  "one_switch_max": 2685058,
+  "all_looks": 11800876,
+  "psnr_looks": {
+   "frame": 44.21,
+   "hull": 42.51,
+   "worst_hull": 39.18,
+   "worst_look": "02008104"
+  }
+ },
+ "made_by": "sku_routes.py, then sku_assets.py"
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZARA Clone | India</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="slides" id="slides"></main>
+  <script src="js/products-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    ZC.mountChrome();
+    const { PRODUCTS, esc, fmt, heroPhoto } = ZC;
+    // One full-screen slide per product, using its first on-model photo where there is one.
+    const slides = PRODUCTS.map((p) => `<section class="slide photo">
+        <div class="bg" style="background-image:url('${heroPhoto(p)}')"></div>
+        <div class="slide-copy">
+          <h2>${esc(p.name)}</h2>
+          <p>${ZC.priceHtml(p)}</p>
+          <a class="cta" href="product.html?id=${p.id}">Shop now</a>
+        </div>
+        <span class="scroll-hint">Scroll down</span>
+      </section>`);
+    slides.push(`<section class="slide-foot"><div class="foot">
+        <h4>Join our newsletter</h4>
+        <form class="newsletter" id="nl"><input type="email" placeholder="Email" required><button>Subscribe</button></form>
+        <div class="social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Pinterest</a><a href="#">YouTube</a><a href="#">Spotify</a></div>
+        <p class="fine">This is a front-end learning clone built for demo purposes. It is not affiliated with, endorsed by, or connected to Zara or Inditex. No real orders, payments or accounts.</p>
+      </div></section>`);
+    document.getElementById('slides').innerHTML = slides.join('');
+    document.getElementById('nl').onsubmit = (e) => { e.preventDefault(); e.target.reset(); ZC.toast('Subscribed (demo)'); };
+  </script>
+</body>
+</html>

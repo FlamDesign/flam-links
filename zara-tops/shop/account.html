@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZARA Clone | My account</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page"><div class="list-page" id="acct"></div></main>
+  <script src="js/products-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const user = ZC.Auth.current();
+    if (!user) location.replace('login.html?next=account.html');
+    else {
+      ZC.mountChrome();
+      const orders = ZC.store.get('zc_orders_' + user.email, []);
+      document.getElementById('acct').innerHTML = `
+        <h1>Hello, ${user.name}</h1>
+        <div class="acct-grid">
+          <nav><a href="#">Profile</a><a href="#orders">Purchases</a><a href="bag.html">Bag</a><a href="#" id="logout">Log out</a></nav>
+          <div>
+            <div class="acct-box">
+              <div><b>EMAIL</b> &nbsp; ${user.email}</div>
+              <div><b>NAME</b> &nbsp; ${user.name}</div>
+              <div><b>PHONE</b> &nbsp; ${user.phone || '—'}</div>
+            </div>
+            <h1 id="orders" style="margin-top:40px">Purchases</h1>
+            ${orders.length ? orders.map((o) => `<div class="acct-box" style="margin-bottom:10px">ORDER ${o.id} · ${new Date(o.at).toLocaleDateString('en-IN')} · ${o.count} item(s) · ${ZC.fmt(o.total)}</div>`).join('')
+              : '<p class="empty">No purchases yet.</p>'}
+          </div>
+        </div>`;
+      document.getElementById('logout').onclick = (e) => { e.preventDefault(); ZC.Auth.logout(); location.href = 'index.html'; };
+    }
+  </script>
+</body>
+</html>

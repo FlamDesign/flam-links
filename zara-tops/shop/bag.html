@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZARA Clone | Bag</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page"><div class="list-page"><h1 id="title">Bag</h1><div id="items"></div></div></main>
+  <div class="bag-total" id="total" hidden></div>
+  <script src="js/products-data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    ZC.mountChrome();
+    const { byId, esc } = ZC;
+    function render() {
+      const items = ZC.Bag.items();
+      document.getElementById('title').textContent = `Bag (${ZC.Bag.count()})`;
+      const box = document.getElementById('items'); const total = document.getElementById('total');
+      if (!items.length) { box.innerHTML = '<p class="empty">Your bag is empty.</p>'; total.hidden = true; return; }
+      box.className = 'bag-items';
+      box.innerHTML = items.map((i, idx) => {
+        const p = byId[i.id];
+        return `<div class="bag-item"><a href="product.html?id=${p.id}"><img src="${p.img}" alt="${esc(p.name)}"</a>
+          <div class="meta">${esc(p.name)}<br>${ZC.fmt(p.price)}<br>Size ${i.size}
+            <div class="qty"><button data-q="${idx}" data-d="-1">−</button>${i.qty}<button data-q="${idx}" data-d="1">+</button></div></div></div>`;
+      }).join('');
+      const sum = items.reduce((a, i) => a + byId[i.id].price * i.qty, 0);
+      total.hidden = false;
+      total.innerHTML = `<span>Total &nbsp; ${ZC.fmt(sum)}</span><button class="btn" id="checkout">Continue</button>`;
+      document.getElementById('checkout').onclick = () => {
+        const user = ZC.Auth.current();
+        if (!user) { location.href = 'login.html?next=bag.html'; return; }
+        const key = 'zc_orders_' + user.email;
+        const orders = ZC.store.get(key, []);
+        orders.unshift({ id: 'DEMO' + Date.now().toString().slice(-6), at: Date.now(), count: ZC.Bag.count(), total: sum });
+        ZC.store.set(key, orders); ZC.Bag.clear(); render();
+        ZC.toast('Demo order placed — no payment taken');
+      };
+    }
+    document.getElementById('items').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-q]'); if (!b) return;
+      const items = ZC.Bag.items(); const i = +b.dataset.q;
+      const r = ZC.Bag.setQty(i, items[i].qty + +b.dataset.d);
+      if (!r.ok) ZC.toast(r.msg);
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
