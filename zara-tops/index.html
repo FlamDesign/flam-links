@@ -159,7 +159,7 @@ async function ads() {
     out.push({ ad: true, off, f: `m/${c.dir}/${m.ad}`, u: 'zara', n: ['48.9K', '1,204', '3,310'],
       kicker: off ? 'Christmas Sale' : 'Christmas Edit', big: off ? `Up to\n${off}% off` : 'New in', sub: `${c.name} · ${styles} styles`,
       c: off ? `Christmas Sale: up to ${off}% off. See every style on the runway, then pick yours.` : 'The Christmas edit is here. See every style on the runway, then pick yours.',
-      cta: off ? 'Shop the sale' : `Shop ${c.name}`, href: `shop.html?c=${encodeURIComponent(c.name.toLowerCase())}`, cat: c.name.toLowerCase() });
+      cta: off ? 'Shop the sale' : 'Shop now', href: `shop.html?c=${encodeURIComponent(c.name.toLowerCase())}`, cat: c.name.toLowerCase() });
   }
   return out;
 }
