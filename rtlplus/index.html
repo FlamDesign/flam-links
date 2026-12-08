@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RTL+ × Flicks · Pause Ads und Showcase (Konzept)</title>
+<title>RTL+ × Flicks · Pause Ads und Channel Sponsoring (Konzept)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
@@ -461,6 +461,7 @@ body.mobile .vback{top:calc(max(10px,env(safe-area-inset-top)) + 46px)}
 .rtl-logo.sm{transform:scale(.8);transform-origin:left center}
 .vchips{display:flex;gap:8px;padding:18px 20px 0;overflow-x:auto;scrollbar-width:none}.vchips::-webkit-scrollbar{display:none}
 .vchips span{flex:none;background:#fff;color:#000;font-weight:700;font-size:14px;border-radius:6px;padding:9px 18px}
+.bl.sa{font-size:5.6px;letter-spacing:.6px;font-weight:800}.bl.as{font-size:8px;font-weight:800;letter-spacing:.3px;font-style:italic}.bstrip .hd .wm.bo{font-family:inherit;font-weight:800;font-style:italic;font-size:17px;letter-spacing:1px}
 .bl.gu{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:7.5px;letter-spacing:1px;font-weight:400}
 .bl.co{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:7px;letter-spacing:.6px;font-weight:400;background:#000;color:#fff;border:1px solid #333}
 </style>
@@ -547,8 +548,15 @@ const IMG = {
   village2: U("photo-1573031522107-b9447e67479c",400,600)
 };
 
+/* German words laid over the Samsung and ASUS Flicks (their creatives render in a sealed frame). Design px. */
+const SAMSUNG_PATCH = [
+  { x:380, y:78, w:160, h:36, css:"background:#000;text-align:right;font:500 12px/1.35 Manrope,sans-serif;color:#fff", html:'Gemacht für modernes Wohnen<br><span style="color:#5fc4c4">Intelligente Kühlung</span>' },
+  { x:10, y:258, w:110, h:32, css:"background:#000;font:500 10.5px/1.3 Manrope,sans-serif;color:#9a9a9a", html:'Entdecke jeden Stil' },
+  { x:20, y:485, w:142, h:38, cta:true, css:"background:#1b1b1b;border:1.5px solid #cfcfcf;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13px Manrope,sans-serif;color:#fff", html:'Mehr entdecken <span style="font-size:15px">→</span>' }
+];
+const ASUS_PATCH = [];
 window.APP = {
-  L10N: { text: {"Shop now":"Jetzt shoppen","BUY NOW":"Jetzt kaufen","Tap for sound":"Tippen für Ton","Sound":"Ton","Play":"Abspielen","Back":"Zurück"} },
+  L10N: { text: {"Shop now":"Jetzt shoppen","BUY NOW":"JETZT KAUFEN","Tap for sound":"Tippen für Ton","Sound":"Ton","Play":"Abspielen","Back":"Zurück"} },
   T: { wait:"Der Flick reagiert noch nicht", fail:"Der Flick konnte nicht laden", paused:"pausiert", demo:"In dieser Demo funktionieren Start, die Serie und der Player" },
   ICON: {
     play:`<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`,
@@ -558,30 +566,31 @@ window.APP = {
     chev:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M9 5l7 7-7 7"/></svg>`
   },
   FLICKS: {
-    gucci: { kind:"tag", name:"Gucci", src:"https://flicks.flamapp.live/sfb39l/ad.js", w:540, h:960, site:"https://www.gucci.com/de/de/" },
-    coach: { kind:"tag", name:"Coach", src:"https://flicks.flamapp.live/d81eio/ad.js", w:540, h:540, site:"https://de.coach.com/de_DE" }
+    samsung: { kind:"tag", sealed:true, name:"Samsung", src:"https://native-ads.appless.workers.dev/6a9965cd71d2f0e661673a6e_g7m50h/ad.js", w:540, h:540, site:"https://www.samsung.com/de/", patch:SAMSUNG_PATCH },
+    asus: { kind:"tag", sealed:true, name:"ASUS", src:"https://native-ads-dev.appless.workers.dev/6a90bb2a3252dba34b486be9_pporu5/ad.js", w:540, h:960, site:"https://www.asus.com/de/", patch:ASUS_PATCH },
+    bose: { kind:"tag", name:"Bose", src:"https://native-ads-dev.appless.workers.dev/6a9733389e74536944cd96bd_baspn2/ad.js", w:540, h:540, site:"https://www.bose.de/" }
   },
   PROG: { show:"Kaltes Ufer", ep:"S1 F3 · Die Brücke", dur:2760, start:1322, still:IMG.prog },
-  PAUSE_ORDER: ["gucci","coach"],
+  PAUSE_ORDER: ["samsung","asus"],
   pauseHTML(which, H){
     const boxH = H - 32, fH = boxH - 24;
-    if(which === "gucci"){
+    if(which === "asus"){
       const fW = Math.round(fH*540/960);
-      return `<span class="adlbl">Anzeige</span>${slotHTML("gucci", fW, fH)}
+      return `<span class="adlbl">Anzeige</span>${slotHTML("asus", fW, fH)}
         <div class="adinfo">
-          <div class="br"><span class="bl gu">GUCCI</span><div><div class="bn">Gucci</div><div class="bs">gucci.com · Gesponsert</div></div></div>
-          <h4>Die neuen Looks, einer nach dem anderen</h4>
-          <div class="note" style="margin-top:4px">Tippe auf einen Look im Video und sieh ihn sofort am Model.</div>
-          <a class="ctab vl" href="#" onclick="openExit('https://www.gucci.com/de/de/');return false">Auf gucci.com ansehen</a>
+          <div class="br"><span class="bl as">ASUS</span><div><div class="bn">ASUS</div><div class="bs">asus.com · Gesponsert</div></div></div>
+          <h4>Ein Laptop für Gaming, Kreativität und Arbeit</h4>
+          <div class="note" style="margin-top:4px">Wähle im Video, wofür du ihn brauchst, und sieh das passende Modell.</div>
+          <a class="ctab vl" href="#" onclick="openExit('https://www.asus.com/de/');return false">Auf asus.com ansehen</a>
         </div>`;
     }
     const fW = fH;
-    return `<span class="adlbl">Anzeige</span>${slotHTML("coach", fW, fH)}
+    return `<span class="adlbl">Anzeige</span>${slotHTML("samsung", fW, fH)}
       <div class="adinfo">
-        <div class="br"><span class="bl co">COACH</span><div><div class="bn">Coach</div><div class="bs">coach.com · Gesponsert</div></div></div>
-        <h4>Drei Taschen, ein Look</h4>
-        <div class="note" style="margin-top:4px">Tippe auf eine Tasche im Video und sieh sie sofort in der Hand.</div>
-        <a class="ctab vl" href="#" onclick="openExit('https://de.coach.com/de_DE');return false">Auf coach.com ansehen</a>
+        <div class="br"><span class="bl sa">SAMSUNG</span><div><div class="bn">Samsung</div><div class="bs">samsung.com · Gesponsert</div></div></div>
+        <h4>Kühlschränke für modernes Wohnen</h4>
+        <div class="note" style="margin-top:4px">Wähle im Video ein Modell und sieh es in deiner Küche.</div>
+        <a class="ctab vl" href="#" onclick="openExit('https://www.samsung.com/de/');return false">Auf samsung.com ansehen</a>
       </div>`;
   },
   renderHome(){
@@ -598,9 +607,10 @@ window.APP = {
         <div class="vland" onclick="${c[4]?"go('prog')":"toast('Öffne Kaltes Ufer für die Demo')"}"><div class="th"><img src="${c[2]}" alt=""><div class="pb"><b style="width:${c[3]}%"></b></div></div><div class="t1">${c[0]}</div><div class="t2">${c[1]}</div></div>`).join("")}
     </div></div>
     <div class="bstrip" id="bstrip">
-      <div class="hd"><span class="wm">COACH</span><span class="sp">präsentiert</span><span class="adt">Anzeige</span></div>
-      <div class="row">${slotHTML("coach", 180, 180).replace('class="fhost"','class="fhost inl"')}
-        <div class="cp"><b>Taschen der Saison</b><p>Drei Taschen, ein Look. Wähle deine direkt im Video.</p><span class="vbtn" onclick="openExit('https://de.coach.com/de_DE')">Taschen entdecken</span></div></div>
+      <div class="hd"><span class="sp" style="font-weight:700;color:#fff;font-size:15px">Reality-Welt</span><span class="sp">präsentiert von</span><span class="wm bo">BOSE</span><span class="adt">Anzeige</span></div>
+      <div class="row">${slotHTML("bose", 180, 180).replace('class="fhost"','class="fhost inl"')}
+        <div class="cp"><b>Mittendrin, mit Bose</b><p>QuietComfort Ultra Earbuds in drei Farben. Wähle deine direkt im Video.</p><span class="vbtn" onclick="openExit('https://www.bose.de/')">Jetzt entdecken</span></div></div>
+      <div class="vrail" style="margin-top:14px">${[["Liebesinsel",IMG.ocean],["Villa Sonne",IMG.cafe],["Paare im Test",IMG.paris],["Sommerhaus",IMG.village2]].map(c=>`<div class="vpost" onclick="toast('Öffne Kaltes Ufer für die Demo')"><div class="th" style="height:150px"><img src="${c[1]}" alt=""><div class="ttl">${c[0]}</div></div></div>`).join("")}</div>
     </div>
     <div class="vsec"><h3>Krimiserien ${APP.ICON.chev}</h3><div class="vrail">${posters([["Kaltes Ufer",IMG.lake,"NEUE FOLGE",true],["Moorland",IMG.forest,"DONNERSTAGS"],["Mordfall",IMG.doc,""],["Hafenwache",IMG.village2,"NEU"]])}</div></div>
     <div class="vsec"><h3>Neu auf RTL+ ${APP.ICON.chev}</h3><div class="vrail">${posters([["Sommer am Meer",IMG.ocean,""],["Großstadt",IMG.paris,"NEU"],["Der Wald",IMG.polar,""],["Café Nord",IMG.cafe,"MONTAGS"]])}</div></div>
@@ -622,9 +632,9 @@ window.APP = {
   },
   onView(v){ $("tabbar").style.display = (v === "home" || v === "prog") ? "" : "none"; },
   FORMATS: [
-    { n:"Pause Ad · Gucci", run(){ openAdPause("gucci"); }, on:s => s.inLand && s.ad === "gucci" },
-    { n:"Pause Ad · Coach", run(){ openAdPause("coach"); }, on:s => s.inLand && s.ad === "coach" },
-    { n:"Showcase · Coach", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => { const el = $("bstrip"); $("homeScroll").scrollTo({ top: el.offsetTop - 120, behavior:"smooth" }); }); }, on:s => s.view === "home" && !s.inLand }
+    { n:"Pause Ad · Samsung", run(){ openAdPause("samsung"); }, on:s => s.inLand && s.ad === "samsung" },
+    { n:"Pause Ad · ASUS", run(){ openAdPause("asus"); }, on:s => s.inLand && s.ad === "asus" },
+    { n:"Channel Sponsoring · Bose", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => { const el = $("bstrip"); $("homeScroll").scrollTo({ top: el.offsetTop - 120, behavior:"smooth" }); }); }, on:s => s.view === "home" && !s.inLand }
   ]
 };
 "use strict";
@@ -672,12 +682,21 @@ function mount(host){
   fr.title = `${f.name} Flick`;
   fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("scrolling","no");
   fr.width = f.w; fr.height = f.h; fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
-  if(f.kind === "tag") fr.srcdoc = tagDoc(id, f);
+  if(f.kind === "tag"){ fr.srcdoc = tagDoc(id, f); if(f.sealed) fr.addEventListener("load", () => setTimeout(() => setReady(id), 1500), { once:true }); }
   else { fr.src = f.sync ? f.url + (f.url.includes("?") ? "&" : "?") + "slot=" + id : f.url; fr.addEventListener("load", () => setReady(id), { once:true }); }
+  /* Sealed Flicks render in their own cross-origin frame, so their words cannot be rewritten in place:
+     f.patch lays the app-language words over the same spots (taps pass through, except CTA patches). */
+  let pt = null;
+  if(f.patch){
+    pt = document.createElement("div"); pt.className = "fpatch";
+    pt.style.cssText = `position:absolute;left:0;top:0;width:${f.w}px;height:${f.h}px;transform-origin:0 0;pointer-events:none;z-index:2`;
+    pt.innerHTML = f.patch.map((p,i) => `<div data-pi="${i}" style="position:absolute;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;${p.css||""};${p.cta?"pointer-events:auto;cursor:pointer":""}">${p.html}</div>`).join("");
+    pt.querySelectorAll("[data-pi]").forEach(el => { const p = f.patch[+el.dataset.pi]; if(p.cta) el.addEventListener("click", e => { e.stopPropagation(); openExit(f.site); }); });
+  }
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
-    const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
+    const sc = Math.min(w/f.w, h/f.h), tf = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; fr.style.transform = tf; if(pt) pt.style.transform = tf; };
   fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);
-  host.prepend(fr);
+  host.prepend(fr); if(pt) fr.after(pt);
   s.timer = setTimeout(() => {
     if(s.ready || s.error || !s.mounted) return;
     host.querySelector(".fstate")?.classList.add("hide");
@@ -688,7 +707,7 @@ function mount(host){
 function unmount(host){
   const id = host.dataset.slot, s = SLOTS[id]; if(!s || !s.mounted) return;
   clearTimeout(s.timer); s.mounted = false; s.ready = false; s.ro?.disconnect();
-  host.querySelector("iframe")?.remove(); host.querySelector(".fwarn")?.remove();
+  host.querySelector("iframe")?.remove(); host.querySelector(".fpatch")?.remove(); host.querySelector(".fwarn")?.remove();
   const st = host.querySelector(".fstate"); if(st) st.className = "fstate load";
 }
 function setReady(id){
