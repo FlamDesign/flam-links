@@ -825,8 +825,18 @@ function showAd(){
   const box = $("adbox");
   box.innerHTML = APP.pauseHTML(which, H);
   $("ap").classList.add("on");
+  fitAdbox();
   box.querySelectorAll(".fhost").forEach(mount);
   markFmt();
+}
+/* Short screens: shrink the pause shop window so it never runs past the player or under the resume column. */
+function fitAdbox(){
+  const box = $("adbox"), land = $("land"); if(!box || !land) return;
+  box.style.transform = ""; box.style.transformOrigin = "right center";
+  const W = parseFloat(getComputedStyle(land).width), res = document.querySelector("#ap .resume");
+  const resW = res ? Math.min(res.offsetWidth, 190) : 0, avail = W - 16 - 24 - resW - 12;
+  const bw = box.offsetWidth;
+  if(bw > avail && avail > 0){ box.style.transform = `scale(${(avail/bw).toFixed(3)})`; if(res) res.style.maxWidth = resW + "px"; }
 }
 function closeAd(){
   clearTimeout(apTimer);
@@ -930,9 +940,10 @@ function layout(){
   document.body.classList.toggle("mobile", mobile);
   const land = $("land"), dev = $("device");
   if(mobile){
-    const portrait = innerHeight >= innerWidth;
-    if(portrait){ land.style.setProperty("--W", innerHeight+"px"); land.style.setProperty("--H", innerWidth+"px"); land.classList.remove("flat"); document.body.classList.add("rot"); document.documentElement.style.setProperty("--LW", innerHeight+"px"); document.documentElement.style.setProperty("--LH", innerWidth+"px"); }
-    else { land.style.setProperty("--W", innerWidth+"px"); land.style.setProperty("--H", innerHeight+"px"); land.classList.add("flat"); document.body.classList.remove("rot"); }
+    const vv = window.visualViewport, VW = Math.round(vv ? vv.width : innerWidth), VH = Math.round(vv ? vv.height : innerHeight);
+    const portrait = VH >= VW;
+    if(portrait){ land.style.setProperty("--W", VH+"px"); land.style.setProperty("--H", VW+"px"); land.classList.remove("flat"); document.body.classList.add("rot"); document.documentElement.style.setProperty("--LW", VH+"px"); document.documentElement.style.setProperty("--LH", VW+"px"); }
+    else { land.style.setProperty("--W", VW+"px"); land.style.setProperty("--H", VH+"px"); land.classList.add("flat"); document.body.classList.remove("rot"); }
     dev.classList.remove("land");
   } else {
     land.style.setProperty("--W","844px"); land.style.setProperty("--H","390px"); land.classList.remove("flat");
@@ -944,6 +955,7 @@ function layout(){
     $("deviceWrap").style.width = (dw*s)+"px"; $("deviceWrap").style.height = (dh*s)+"px";
   }
 }
+if(window.visualViewport) visualViewport.addEventListener("resize", () => { layout(); if(inLand && curAd) fitAdbox(); });
 addEventListener("resize", () => {
   layout();
   if(view === "shorts"){ const i = activeShort; renderShorts(); requestAnimationFrame(() => scrollToShort(Math.max(0,i), false)); }
