@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>atresplayer × Flicks · Ad Pause y Shorts (concepto)</title>
+<title>atresplayer × Flicks · Ad Pause y series verticales (concepto)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -434,7 +434,7 @@ body.mobile #vShorts .sfeed{bottom:calc(62px + env(safe-area-inset-bottom))}
 <div id="stage">
   <aside id="side">
     <div class="brandline"><span class="atl sm" id="sideLogo"></span><span style="color:#5d5d63">×</span><span>Flicks</span></div>
-    <h1>La pausa y los Shorts se vuelven comprables, dentro del vídeo.</h1>
+    <h1>La pausa y las series verticales se vuelven comprables, dentro del vídeo.</h1>
     <div class="flist" id="flist"></div>
     <div class="concept">Concepto de Flam</div>
   </aside>
@@ -477,7 +477,7 @@ body.mobile #vShorts .sfeed{bottom:calc(62px + env(safe-area-inset-bottom))}
     <nav class="atabs" id="tabbar">
       <button class="atab on" data-t="home" onclick="go('home')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20h-5v-5H9v5H4z"/></svg></span>Inicio</button>
       <button class="atab" onclick="toast(APP.T.demo)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg></span>Directos</button>
-      <button class="atab" data-t="shorts" onclick="go('shorts',0)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>Shorts</button>
+      <button class="atab" data-t="shorts" onclick="go('shorts',0)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg></span>Flooxer</button>
       <button class="atab" onclick="toast(APP.T.demo)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>Buscador</button>
       <button class="atab" onclick="toast(APP.T.demo)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.2-2 3.2-3 5.5-3s4.3 1 5.5 3"/></svg></span>Usuario</button>
     </nav>
@@ -520,7 +520,7 @@ const IMG = {
 window.APP = {
   L10N: { text: {"Shop now": "Comprar ahora", "BUY NOW": "Comprar", "Elegance in Every Drop": "Elegancia en cada gota", "Tap for sound": "Toca para activar el sonido", "Tops": "Tops", "Dress": "Vestidos", "Sound": "Sonido", "Play": "Reproducir", "Back": "Volver", "Categories": "Categorías"},
     img: [{ key:"loreal_headline", w:1280, h:504, lines:[["OJOS QUE BRILLAN",800,150,178],["EN UN SOLO GESTO",800,150,320],["PORQUE TÚ LO VALES.",600,80,418]] }] },
-  T: { wait:"El Flick aún no responde", fail:"El Flick no se ha podido cargar", paused:"en pausa", demo:"En la demo funcionan Inicio, la serie, el reproductor y Shorts" },
+  T: { wait:"El Flick aún no responde", fail:"El Flick no se ha podido cargar", paused:"en pausa", demo:"En la demo funcionan Inicio, la serie, el reproductor y Flooxer" },
   ICON: {
     pause:`<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
     playW:`<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>`,
@@ -576,13 +576,10 @@ window.APP = {
       </div>`;
   },
   SHORTS: [
-    { kind:"org", title:"Una boda en Navidad", ep:"Capítulo 3", src:IMG.yoga, txt:"Ella juró no volver al pueblo. Hasta que él abrió la puerta del bar.", dur:10 },
-    { kind:"ad-zara", dur:20 },
-    { kind:"org", title:"Una boda en Navidad", ep:"Capítulo 4", src:IMG.forest, txt:"Una carta escondida lo cambia todo a dos días de la boda.", dur:10 },
-    { kind:"ad-loreal", dur:18 },
-    { kind:"org", title:"Una boda en Navidad", ep:"Capítulo 5", src:IMG.soup, txt:"La cena de Nochebuena. Y una silla vacía.", dur:10 },
+    { kind:"org", title:"Amor en Lavapiés", ep:"Capítulo 3", src:IMG.yoga, txt:"Ella juró no volver al barrio. Hasta que él abrió la puerta del bar.", dur:10 },
+    { kind:"org", title:"Amor en Lavapiés", ep:"Capítulo 4", src:IMG.forest, txt:"Una carta escondida lo cambia todo a dos días de la boda.", dur:10 },
     { kind:"ad-valentino", dur:16 },
-    { kind:"org", title:"Una boda en Navidad", ep:"Capítulo 6", src:IMG.paris, txt:"Madrid, las doce campanadas. Tiene que elegir.", dur:10 }
+    { kind:"org", title:"Amor en Lavapiés", ep:"Capítulo 5", src:IMG.paris, txt:"Madrid, las doce campanadas. Tiene que elegir.", dur:10 }
   ],
   shortHTML(s, i, W, slotH){
     const side = `<div class="side"><div>${APP.ICON.heart}${["24,1 mil","8.903","12,7 mil"][i%3]}</div><div>${APP.ICON.share}Compartir</div><div>${APP.ICON.plus}Mi lista</div></div>`;
@@ -618,8 +615,8 @@ window.APP = {
       ${[["Puerto Lumbre",IMG.prog,true],["Cocina de mercado",IMG.cook],["Picos de Europa",IMG.alps],["La gran cena",IMG.dinner]].map(c=>`
         <div class="acard" onclick="${c[2]?"go('prog')":"toast('Abre Puerto Lumbre para la demo')"}"><div class="th"><img src="${c[1]}" alt=""><span class="nb">Nuevo capítulo disponible</span></div></div>`).join("")}
     </div></div>
-    <div class="asec"><h3>Shorts</h3><div class="arail">
-      ${[["Una boda en Navidad",IMG.yoga],["Mi ex en la oficina",IMG.forest],["Verano en Cádiz",IMG.lake],["Secretos de familia",IMG.paris]].map(c=>`
+    <div class="asec"><h3>Series verticales · Flooxer</h3><div class="arail">
+      ${[["Amor en Lavapiés",IMG.yoga],["Mi ex en la oficina",IMG.forest],["Verano en Cádiz",IMG.lake],["Secretos de familia",IMG.paris]].map(c=>`
         <div class="ashort" onclick="go('shorts',0)"><div class="th"><img src="${c[1]}" alt=""><span class="fl">FLOOXER</span><div class="cap">${c[0]}</div></div></div>`).join("")}
     </div></div>
     <div class="asec"><h3>Series españolas</h3><div class="arail">
@@ -646,8 +643,7 @@ window.APP = {
   FORMATS: [
     { n:"Ad Pause · Zara", run(){ openAdPause("zara"); }, on:s => s.inLand && s.ad === "zara" },
     { n:"Ad Pause · L'Oréal Paris", run(){ openAdPause("loreal"); }, on:s => s.inLand && s.ad === "loreal" },
-    { n:"Shorts · Zara", run(){ openShort(1); }, on:s => s.view === "shorts" && s.short === 1 },
-    { n:"Shorts · Valentino Beauty", run(){ openShort(5); }, on:s => s.view === "shorts" && s.short === 5 }
+    { n:"Serie vertical Flooxer · Valentino Beauty", run(){ openShort(2); }, on:s => s.view === "shorts" && s.short === 2 }
   ]
 };
 "use strict";
@@ -695,12 +691,21 @@ function mount(host){
   fr.title = `${f.name} Flick`;
   fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("scrolling","no");
   fr.width = f.w; fr.height = f.h; fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
-  if(f.kind === "tag") fr.srcdoc = tagDoc(id, f);
+  if(f.kind === "tag"){ fr.srcdoc = tagDoc(id, f); if(f.sealed) fr.addEventListener("load", () => setTimeout(() => setReady(id), 1500), { once:true }); }
   else { fr.src = f.sync ? f.url + (f.url.includes("?") ? "&" : "?") + "slot=" + id : f.url; fr.addEventListener("load", () => setReady(id), { once:true }); }
+  /* Sealed Flicks render in their own cross-origin frame, so their words cannot be rewritten in place:
+     f.patch lays the app-language words over the same spots (taps pass through, except CTA patches). */
+  let pt = null;
+  if(f.patch){
+    pt = document.createElement("div"); pt.className = "fpatch";
+    pt.style.cssText = `position:absolute;left:0;top:0;width:${f.w}px;height:${f.h}px;transform-origin:0 0;pointer-events:none;z-index:2`;
+    pt.innerHTML = f.patch.map((p,i) => `<div data-pi="${i}" style="position:absolute;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;${p.css||""};${p.cta?"pointer-events:auto;cursor:pointer":""}">${p.html}</div>`).join("");
+    pt.querySelectorAll("[data-pi]").forEach(el => { const p = f.patch[+el.dataset.pi]; if(p.cta) el.addEventListener("click", e => { e.stopPropagation(); openExit(f.site); }); });
+  }
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
-    const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
+    const sc = Math.min(w/f.w, h/f.h), tf = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; fr.style.transform = tf; if(pt) pt.style.transform = tf; };
   fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);
-  host.prepend(fr);
+  host.prepend(fr); if(pt) fr.after(pt);
   s.timer = setTimeout(() => {
     if(s.ready || s.error || !s.mounted) return;
     host.querySelector(".fstate")?.classList.add("hide");
@@ -711,7 +716,7 @@ function mount(host){
 function unmount(host){
   const id = host.dataset.slot, s = SLOTS[id]; if(!s || !s.mounted) return;
   clearTimeout(s.timer); s.mounted = false; s.ready = false; s.ro?.disconnect();
-  host.querySelector("iframe")?.remove(); host.querySelector(".fwarn")?.remove();
+  host.querySelector("iframe")?.remove(); host.querySelector(".fpatch")?.remove(); host.querySelector(".fwarn")?.remove();
   const st = host.querySelector(".fstate"); if(st) st.className = "fstate load";
 }
 function setReady(id){

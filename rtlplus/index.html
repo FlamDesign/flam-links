@@ -461,7 +461,7 @@ body.mobile .vback{top:calc(max(10px,env(safe-area-inset-top)) + 46px)}
 .rtl-logo.sm{transform:scale(.8);transform-origin:left center}
 .vchips{display:flex;gap:8px;padding:18px 20px 0;overflow-x:auto;scrollbar-width:none}.vchips::-webkit-scrollbar{display:none}
 .vchips span{flex:none;background:#fff;color:#000;font-weight:700;font-size:14px;border-radius:6px;padding:9px 18px}
-.bl.sa{font-size:5.6px;letter-spacing:.6px;font-weight:800}.bl.as{font-size:8px;font-weight:800;letter-spacing:.3px;font-style:italic}.bstrip .hd .wm.bo{font-family:inherit;font-weight:800;font-style:italic;font-size:17px;letter-spacing:1px}
+.bl.gm{font-size:4.6px;line-height:1.15;letter-spacing:.4px;font-weight:800;text-align:center}.bl.sa{font-size:5.6px;letter-spacing:.6px;font-weight:800}.bl.as{font-size:8px;font-weight:800;letter-spacing:.3px;font-style:italic}.bstrip .hd .wm.bo{font-family:inherit;font-weight:800;font-style:italic;font-size:17px;letter-spacing:1px}
 .bl.gu{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:7.5px;letter-spacing:1px;font-weight:400}
 .bl.co{font-family:"Didot","Bodoni 72","Times New Roman",serif;font-size:7px;letter-spacing:.6px;font-weight:400;background:#000;color:#fff;border:1px solid #333}
 </style>
@@ -548,13 +548,15 @@ const IMG = {
   village2: U("photo-1573031522107-b9447e67479c",400,600)
 };
 
-/* German words laid over the Samsung and ASUS Flicks (their creatives render in a sealed frame). Design px. */
+/* German words laid over the Samsung and Gentle Monster Flicks (their creatives render in a sealed frame). Design px. */
 const SAMSUNG_PATCH = [
-  { x:380, y:78, w:160, h:36, css:"background:#000;text-align:right;font:500 12px/1.35 Manrope,sans-serif;color:#fff", html:'Gemacht für modernes Wohnen<br><span style="color:#5fc4c4">Intelligente Kühlung</span>' },
+  { x:378, y:70, w:162, h:48, css:"background:#000;text-align:right;font:500 12px/1.35 Manrope,sans-serif;color:#fff", html:'Gemacht für modernes Wohnen<br><span style="color:#5fc4c4">Intelligente Kühlung</span>' },
   { x:10, y:258, w:110, h:32, css:"background:#000;font:500 10.5px/1.3 Manrope,sans-serif;color:#9a9a9a", html:'Entdecke jeden Stil' },
-  { x:20, y:485, w:142, h:38, cta:true, css:"background:#1b1b1b;border:1.5px solid #cfcfcf;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13px Manrope,sans-serif;color:#fff", html:'Mehr entdecken <span style="font-size:15px">→</span>' }
+  { x:17, y:480, w:146, h:44, cta:true, css:"background:#1b1b1b;border:1.5px solid #cfcfcf;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13px Manrope,sans-serif;color:#fff", html:'Mehr entdecken <span style="font-size:15px">→</span>' }
 ];
-const ASUS_PATCH = [];
+const GENTLE_PATCH = [
+  { x:141, y:868, w:247, h:62, cta:true, css:"background:#fff;border-radius:31px;display:flex;align-items:center;justify-content:center;font:500 21px Manrope,sans-serif;letter-spacing:3px;color:#333", html:'JETZT SHOPPEN' }
+];
 window.APP = {
   L10N: { text: {"Shop now":"Jetzt shoppen","BUY NOW":"JETZT KAUFEN","Tap for sound":"Tippen für Ton","Sound":"Ton","Play":"Abspielen","Back":"Zurück"} },
   T: { wait:"Der Flick reagiert noch nicht", fail:"Der Flick konnte nicht laden", paused:"pausiert", demo:"In dieser Demo funktionieren Start, die Serie und der Player" },
@@ -567,21 +569,21 @@ window.APP = {
   },
   FLICKS: {
     samsung: { kind:"tag", sealed:true, name:"Samsung", src:"https://native-ads.appless.workers.dev/6a9965cd71d2f0e661673a6e_g7m50h/ad.js", w:540, h:540, site:"https://www.samsung.com/de/", patch:SAMSUNG_PATCH },
-    asus: { kind:"tag", sealed:true, name:"ASUS", src:"https://native-ads-dev.appless.workers.dev/6a90bb2a3252dba34b486be9_pporu5/ad.js", w:540, h:960, site:"https://www.asus.com/de/", patch:ASUS_PATCH },
+    gentle: { kind:"tag", sealed:true, name:"Gentle Monster", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_cop2tu/ad.js", w:540, h:960, site:"https://www.gentlemonster.com/", patch:GENTLE_PATCH },
     bose: { kind:"tag", name:"Bose", src:"https://native-ads-dev.appless.workers.dev/6a9733389e74536944cd96bd_baspn2/ad.js", w:540, h:540, site:"https://www.bose.de/" }
   },
   PROG: { show:"Kaltes Ufer", ep:"S1 F3 · Die Brücke", dur:2760, start:1322, still:IMG.prog },
-  PAUSE_ORDER: ["samsung","asus"],
+  PAUSE_ORDER: ["samsung","gentle"],
   pauseHTML(which, H){
     const boxH = H - 32, fH = boxH - 24;
-    if(which === "asus"){
+    if(which === "gentle"){
       const fW = Math.round(fH*540/960);
-      return `<span class="adlbl">Anzeige</span>${slotHTML("asus", fW, fH)}
+      return `<span class="adlbl">Anzeige</span>${slotHTML("gentle", fW, fH)}
         <div class="adinfo">
-          <div class="br"><span class="bl as">ASUS</span><div><div class="bn">ASUS</div><div class="bs">asus.com · Gesponsert</div></div></div>
-          <h4>Ein Laptop für Gaming, Kreativität und Arbeit</h4>
-          <div class="note" style="margin-top:4px">Wähle im Video, wofür du ihn brauchst, und sieh das passende Modell.</div>
-          <a class="ctab vl" href="#" onclick="openExit('https://www.asus.com/de/');return false">Auf asus.com ansehen</a>
+          <div class="br"><span class="bl gm">GENTLE<br>MONSTER</span><div><div class="bn">Gentle Monster</div><div class="bs">gentlemonster.com · Gesponsert</div></div></div>
+          <h4>Die neue Brillen-Kollektion aus Seoul</h4>
+          <div class="note" style="margin-top:4px">Wähle im Video ein Modell und sieh es sofort am Model.</div>
+          <a class="ctab vl" href="#" onclick="openExit('https://www.gentlemonster.com/');return false">Auf gentlemonster.com ansehen</a>
         </div>`;
     }
     const fW = fH;
@@ -633,7 +635,7 @@ window.APP = {
   onView(v){ $("tabbar").style.display = (v === "home" || v === "prog") ? "" : "none"; },
   FORMATS: [
     { n:"Pause Ad · Samsung", run(){ openAdPause("samsung"); }, on:s => s.inLand && s.ad === "samsung" },
-    { n:"Pause Ad · ASUS", run(){ openAdPause("asus"); }, on:s => s.inLand && s.ad === "asus" },
+    { n:"Pause Ad · Gentle Monster", run(){ openAdPause("gentle"); }, on:s => s.inLand && s.ad === "gentle" },
     { n:"Channel Sponsoring · Bose", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => { const el = $("bstrip"); $("homeScroll").scrollTo({ top: el.offsetTop - 120, behavior:"smooth" }); }); }, on:s => s.view === "home" && !s.inLand }
   ]
 };

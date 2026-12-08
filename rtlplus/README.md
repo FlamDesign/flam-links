@@ -1,7 +1,7 @@
 # RTL+ × Flicks (concept)
 
-An interactive concept of Flicks inside the RTL+ app, in German: a Pause Ad with Gucci (tap a look and see it on the model), a Pause Ad with Coach (tap a bag and see it in hand), and a Coach Showcase on the start page. Every Flick is live and tappable; the words inside the Flicks are shown in German.
+An interactive concept of Flicks inside the RTL+ app, in German, using RTL+ ad products sold by Ad Alliance: a Pause Ad with Samsung (pick a fridge in the video), a Pause Ad with Gentle Monster (pick a pair of glasses and see it on the model), and a Channel Sponsoring of the Reality world presented by Bose (pick an earbud colour). Every Flick is live and tappable; the words inside the Flicks are shown in German.
 
-Built by Flam for partner conversations. Not affiliated with or endorsed by RTL, RTL+ or the advertisers shown.
+Built by Flam for partner conversations. Not affiliated with or endorsed by RTL, RTL+, Ad Alliance or the advertisers shown.
 
-Advertisers: Gucci, Coach. Photos via Unsplash. The show "Kaltes Ufer" and all other titles are invented.
+Advertisers: Samsung, Gentle Monster, Bose. Photos via Unsplash. The show "Kaltes Ufer" and all other titles are invented.

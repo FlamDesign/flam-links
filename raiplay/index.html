@@ -665,12 +665,21 @@ function mount(host){
   fr.title = `${f.name} Flick`;
   fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("scrolling","no");
   fr.width = f.w; fr.height = f.h; fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
-  if(f.kind === "tag") fr.srcdoc = tagDoc(id, f);
+  if(f.kind === "tag"){ fr.srcdoc = tagDoc(id, f); if(f.sealed) fr.addEventListener("load", () => setTimeout(() => setReady(id), 1500), { once:true }); }
   else { fr.src = f.sync ? f.url + (f.url.includes("?") ? "&" : "?") + "slot=" + id : f.url; fr.addEventListener("load", () => setReady(id), { once:true }); }
+  /* Sealed Flicks render in their own cross-origin frame, so their words cannot be rewritten in place:
+     f.patch lays the app-language words over the same spots (taps pass through, except CTA patches). */
+  let pt = null;
+  if(f.patch){
+    pt = document.createElement("div"); pt.className = "fpatch";
+    pt.style.cssText = `position:absolute;left:0;top:0;width:${f.w}px;height:${f.h}px;transform-origin:0 0;pointer-events:none;z-index:2`;
+    pt.innerHTML = f.patch.map((p,i) => `<div data-pi="${i}" style="position:absolute;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;${p.css||""};${p.cta?"pointer-events:auto;cursor:pointer":""}">${p.html}</div>`).join("");
+    pt.querySelectorAll("[data-pi]").forEach(el => { const p = f.patch[+el.dataset.pi]; if(p.cta) el.addEventListener("click", e => { e.stopPropagation(); openExit(f.site); }); });
+  }
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
-    const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
+    const sc = Math.min(w/f.w, h/f.h), tf = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; fr.style.transform = tf; if(pt) pt.style.transform = tf; };
   fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);
-  host.prepend(fr);
+  host.prepend(fr); if(pt) fr.after(pt);
   s.timer = setTimeout(() => {
     if(s.ready || s.error || !s.mounted) return;
     host.querySelector(".fstate")?.classList.add("hide");
@@ -681,7 +690,7 @@ function mount(host){
 function unmount(host){
   const id = host.dataset.slot, s = SLOTS[id]; if(!s || !s.mounted) return;
   clearTimeout(s.timer); s.mounted = false; s.ready = false; s.ro?.disconnect();
-  host.querySelector("iframe")?.remove(); host.querySelector(".fwarn")?.remove();
+  host.querySelector("iframe")?.remove(); host.querySelector(".fpatch")?.remove(); host.querySelector(".fwarn")?.remove();
   const st = host.querySelector(".fstate"); if(st) st.className = "fstate load";
 }
 function setReady(id){

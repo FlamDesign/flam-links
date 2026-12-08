@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>M6+ × Flicks · 6break et Short Ads dans les micro-dramas (concept)</title>
+<title>M6+ × Flicks · 6break, Screen+ et micro-dramas (concept)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
@@ -390,7 +390,7 @@ body.mobile .mtop{padding-top:calc(max(10px,env(safe-area-inset-top)) + 44px)}
 .mpost .cap{position:absolute;left:6px;right:6px;bottom:8px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .mtabs{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;padding:8px 6px calc(26px + env(safe-area-inset-bottom));background:rgba(0,0,0,.96);border-top:1px solid #1a1a1a}
 body.mobile .mtabs{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-.mtab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8a8a8a;width:70px}
+.mtab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8a8a8a;width:60px;white-space:nowrap}
 .mtab svg{width:22px;height:22px}.mtab.on{color:var(--y)}
 
 /* programme page */
@@ -408,6 +408,15 @@ body.mobile .mtabs{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .ctab.m6{background:var(--y);color:#000;border-radius:6px}
 .ctab.ghost{border-radius:6px}
 .bk6{position:absolute;right:16px;bottom:-1px;font-size:10px;font-weight:700;color:#8a8a8a}
+/* Screen+ (top of the home page) */
+.splus{margin:4px 16px 0;background:#0d0d0d;border:1px solid #222;border-radius:12px;padding:10px;position:relative}
+.splus .sph{display:flex;align-items:center;gap:8px;margin-bottom:8px}.splus .sph .bn{font-weight:700;font-size:13px}.splus .sph .bs{font-size:11px;color:#9b9ba1}
+.splus .sph .pubtag{margin-left:auto;font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px}
+.splus .fhost.sq{position:relative;width:100%!important;aspect-ratio:1/1;height:auto!important;border-radius:8px;overflow:hidden;background:#111}
+.splus .spc{display:flex;align-items:center;justify-content:space-between;margin-top:9px}.splus .spc b{font-size:15px;font-weight:800}
+.splus .spc .go{background:var(--y);color:#000;font-weight:700;font-size:13px;padding:7px 14px;border-radius:6px;cursor:pointer}
+.bl.nk{background:#fff;color:#000;font-size:8px;font-weight:900;font-style:italic;letter-spacing:.2px}
+.short.flk{background:#000;overflow:hidden}.short.flk .fhost{background:#000}.short.flk .grad{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.7))}
 /* micro-drama feed */
 .scap .ch2 .lg{background:#000;border-color:#2a2a2a}
 .scap .ch2 .lg .m6l{height:9px}
@@ -421,7 +430,7 @@ body.mobile .epn{top:calc(max(10px,env(safe-area-inset-top)) + 92px)}
 <div id="stage">
   <aside id="side">
     <div class="brandline"><span class="m6l sm" id="sideLogo"></span><span style="color:#5d5d63">×</span><span>Flicks</span></div>
-    <h1>La pause et les micro-dramas deviennent shoppables, dans la vidéo.</h1>
+    <h1>La pause, l'accueil et les micro-dramas prennent vie, dans la vidéo.</h1>
     <div class="flist" id="flist"></div>
     <div class="concept">Concept par Flam</div>
   </aside>
@@ -464,6 +473,7 @@ body.mobile .epn{top:calc(max(10px,env(safe-area-inset-top)) + 92px)}
     <nav class="mtabs" id="tabbar">
       <button class="mtab on" onclick="go('home')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5z"/></svg>Accueil</button>
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>En direct</button>
+      <button class="mtab" onclick="go('shorts',0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>Micro-dramas</button>
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher</button>
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="#2fd6c3" stroke-width="2.4"><path d="M3 18V6l9 9 9-9v12"/></svg>MAX</button>
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon compte</button>
@@ -522,7 +532,8 @@ window.APP = {
   FLICKS: {
     runway: { kind:"url", name:"Zara", url:"runway.html?c=tops&r=3", sync:true, w:390, h:844, site:"https://www.zara.com/fr/" },
     loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.fr/" },
-    valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.valentino-beauty.fr/" }
+    nike: { kind:"tag", name:"Nike", src:"https://native-ads-dev.appless.workers.dev/6a97885c9e74536944d35d53_dsefds/ad.js", w:540, h:540, site:"https://www.nike.com/fr/" },
+    ugc: { kind:"url", name:"Micro-drama", url:"https://native-ads-dev.appless.workers.dev/flicks4-ugc-p1", w:540, h:960, site:"" }
   },
   ZARA: {
     fmt: p => p.toFixed(2).replace(".", ",") + " €",
@@ -567,39 +578,29 @@ window.APP = {
   },
   SHORTS: [
     { kind:"org", title:"Romance à Saint-Tropez", ep:"Épisode 3", src:IMG.yoga, txt:"Elle avait juré de ne jamais revenir. Puis il a ouvert la porte du café.", dur:10 },
-    { kind:"ad-zara", dur:20 },
-    { kind:"org", title:"Romance à Saint-Tropez", ep:"Épisode 4", src:IMG.forest, txt:"Un secret, une lettre, et tout l'été qui bascule.", dur:10 },
-    { kind:"ad-valentino", dur:16 },
+    { kind:"flick", title:"Romance à Saint-Tropez", ep:"Épisode 4", txt:"Cette nuit-là, dans les ruelles du port, tout peut encore changer.", dur:24 },
     { kind:"org", title:"Romance à Saint-Tropez", ep:"Épisode 5", src:IMG.paris, txt:"Dernier soir sur le port. Elle doit choisir.", dur:10 }
   ],
   shortHTML(s, i, W, slotH){
-    const side = `<div class="side"><div>${APP.ICON.heart}${["18,2 k","9 431","6 702"][i%3]}</div><div>${APP.ICON.share}Partager</div><div>${APP.ICON.plus}Ma liste</div></div>`;
-    const head = (logo, cls, name) => `<div class="sad-head"><span class="bl ${cls}">${logo}</span><div class="nm">${name}<small>Sponsorisé</small></div><span class="pubtag">Publicité</span></div>`;
-    if(s.kind === "org") return `<div class="short" data-i="${i}" style="--dur:${s.dur}s"><img class="bgimg" src="${s.src}" alt=""><div class="grad"></div><span class="epn">${s.ep}</span>${side}
-      <div class="scap"><div class="ch2"><span class="lg"><span class="m6l">${M6_LOGO}</span></span>${s.title}</div><p>${s.txt}</p><span class="gbtn">Voir la série</span></div><div class="slider"><b style="background:#faef00"></b></div></div>`;
-    if(s.kind === "ad-zara"){
-      const fH = Math.min(slotH, Math.round((W-24)*844/390)), fW = Math.round(fH*390/844);
-      return `<div class="short ad" data-i="${i}" style="--dur:${s.dur}s">${head('<img src="img/zara_b.png" alt="Zara">',"zara","Zara")}
-        <div class="fslot">${slotHTML("runway", fW, fH)}</div>
-        <div class="skin"><span class="w"><img src="img/zara_b.png" alt="Zara"></span><span class="trk"><b></b></span><span class="t">Le défilé</span></div>
-        <div class="band" data-zt="band">${ztHTML("band")}</div></div>`;
-    }
-    const fW = Math.min(W-24, slotH), fH = fW;
-    return `<div class="short ad vbg" data-i="${i}" style="--dur:${s.dur}s">${head('<img src="img/valentino_b.png" alt="Valentino Beauty">',"va","Valentino Beauty")}
-      <div class="fslot">${slotHTML("valentino", fW, fH)}</div>
-      <div class="skin" style="bottom:92px"><span class="w"><img src="img/valentino_b.png" alt="Valentino Beauty"></span><span class="trk"><b></b></span><span class="t">Born in Roma</span></div>
-      <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.valentino-beauty.fr/')"><div><div class="n">Born in Roma · 3 parfums</div><div class="p">Touchez un flacon dans la vidéo pour changer de parfum</div></div><span class="go">Découvrir</span></div></div></div>`;
+    const side = `<div class="side"><div>${APP.ICON.heart}${["18,2 k","24,7 k","6 702"][i%3]}</div><div>${APP.ICON.share}Partager</div><div>${APP.ICON.plus}Ma liste</div></div>`;
+    const cap = `<div class="scap"><div class="ch2"><span class="lg"><span class="m6l">${M6_LOGO}</span></span>${s.title}</div><p>${s.txt}</p><span class="gbtn">Voir la série</span></div><div class="slider"><b style="background:#faef00"></b></div>`;
+    if(s.kind === "org") return `<div class="short" data-i="${i}" style="--dur:${s.dur}s"><img class="bgimg" src="${s.src}" alt=""><div class="grad"></div><span class="epn">${s.ep}</span>${side}${cap}</div>`;
+    const H = $("sfeed").clientHeight || 760, fW = Math.ceil(Math.max(W, H*540/960)), fH = Math.ceil(fW*960/540);
+    return `<div class="short flk" data-i="${i}" style="--dur:${s.dur}s">${slotHTML("ugc", fW, fH, `position:absolute;left:${Math.round((W-fW)/2)}px;top:${Math.round((H-fH)/2)}px`)}<div class="grad" style="pointer-events:none"></div><span class="epn">${s.ep}</span>${side}${cap}</div>`;
   },
   renderHome(){
     $("homeScroll").innerHTML = `
     <div class="mtop"><span class="m6l">${M6_LOGO}</span></div>
+    <div class="splus" id="splus"><div class="sph"><span class="bl nk">NIKE</span><div><div class="bn">Nike</div><div class="bs">nike.com · Sponsorisé</div></div><span class="pubtag">Publicité</span></div>
+      ${slotHTML("nike", 0, 0).replace('class="fhost"','class="fhost inl sq"')}
+      <div class="spc"><b>Bouge à ta façon</b><span class="go" onclick="openExit('https://www.nike.com/fr/')">Découvrir</span></div></div>
     <div class="mhero" onclick="go('prog')"><img src="${IMG.hero}" alt=""><div class="in"><div class="lg">Saint-<em>Clair</em></div><div class="mtg">Un été, une famille, un secret.</div><div class="mt"><span class="m6l xs">${M6_LOGO}</span><span>Série</span><span>·</span><span>Drame</span></div><span class="wpill">${APP.ICON.play}Voir la vidéo</span></div></div>
     <div class="chips"><span class="chip">+ Divertissement</span><span class="chip">+ Séries</span><span class="chip">+ Séries-réalité</span><span class="chip">+ Infos &amp; Société</span><span class="chip">+ Jeunesse</span></div>
     <div class="msec"><h3>Reprendre la lecture</h3><div class="mrail">
       ${[["Saint-Clair","S1 E6 · Le dernier été",IMG.prog,45,true],["Cuisine de chef","Épisode 8",IMG.cook,30],["Les Sommets","Documentaire",IMG.alps,62],["Nuit de garde","Téléfilm",IMG.night,70]].map(c=>`
         <div class="mland" onclick="${c[4]?"go('prog')":"toast('Ouvrez Saint-Clair pour la démo 6break')"}"><div class="th"><img src="${c[2]}" alt=""><div class="pb"><b style="width:${c[3]}%"></b></div></div><div class="t1">${c[0]}</div><div class="t2">${c[1]}</div></div>`).join("")}
     </div></div>
-    <div class="msec"><h3>Micro-dramas</h3><div class="mrail">
+    <div class="msec"><h3>Micro-dramas <span class="mbadge" style="margin:0 0 0 6px;vertical-align:2px">NOUVEAU</span></h3><div class="mrail">
       ${[["Romance à Saint-Tropez",IMG.ocean],["L'héritière",IMG.village],["Le pacte",IMG.cafe],["Double vie",IMG.polar]].map((c,i)=>`
         <div class="mvert" onclick="go('shorts',0)"><div class="th"><img src="${c[1]}" alt=""><span class="bd">${APP.ICON.md}MICRO-DRAMA</span><div class="cap">${c[0]}</div></div></div>`).join("")}
     </div></div>
@@ -635,8 +636,8 @@ window.APP = {
   FORMATS: [
     { n:"6break shopping · Zara", run(){ openAdPause("zara"); }, on:s => s.inLand && s.ad === "zara" },
     { n:"6break · L'Oréal Paris", run(){ openAdPause("loreal"); }, on:s => s.inLand && s.ad === "loreal" },
-    { n:"Micro-drama Short Ad · Zara", run(){ openShort(1); }, on:s => s.view === "shorts" && s.short === 1 },
-    { n:"Micro-drama Short Ad · Valentino Beauty", run(){ openShort(3); }, on:s => s.view === "shorts" && s.short === 3 }
+    { n:"Screen+ · Nike", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => $("homeScroll").scrollTo({ top: 0, behavior:"smooth" })); }, on:s => s.view === "home" && !s.inLand },
+    { n:"Micro-drama · Flick de contenu", run(){ openShort(1); }, on:s => s.view === "shorts" && s.short === 1 }
   ]
 };
 "use strict";
@@ -684,12 +685,21 @@ function mount(host){
   fr.title = `${f.name} Flick`;
   fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("scrolling","no");
   fr.width = f.w; fr.height = f.h; fr.style.width = f.w+"px"; fr.style.height = f.h+"px";
-  if(f.kind === "tag") fr.srcdoc = tagDoc(id, f);
+  if(f.kind === "tag"){ fr.srcdoc = tagDoc(id, f); if(f.sealed) fr.addEventListener("load", () => setTimeout(() => setReady(id), 1500), { once:true }); }
   else { fr.src = f.sync ? f.url + (f.url.includes("?") ? "&" : "?") + "slot=" + id : f.url; fr.addEventListener("load", () => setReady(id), { once:true }); }
+  /* Sealed Flicks render in their own cross-origin frame, so their words cannot be rewritten in place:
+     f.patch lays the app-language words over the same spots (taps pass through, except CTA patches). */
+  let pt = null;
+  if(f.patch){
+    pt = document.createElement("div"); pt.className = "fpatch";
+    pt.style.cssText = `position:absolute;left:0;top:0;width:${f.w}px;height:${f.h}px;transform-origin:0 0;pointer-events:none;z-index:2`;
+    pt.innerHTML = f.patch.map((p,i) => `<div data-pi="${i}" style="position:absolute;left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;${p.css||""};${p.cta?"pointer-events:auto;cursor:pointer":""}">${p.html}</div>`).join("");
+    pt.querySelectorAll("[data-pi]").forEach(el => { const p = f.patch[+el.dataset.pi]; if(p.cta) el.addEventListener("click", e => { e.stopPropagation(); openExit(f.site); }); });
+  }
   const fit = () => { const w = host.clientWidth, h = host.clientHeight; if(!w || !h) return;
-    const sc = Math.min(w/f.w, h/f.h); fr.style.transform = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; };
+    const sc = Math.min(w/f.w, h/f.h), tf = `translate(${(w-f.w*sc)/2}px,${(h-f.h*sc)/2}px) scale(${sc})`; fr.style.transform = tf; if(pt) pt.style.transform = tf; };
   fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);
-  host.prepend(fr);
+  host.prepend(fr); if(pt) fr.after(pt);
   s.timer = setTimeout(() => {
     if(s.ready || s.error || !s.mounted) return;
     host.querySelector(".fstate")?.classList.add("hide");
@@ -700,7 +710,7 @@ function mount(host){
 function unmount(host){
   const id = host.dataset.slot, s = SLOTS[id]; if(!s || !s.mounted) return;
   clearTimeout(s.timer); s.mounted = false; s.ready = false; s.ro?.disconnect();
-  host.querySelector("iframe")?.remove(); host.querySelector(".fwarn")?.remove();
+  host.querySelector("iframe")?.remove(); host.querySelector(".fpatch")?.remove(); host.querySelector(".fwarn")?.remove();
   const st = host.querySelector(".fstate"); if(st) st.className = "fstate load";
 }
 function setReady(id){
