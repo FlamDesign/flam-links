@@ -390,7 +390,7 @@ body.mobile .mtop{padding-top:calc(max(10px,env(safe-area-inset-top)) + 44px)}
 .mpost .cap{position:absolute;left:6px;right:6px;bottom:8px;font-family:"Archivo Narrow",sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .mtabs{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;padding:8px 6px calc(26px + env(safe-area-inset-bottom));background:rgba(0,0,0,.96);border-top:1px solid #1a1a1a}
 body.mobile .mtabs{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-.mtab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8a8a8a;width:60px;white-space:nowrap}
+.mtab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#8a8a8a;width:66px;white-space:nowrap}
 .mtab svg{width:22px;height:22px}.mtab.on{color:var(--y)}
 
 /* programme page */
@@ -415,7 +415,7 @@ body.mobile .mtabs{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .splus .fhost.sq{position:relative;width:100%!important;aspect-ratio:1/1;height:auto!important;border-radius:8px;overflow:hidden;background:#111}
 .splus .spc{display:flex;align-items:center;justify-content:space-between;margin-top:9px}.splus .spc b{font-size:15px;font-weight:800}
 .splus .spc .go{background:var(--y);color:#000;font-weight:700;font-size:13px;padding:7px 14px;border-radius:6px;cursor:pointer}
-.bl.nk{background:#fff;color:#000;font-size:8px;font-weight:900;font-style:italic;letter-spacing:.2px}
+.bl.nk{background:#fff;color:#000;font-size:8.5px;font-weight:800;letter-spacing:-.2px}
 .short.flk{background:#000;overflow:hidden}.short.flk .fhost{background:#000}.short.flk .grad{background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.7))}
 /* micro-drama feed */
 .scap .ch2 .lg{background:#000;border-color:#2a2a2a}
@@ -475,7 +475,6 @@ body.mobile .epn{top:calc(max(10px,env(safe-area-inset-top)) + 92px)}
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg>En direct</button>
       <button class="mtab" onclick="go('shorts',0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>Micro-dramas</button>
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher</button>
-      <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="#2fd6c3" stroke-width="2.4"><path d="M3 18V6l9 9 9-9v12"/></svg>MAX</button>
       <button class="mtab" onclick="toast(APP.T.demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mon compte</button>
     </nav>
 
@@ -532,7 +531,7 @@ window.APP = {
   FLICKS: {
     runway: { kind:"url", name:"Zara", url:"runway.html?c=tops&r=3", sync:true, w:390, h:844, site:"https://www.zara.com/fr/" },
     loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.fr/" },
-    nike: { kind:"tag", name:"Nike", src:"https://native-ads-dev.appless.workers.dev/6a97885c9e74536944d35d53_dsefds/ad.js", w:540, h:540, site:"https://www.nike.com/fr/" },
+    adidas: { kind:"tag", name:"adidas", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_pke7oe/ad.js", w:540, h:540, site:"https://www.adidas.fr/" },
     ugc: { kind:"url", name:"Micro-drama", url:"https://native-ads-dev.appless.workers.dev/flicks4-ugc-p1", w:540, h:960, site:"" }
   },
   ZARA: {
@@ -591,9 +590,9 @@ window.APP = {
   renderHome(){
     $("homeScroll").innerHTML = `
     <div class="mtop"><span class="m6l">${M6_LOGO}</span></div>
-    <div class="splus" id="splus"><div class="sph"><span class="bl nk">NIKE</span><div><div class="bn">Nike</div><div class="bs">nike.com · Sponsorisé</div></div><span class="pubtag">Publicité</span></div>
-      ${slotHTML("nike", 0, 0).replace('class="fhost"','class="fhost inl sq"')}
-      <div class="spc"><b>Bouge à ta façon</b><span class="go" onclick="openExit('https://www.nike.com/fr/')">Découvrir</span></div></div>
+    <div class="splus" id="splus"><div class="sph"><span class="bl nk">adidas</span><div><div class="bn">adidas</div><div class="bs">adidas.fr · Sponsorisé</div></div><span class="pubtag">Publicité</span></div>
+      ${slotHTML("adidas", 0, 0).replace('class="fhost"','class="fhost inl sq"')}
+      <div class="spc"><b>Le style urbain, à ta façon</b><span class="go" onclick="openExit('https://www.adidas.fr/')">Découvrir</span></div></div>
     <div class="mhero" onclick="go('prog')"><img src="${IMG.hero}" alt=""><div class="in"><div class="lg">Saint-<em>Clair</em></div><div class="mtg">Un été, une famille, un secret.</div><div class="mt"><span class="m6l xs">${M6_LOGO}</span><span>Série</span><span>·</span><span>Drame</span></div><span class="wpill">${APP.ICON.play}Voir la vidéo</span></div></div>
     <div class="chips"><span class="chip">+ Divertissement</span><span class="chip">+ Séries</span><span class="chip">+ Séries-réalité</span><span class="chip">+ Infos &amp; Société</span><span class="chip">+ Jeunesse</span></div>
     <div class="msec"><h3>Reprendre la lecture</h3><div class="mrail">
@@ -636,7 +635,7 @@ window.APP = {
   FORMATS: [
     { n:"6break shopping · Zara", run(){ openAdPause("zara"); }, on:s => s.inLand && s.ad === "zara" },
     { n:"6break · L'Oréal Paris", run(){ openAdPause("loreal"); }, on:s => s.inLand && s.ad === "loreal" },
-    { n:"Screen+ · Nike", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => $("homeScroll").scrollTo({ top: 0, behavior:"smooth" })); }, on:s => s.view === "home" && !s.inLand },
+    { n:"Screen+ · adidas", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => $("homeScroll").scrollTo({ top: 0, behavior:"smooth" })); }, on:s => s.view === "home" && !s.inLand },
     { n:"Micro-drama · Flick de contenu", run(){ openShort(1); }, on:s => s.view === "shorts" && s.short === 1 }
   ]
 };
