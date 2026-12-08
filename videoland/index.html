@@ -550,7 +550,7 @@ window.APP = {
   FLICKS: {
     runway: { kind:"url", name:"Zara", url:"runway.html?c=tops&r=3", sync:true, w:390, h:844, site:"https://www.zara.com/nl/" },
     loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.nl/" },
-    valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.valentino-beauty.nl/" }
+    valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.valentino-beauty.com/int/green-stravaganza-new/born-in-roma-franchise.html" }
   },
   ZARA: {
     fmt: p => "€ " + p.toFixed(2).replace(".", ","),
@@ -605,7 +605,7 @@ window.APP = {
     <div class="bstrip" id="bstrip">
       <div class="hd"><img src="img/valentino_w.png" alt="Valentino Beauty"><span class="sp">presenteert</span><span class="adt">Advertentie</span></div>
       <div class="row">${slotHTML("valentino", 180, 180).replace('class="fhost"','class="fhost inl"')}
-        <div class="cp"><b>Born in Roma</b><p>Drie geuren, één stad. Kies je flacon in de video.</p><span class="vbtn" onclick="openExit('https://www.valentino-beauty.nl/')">Ontdek de geuren</span></div></div>
+        <div class="cp"><b>Born in Roma</b><p>Drie geuren, één stad. Kies je flacon in de video.</p><span class="vbtn" onclick="openExit('https://www.valentino-beauty.com/int/green-stravaganza-new/born-in-roma-franchise.html')">Ontdek de geuren</span></div></div>
     </div>
     <div class="vsec"><h3>Misdaadseries ${APP.ICON.chev}</h3><div class="vrail">${posters([["Duinhaven",IMG.village,"ELKE VRIJDAG",true],["Polder",IMG.polar,"ELKE DONDERDAG"],["Moordzaken",IMG.doc,""],["Het Veer",IMG.lake,"NIEUW"]])}</div></div>
     <div class="vsec"><h3>Nieuw op Videoland ${APP.ICON.chev}</h3><div class="vrail">${posters([["Zomer aan zee",IMG.ocean,""],["Grachten",IMG.paris,"NIEUW"],["Het Bos",IMG.forest,""],["Café Noord",IMG.cafe,"ELKE MAANDAG"]])}</div></div>
@@ -957,7 +957,7 @@ addEventListener("popstate", e => applySnap(e.state));
 
 /* boot */
 fmtList($("flist")); fmtList($("flist2")); $("fmtCount").textContent = FORMATS.length;
-renderHome(); layout(); startTick();
+renderHome(); layout(); startTick(); markFmt();
 history.replaceState({ pd:1, v:"home", l:false, o:"", root:true }, "");
 { const q = new URLSearchParams(location.search).get("f"); if(q && FORMATS[+q-1]) setTimeout(() => FORMATS[+q-1].run(), 300); }
 

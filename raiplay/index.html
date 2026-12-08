@@ -943,7 +943,7 @@ addEventListener("popstate", e => applySnap(e.state));
 
 /* boot */
 fmtList($("flist")); fmtList($("flist2")); $("fmtCount").textContent = FORMATS.length;
-renderHome(); layout(); startTick();
+renderHome(); layout(); startTick(); markFmt();
 history.replaceState({ pd:1, v:"home", l:false, o:"", root:true }, "");
 { const q = new URLSearchParams(location.search).get("f"); if(q && FORMATS[+q-1]) setTimeout(() => FORMATS[+q-1].run(), 300); }
 

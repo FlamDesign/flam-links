@@ -530,7 +530,7 @@ window.APP = {
   FLICKS: {
     runway: { kind:"url", name:"Zara", url:"runway.html?c=tops&r=3", sync:true, w:390, h:844, site:"https://www.zara.com/es/" },
     loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.es/" },
-    valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.valentino-beauty.es/" }
+    valentino: { kind:"tag", name:"Valentino Beauty", src:"https://native-ads.appless.workers.dev/6aa0d109fc78d4ae3bc7b54b_spt80q/ad.js", w:540, h:540, site:"https://www.valentino-beauty.com/int/green-stravaganza-new/born-in-roma-franchise.html" }
   },
   ZARA: {
     fmt: p => p.toFixed(2).replace(".", ",") + " €",
@@ -605,7 +605,7 @@ window.APP = {
     return `<div class="short ad vbg" data-i="${i}" style="--dur:${s.dur}s">${head('<img src="img/valentino_b.png" alt="Valentino Beauty">',"va","Valentino Beauty")}
       <div class="fslot">${slotHTML("valentino", fW, fH)}</div>
       <div class="skin" style="bottom:92px"><span class="w"><img src="img/valentino_b.png" alt="Valentino Beauty"></span><span class="trk"><b></b></span><span class="t">Born in Roma</span></div>
-      <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.valentino-beauty.es/')"><div><div class="n">Born in Roma · 3 fragancias</div><div class="p">Toca un frasco en el vídeo para cambiar de fragancia</div></div><span class="go">Descubrir</span></div></div></div>`;
+      <div class="band"><div class="bi" style="flex:1" onclick="openExit('https://www.valentino-beauty.com/int/green-stravaganza-new/born-in-roma-franchise.html')"><div><div class="n">Born in Roma · 3 fragancias</div><div class="p">Toca un frasco en el vídeo para cambiar de fragancia</div></div><span class="go">Descubrir</span></div></div></div>`;
   },
   renderHome(){
     $("homeScroll").innerHTML = `
@@ -973,7 +973,7 @@ addEventListener("popstate", e => applySnap(e.state));
 
 /* boot */
 fmtList($("flist")); fmtList($("flist2")); $("fmtCount").textContent = FORMATS.length;
-renderHome(); layout(); startTick();
+renderHome(); layout(); startTick(); markFmt();
 history.replaceState({ pd:1, v:"home", l:false, o:"", root:true }, "");
 { const q = new URLSearchParams(location.search).get("f"); if(q && FORMATS[+q-1]) setTimeout(() => FORMATS[+q-1].run(), 300); }
 
