@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>M6+ × Flicks · 6break, Screen+ et micro-dramas (concept)</title>
+<title>M6+ × Flicks · 6break et Screen+ (concept)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
@@ -430,7 +430,7 @@ body.mobile .epn{top:calc(max(10px,env(safe-area-inset-top)) + 92px)}
 <div id="stage">
   <aside id="side">
     <div class="brandline"><span class="m6l sm" id="sideLogo"></span><span style="color:#5d5d63">×</span><span>Flicks</span></div>
-    <h1>La pause, l'accueil et les micro-dramas prennent vie, dans la vidéo.</h1>
+    <h1>La pause et l'accueil deviennent shoppables, dans la vidéo.</h1>
     <div class="flist" id="flist"></div>
     <div class="concept">Concept par Flam</div>
   </aside>
@@ -531,8 +531,7 @@ window.APP = {
   FLICKS: {
     runway: { kind:"url", name:"Zara", url:"runway.html?c=tops&r=3", sync:true, w:390, h:844, site:"https://www.zara.com/fr/" },
     loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.fr/" },
-    adidas: { kind:"tag", name:"adidas", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_pke7oe/ad.js", w:540, h:540, site:"https://www.adidas.fr/" },
-    ugc: { kind:"url", name:"Micro-drama", url:"https://native-ads-dev.appless.workers.dev/flicks4-ugc-p1", w:540, h:656, site:"" }
+    adidas: { kind:"tag", name:"adidas", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_pke7oe/ad.js", w:540, h:540, site:"https://www.adidas.fr/" }
   },
   ZARA: {
     fmt: p => p.toFixed(2).replace(".", ",") + " €",
@@ -577,7 +576,7 @@ window.APP = {
   },
   SHORTS: [
     { kind:"org", title:"Romance à Saint-Tropez", ep:"Épisode 3", src:IMG.yoga, txt:"Elle avait juré de ne jamais revenir. Puis il a ouvert la porte du café.", dur:10 },
-    { kind:"flick", title:"Romance à Saint-Tropez", ep:"Épisode 4", txt:"Cette nuit-là, dans les ruelles du port, tout peut encore changer.", dur:24 },
+    { kind:"org", title:"Romance à Saint-Tropez", ep:"Épisode 4", src:IMG.forest, txt:"Un secret, une lettre, et tout l'été qui bascule.", dur:10 },
     { kind:"org", title:"Romance à Saint-Tropez", ep:"Épisode 5", src:IMG.paris, txt:"Dernier soir sur le port. Elle doit choisir.", dur:10 }
   ],
   shortHTML(s, i, W, slotH){
@@ -635,8 +634,7 @@ window.APP = {
   FORMATS: [
     { n:"6break shopping · Zara", run(){ openAdPause("zara"); }, on:s => s.inLand && s.ad === "zara" },
     { n:"6break · L'Oréal Paris", run(){ openAdPause("loreal"); }, on:s => s.inLand && s.ad === "loreal" },
-    { n:"Screen+ · adidas", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => $("homeScroll").scrollTo({ top: 0, behavior:"smooth" })); }, on:s => s.view === "home" && !s.inLand },
-    { n:"Micro-drama · Flick de contenu", run(){ openShort(1); }, on:s => s.view === "shorts" && s.short === 1 }
+    { n:"Screen+ · adidas", run(){ if(view !== "home") go("home"); requestAnimationFrame(() => $("homeScroll").scrollTo({ top: 0, behavior:"smooth" })); }, on:s => s.view === "home" && !s.inLand }
   ]
 };
 "use strict";
