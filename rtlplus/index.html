@@ -965,7 +965,8 @@ const L10N_MAP = (() => {
   if(APP.ZARA) Object.entries(ZEN).forEach(([sku,en]) => { if(APP.ZARA.names[sku]) { m[en.toLowerCase()] = APP.ZARA.names[sku]; } });
   return m;
 })();
-const L10N_IMG = {};
+const L10N_IMG = {}, L10N_T0 = Date.now();
+function l10nFontOK(){ if(document.fonts.check("800 40px Montserrat") && document.fonts.check("600 40px Montserrat")) return true; document.fonts.load("800 40px Montserrat"); document.fonts.load("600 40px Montserrat"); return false; }
 function l10nHeadline(spec, ink){
   const ck = spec.key + ink; if(L10N_IMG[ck]) return L10N_IMG[ck];
   const c = document.createElement("canvas"); c.width = spec.w; c.height = spec.h;
@@ -991,7 +992,7 @@ function l10nDoc(doc){
       const al = el.getAttribute && el.getAttribute("aria-label"); if(al && L10N_MAP[al.toLowerCase()]) el.setAttribute("aria-label", L10N_MAP[al.toLowerCase()]);
       if(el.tagName === "IMG" && el.complete && el.naturalWidth){
         const spec = imgs.find(s => s.w === el.naturalWidth && s.h === el.naturalHeight && el.dataset.l10n !== s.key);
-        if(spec && document.fonts.check(`800 40px Montserrat`)){ el.dataset.l10n = spec.key; const inv = /invert\(1\)/.test(getComputedStyle(el).filter); el.src = l10nHeadline(spec, inv ? "#000" : "#fff"); }
+        if(spec && (l10nFontOK() || Date.now() - L10N_T0 > 6000)){ el.dataset.l10n = spec.key; const inv = /invert\(1\)/.test(getComputedStyle(el).filter); el.src = l10nHeadline(spec, inv ? "#000" : "#fff"); }
       }
     });
   };
