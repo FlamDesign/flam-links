@@ -973,14 +973,14 @@ const L10N_MAP = (() => {
   return m;
 })();
 const L10N_IMG = {};
-function l10nHeadline(spec){
-  if(L10N_IMG[spec.key]) return L10N_IMG[spec.key];
+function l10nHeadline(spec, ink){
+  const ck = spec.key + ink; if(L10N_IMG[ck]) return L10N_IMG[ck];
   const c = document.createElement("canvas"); c.width = spec.w; c.height = spec.h;
-  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
+  const g = c.getContext("2d"); g.fillStyle = ink; g.textBaseline = "alphabetic";
   const size = (txt, wt, max) => { let s = max; for(;;){ g.font = `${wt} ${s}px Montserrat, Arial, sans-serif`; if(g.measureText(txt).width <= spec.w - 12 || s <= 10) return s; s -= 2; } };
   const head = Math.min(...spec.lines.filter(l => l[1] >= 800).map(l => size(l[0], l[1], l[2])));
   spec.lines.forEach(([txt, wt, max, y]) => { const s = wt >= 800 ? head : size(txt, wt, max); g.font = `${wt} ${s}px Montserrat, Arial, sans-serif`; g.fillText(txt, 4, y); });
-  return (L10N_IMG[spec.key] = c.toDataURL("image/png"));
+  return (L10N_IMG[ck] = c.toDataURL("image/png"));
 }
 function l10nDoc(doc){
   const imgs = (APP.L10N && APP.L10N.img) || [];
@@ -998,7 +998,7 @@ function l10nDoc(doc){
       const al = el.getAttribute && el.getAttribute("aria-label"); if(al && L10N_MAP[al.toLowerCase()]) el.setAttribute("aria-label", L10N_MAP[al.toLowerCase()]);
       if(el.tagName === "IMG" && el.complete && el.naturalWidth){
         const spec = imgs.find(s => s.w === el.naturalWidth && s.h === el.naturalHeight && el.dataset.l10n !== s.key);
-        if(spec && document.fonts.check(`800 40px Montserrat`)){ el.dataset.l10n = spec.key; el.src = l10nHeadline(spec); }
+        if(spec && document.fonts.check(`800 40px Montserrat`)){ el.dataset.l10n = spec.key; const inv = /invert\(1\)/.test(getComputedStyle(el).filter); el.src = l10nHeadline(spec, inv ? "#000" : "#fff"); }
       }
     });
   };
