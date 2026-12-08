@@ -518,6 +518,8 @@ const IMG = {
 };
 
 window.APP = {
+  L10N: { text: {"Shop now": "Comprar ahora", "BUY NOW": "Comprar", "Elegance in Every Drop": "Elegancia en cada gota", "Tap for sound": "Toca para activar el sonido", "Tops": "Tops", "Dress": "Vestidos", "Sound": "Sonido", "Play": "Reproducir", "Back": "Volver", "Categories": "Categorías"},
+    img: [{ key:"loreal_headline", w:1280, h:504, lines:[["OJOS QUE BRILLAN",800,150,178],["EN UN SOLO GESTO",800,150,320],["PORQUE TÚ LO VALES.",600,80,418]] }] },
   T: { wait:"El Flick aún no responde", fail:"El Flick no se ha podido cargar", paused:"en pausa", demo:"En la demo funcionan Inicio, la serie, el reproductor y Shorts" },
   ICON: {
     pause:`<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
@@ -973,6 +975,59 @@ addEventListener("popstate", e => applySnap(e.state));
 
 /* boot */
 fmtList($("flist")); fmtList($("flist2")); $("fmtCount").textContent = FORMATS.length;
+
+/* =====================================================================
+   FLICK TEXT IN THE APP'S LANGUAGE
+   The Flicks are authored in English. This pass rewrites the words they show
+   (labels, product names, prices, baked-in headline images) into APP.L10N.
+   ===================================================================== */
+const ZEN = {DEMO0001:"Waistcoat With Gold Buttons","07034543":"Striped Ruffle Shirt","02008104":"Paisley Print Blouse","08050758":"Basic Poplin Shirt","07484155":"Combined Lace Blouse","03564184":"Striped Sequin Shirt","04387267":"Leather Effect Tie Shirt","08101561":"Velvet Blouse With Bows","01390707":"Check Shirt","02298150":"Satin Blouse With Jewel Collar","01971154":"Combined Poplin Shirt","05039869302":"Halter Top","04764901":"Draped Velvet Midi Dress","04772263":"Velvet Mini Dress","04813843":"Open Back Sequin Midi Dress","04772242":"Draped Midi Dress With Shoulder Pads","08002566":"Long Satin Dress","04772923":"Mini Dress With Tulle Cape Detail","08293896":"Satin Lace Mini Dress","04772265":"Embroidered Mini Dress With Frog Fastening","04770469":"Lace Camisole Dress","07827777":"Pleated Sleeve Mini Dress"};
+const L10N_MAP = (() => {
+  const m = {}, L = APP.L10N || {};
+  Object.entries(L.text || {}).forEach(([k,v]) => m[k.toLowerCase()] = v);
+  if(APP.ZARA) Object.entries(ZEN).forEach(([sku,en]) => { if(APP.ZARA.names[sku]) { m[en.toLowerCase()] = APP.ZARA.names[sku]; } });
+  return m;
+})();
+const L10N_IMG = {};
+function l10nHeadline(spec){
+  if(L10N_IMG[spec.key]) return L10N_IMG[spec.key];
+  const c = document.createElement("canvas"); c.width = spec.w; c.height = spec.h;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
+  const size = (txt, wt, max) => { let s = max; for(;;){ g.font = `${wt} ${s}px Montserrat, Arial, sans-serif`; if(g.measureText(txt).width <= spec.w - 12 || s <= 10) return s; s -= 2; } };
+  const head = Math.min(...spec.lines.filter(l => l[1] >= 800).map(l => size(l[0], l[1], l[2])));
+  spec.lines.forEach(([txt, wt, max, y]) => { const s = wt >= 800 ? head : size(txt, wt, max); g.font = `${wt} ${s}px Montserrat, Arial, sans-serif`; g.fillText(txt, 4, y); });
+  return (L10N_IMG[spec.key] = c.toDataURL("image/png"));
+}
+function l10nDoc(doc){
+  const imgs = (APP.L10N && APP.L10N.img) || [];
+  const walk = root => {
+    const tw = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for(let n; (n = tw.nextNode()); ){
+      const p = n.parentNode && n.parentNode.nodeName; if(p === "SCRIPT" || p === "STYLE") continue;
+      const raw = n.nodeValue, k = raw.trim(); if(!k) continue;
+      let v = L10N_MAP[k.toLowerCase()];
+      if(v === undefined && APP.ZARA){ const pm = /^\$(\d+(?:\.\d{1,2})?)$/.exec(k); if(pm) v = APP.ZARA.fmt(+pm[1]); }
+      if(v !== undefined && v !== k) n.nodeValue = raw.replace(k, v);
+    }
+    root.querySelectorAll("*").forEach(el => {
+      if(el.shadowRoot) walk(el.shadowRoot);
+      const al = el.getAttribute && el.getAttribute("aria-label"); if(al && L10N_MAP[al.toLowerCase()]) el.setAttribute("aria-label", L10N_MAP[al.toLowerCase()]);
+      if(el.tagName === "IMG" && el.complete && el.naturalWidth){
+        const spec = imgs.find(s => s.w === el.naturalWidth && s.h === el.naturalHeight && el.dataset.l10n !== s.key);
+        if(spec && document.fonts.check(`800 40px Montserrat`)){ el.dataset.l10n = spec.key; el.src = l10nHeadline(spec); }
+      }
+    });
+  };
+  if(doc && doc.documentElement) walk(doc.documentElement);
+}
+if(APP.L10N){
+  if(![...document.querySelectorAll("link")].some(l => /Montserrat/.test(l.href))){
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap"; document.head.appendChild(l);
+  }
+  document.fonts.load("800 40px Montserrat"); document.fonts.load("600 40px Montserrat");
+  setInterval(() => document.querySelectorAll(".fhost iframe").forEach(fr => { try { l10nDoc(fr.contentDocument); } catch(e){} }), 400);
+}
+
 renderHome(); layout(); startTick(); markFmt();
 history.replaceState({ pd:1, v:"home", l:false, o:"", root:true }, "");
 { const q = new URLSearchParams(location.search).get("f"); if(q && FORMATS[+q-1]) setTimeout(() => FORMATS[+q-1].run(), 300); }

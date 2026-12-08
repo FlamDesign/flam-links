@@ -36,6 +36,7 @@
   let byName = null;
   Promise.all(['m/home/m.json','m/dress/m.json'].map(u => fetch(u).then(r => r.json()))).then(ms => {
     byName = new Map(); ms.forEach(m => (m.looks || []).forEach(l => byName.set(l.n, l.s)));
+    try { const N = parent.APP.ZARA.names; Object.keys(N).forEach(k => byName.set(N[k], k)); } catch(e){}
   }).catch(e => send({ type:'warn', msg:'look list: ' + e }));
   /* Follow the look on screen: the Flick prints the product's name under the video. Also hide its CTA. */
   let last = '';
