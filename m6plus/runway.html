@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zara (Flick)</title>
+<!--
+  The Zara runway Flick, mounted here instead of through its own page so the france.tv demo can follow it:
+  every time the look on screen changes, this page tells the demo which product it is, so the shoppable tiles next
+  to the Flick show that product. The Flick itself (hub.js and all its files) still loads from its own host.
+  The Flick's own "Add to cart" button is hidden: the demo supplies the shopping CTA.
+-->
+<base href="https://tileswap.demo.flamapp.work/">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#000;color:#fff;
+    font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  #boot{position:fixed;left:16px;right:16px;top:42%;margin:0;text-align:center}
+</style>
+</head>
+<body>
+<p id="boot" role="alert" hidden></p>
+<script>
+'use strict';
+(function(){
+  const q = new URLSearchParams(location.search);
+  const cat = q.get('c') || 'tops', slot = q.get('slot') || '';
+  const send = m => { m.flam = 1; m.slot = slot; try { parent.postMessage(m, '*'); } catch(e){} };
+  const s = document.createElement('script');
+  s.src = 'hub.js?v=' + Date.now();
+  s.onload = () => { try { Hub.mount(document.body, { cat, inset: true, deep: false }); send({ type:'ready' }); }
+                     catch(e){ send({ type:'error', msg: String(e && e.message || e) }); } };
+  s.onerror = () => send({ type:'error', msg:'Could not load the runway Flick' });
+  document.head.appendChild(s);
+
+  /* The looks' display names and SKUs come from the Flick's own manifests. */
+  let byName = null;
+  Promise.all(['m/home/m.json','m/dress/m.json'].map(u => fetch(u).then(r => r.json()))).then(ms => {
+    byName = new Map(); ms.forEach(m => (m.looks || []).forEach(l => byName.set(l.n, l.s)));
+  }).catch(e => send({ type:'warn', msg:'look list: ' + e }));
+  /* Follow the look on screen: the Flick prints the product's name under the video. Also hide its CTA. */
+  let last = '';
+  setInterval(() => {
+    document.querySelectorAll('button, a').forEach(b => {
+      if (/add to (cart|bag)|ajouter au panier/i.test(b.textContent || '') && b.style.display !== 'none') b.style.display = 'none';
+    });
+    if (!byName) return;
+    let cur = null;
+    for (const el of document.querySelectorAll('body *')) {
+      if (el.childElementCount || !el.offsetParent) continue;
+      const k = byName.get((el.textContent || '').trim()); if (k) { cur = k; break; }
+    }
+    if (cur && cur !== last) { last = cur; send({ type:'look', sku: cur }); }
+  }, 300);
+})();
+</script>
+</body>
+</html>
