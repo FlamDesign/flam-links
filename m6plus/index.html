@@ -532,7 +532,7 @@ window.APP = {
     runway: { kind:"url", name:"Zara", url:"runway.html?c=tops&r=3", sync:true, w:390, h:844, site:"https://www.zara.com/fr/" },
     loreal_eyes: { kind:"tag", name:"L'Oréal Paris", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_jw751v/ad.js", w:540, h:540, site:"https://www.loreal-paris.fr/" },
     adidas: { kind:"tag", name:"adidas", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_pke7oe/ad.js", w:540, h:540, site:"https://www.adidas.fr/" },
-    ugc: { kind:"url", name:"Micro-drama", url:"https://native-ads-dev.appless.workers.dev/flicks4-ugc-p1", w:540, h:960, site:"" }
+    ugc: { kind:"url", name:"Micro-drama", url:"https://native-ads-dev.appless.workers.dev/flicks4-ugc-p1", w:540, h:656, site:"" }
   },
   ZARA: {
     fmt: p => p.toFixed(2).replace(".", ",") + " €",
@@ -584,8 +584,8 @@ window.APP = {
     const side = `<div class="side"><div>${APP.ICON.heart}${["18,2 k","24,7 k","6 702"][i%3]}</div><div>${APP.ICON.share}Partager</div><div>${APP.ICON.plus}Ma liste</div></div>`;
     const cap = `<div class="scap"><div class="ch2"><span class="lg"><span class="m6l">${M6_LOGO}</span></span>${s.title}</div><p>${s.txt}</p><span class="gbtn">Voir la série</span></div><div class="slider"><b style="background:#faef00"></b></div>`;
     if(s.kind === "org") return `<div class="short" data-i="${i}" style="--dur:${s.dur}s"><img class="bgimg" src="${s.src}" alt=""><div class="grad"></div><span class="epn">${s.ep}</span>${side}${cap}</div>`;
-    const H = $("sfeed").clientHeight || 760, fW = Math.ceil(Math.max(W, H*540/960)), fH = Math.ceil(fW*960/540);
-    return `<div class="short flk" data-i="${i}" style="--dur:${s.dur}s">${slotHTML("ugc", fW, fH, `position:absolute;left:${Math.round((W-fW)/2)}px;top:${Math.round((H-fH)/2)}px`)}<div class="grad" style="pointer-events:none"></div><span class="epn">${s.ep}</span>${side}${cap}</div>`;
+    const H = $("sfeed").clientHeight || 760, fW = W, fH = Math.round(W*656/540), top = Math.max(70, Math.round((H - fH)/2) - 40);
+    return `<div class="short flk" data-i="${i}" style="--dur:${s.dur}s">${slotHTML("ugc", fW, fH, `position:absolute;left:0;top:${top}px`)}<div class="grad" style="pointer-events:none"></div><span class="epn">${s.ep}</span>${side}${cap}</div>`;
   },
   renderHome(){
     $("homeScroll").innerHTML = `
