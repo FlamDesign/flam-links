@@ -7,261 +7,37 @@
 <link rel="icon" href="data:,">
 <title>Zara · Shop Tops</title>
 <!--
-  The pitch flow's first page (asked 30 Nov): a phone feed of short educational clips (CS, electronics, quantum, maths;
-  asked 30 Nov, small files: they are not the focus), one per swipe. A clip plays while it
-  fills most of the screen and pauses when it leaves; muted until the sound button is on; a tap pauses or plays it.
-  After the second clip, a Sponsored ad: the category's own video with the product changing every couple of seconds
-  (m/<dir>/ad.mp4), "up to N% off" where N is the largest markdown among that category's products in the shop's prices
-  (shop/js/products-data.js; no markdown, no number), and a bar that opens the home page on that category. Two more
-  clips, then the other category's ad. The clips are Pexels stock (free licence), listed in reels/sources.json; the
-  account names, captions and counts are made up for the demo.
-  The ad's bar (asked 30 Nov) slides up a drawer from the bottom that covers the whole screen, like an in-app browser, with
-  the home page's hub in it on that category: hub.js, mounted in this page (no iframe). The feed pauses meanwhile; the
-  hub's back arrow, Escape or a drag down on its handle close it (no x: removed 30 Nov), the hub stops and is let go, and the
-  same reel plays on.
+  Zara Tops (asked 9 Dec): the Flick opens straight away, full screen, on Tops. The reel with its "Shop now" bar that
+  slid the hub up in a drawer is gone. The hub is hub.js, mounted here as shop.html mounts it; ?c= picks another
+  category (?c=dress). Its back arrow is hidden: there is no feed behind it now. Sound starts on the first touch
+  (browsers allow no sound before one).
 -->
 <style>
-  :root { color-scheme: dark; --glass: rgba(16,16,16,.42) }
-  * { box-sizing: border-box }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff;
-    font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent }
-  #app { position: fixed; inset: 0; margin: 0 auto; width: min(100vw, 56.25vh); width: min(100vw, 56.25dvh); height: 100vh; height: 100dvh; background: #000 }
-  #feed { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; outline: none }
-  #feed::-webkit-scrollbar { display: none }
-  .reel { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; background: #0d0d0d }
-  .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-  .shade { position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,0,0,.38), rgba(0,0,0,0) 16%, rgba(0,0,0,0) 56%, rgba(0,0,0,.62)) }
-  .reel.paused::after { content: ""; position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%;
-    background: rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 40px no-repeat; pointer-events: none }
-  header { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between;
-    padding: max(10px, env(safe-area-inset-top)) 12px 8px 16px; pointer-events: none }
-  header b { font-size: 22px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 8px rgba(0,0,0,.45) }
-  header button { pointer-events: auto; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--glass); color: #fff;
-    display: grid; place-items: center; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
-  header svg { width: 22px; height: 22px }
-  .side { position: absolute; z-index: 2; right: 6px; bottom: calc(92px + env(safe-area-inset-bottom)); display: grid; gap: 16px; justify-items: center }
-  .act { display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; color: #fff; font: 600 12px/1 inherit;
-    text-shadow: 0 1px 4px rgba(0,0,0,.55) }
-  button.act { cursor: pointer }
-  .act svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
-    filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)) }
-  .like[aria-pressed="true"] svg { fill: #ff3040; stroke: #ff3040 }
-  .save[aria-pressed="true"] svg { fill: #fff }
-  .meta { position: absolute; z-index: 2; left: 14px; right: 66px; bottom: calc(20px + env(safe-area-inset-bottom)) }
-  .who { display: flex; align-items: center; gap: 9px; margin: 0 0 8px }
-  .av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px;
-    border: 2px solid #fff; background: linear-gradient(135deg, #6d5bff, #ff4f8b) }
-  .who span { min-width: 0 }
-  .who b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-  .who small { display: block; font-size: 12px; opacity: .86 }
-  .follow { flex: none; padding: 5px 11px; border: 1px solid rgba(255,255,255,.75); border-radius: 8px; background: none; color: #fff; font: 600 13px/1 inherit; cursor: pointer }
-  .cap { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 4px rgba(0,0,0,.5) }
-  .credit { margin: 5px 0 0; font-size: 11px; opacity: .7 }
-  .ad .av { background: #fff; color: #000 }
-  .ad .av svg { width: 26px; height: auto; display: block }
-  .hl { position: absolute; z-index: 1; left: 16px; top: calc(60px + env(safe-area-inset-top)); max-width: 46%; pointer-events: none;   /* a corner: clear of her face */
-    text-shadow: 0 2px 12px rgba(0,0,0,.6) }
-  .hl small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase }
-  .hl b { display: block; margin: 6px 0 8px; font: 400 clamp(28px, 8.5vw, 38px)/1 "Bodoni 72", Didot, "Didot LT STD", "Playfair Display", Georgia, serif; text-transform: uppercase; white-space: pre-line }
-  .hl span { display: inline-block; padding: 4px 9px; border-radius: 999px; background: #c8102e; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-shadow: none }
-  .cta { position: relative; height: 50px; margin: 0 0 12px; padding: 0 16px; border-radius: 10px;   /* above the company name (asked 30 Nov) */
-    display: flex; align-items: center; justify-content: space-between; background: #fff; color: #000; font-weight: 700; font-size: 15px; text-decoration: none }
-  .cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
-  .cta:focus-visible, .act:focus-visible, .follow:focus-visible, header button:focus-visible { outline: 2px solid #fff; outline-offset: 2px }
-  #sheet { position: fixed; inset: 0; z-index: 10 }
-  #sheet[hidden] { display: none }
-  #sheet .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.15); opacity: 0; transition: opacity .34s }
-  #sheet.open .scrim { opacity: 1 }
-  #sheet .panel { position: absolute; inset: 0; overflow: hidden; background: transparent;   /* the whole screen; no black (asked 30 Nov: "i want it to be trasnparent. and video should be visible") */
-    transform: translateY(100%); transition: transform .34s cubic-bezier(.2,.8,.2,1) }
-  #sheet.open .panel { transform: translateY(0) }
-  #sheet .grab { position: absolute; z-index: 2; top: 0; left: 0; right: 0; box-sizing: border-box; height: calc(36px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); display: grid; place-items: center; background: linear-gradient(rgba(0,0,0,.32), rgba(0,0,0,0)); touch-action: none; cursor: grab }   /* over the video */
-  #sheet .grab::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85); box-shadow: 0 1px 4px rgba(0,0,0,.35) }
-  #sheet .panel:focus { outline: none }
-  #sheet .body { position: absolute; top: 0; left: 0; right: 0; bottom: 0 }           /* the video runs up under the handle */
-  #sheet .hubroot { position: absolute; background: transparent; --st: calc(36px + env(safe-area-inset-top, 0px)); --sb: env(safe-area-inset-bottom, 0px) }   /* its top bar below the handle; on a wide screen the reel shows at the sides */       /* the hub, mounted here */
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #000; color: #fff;
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif }
+  .hubroot #back { visibility: hidden }
+  #boot { position: fixed; left: 16px; right: 16px; top: 42%; margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(140,24,24,.92); text-align: center }
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="feed" tabindex="0" aria-label="Reels"></div>
-  <header><b>Reels</b><button id="snd" type="button" aria-label="Sound" aria-pressed="false"></button></header>
-</div>
-<div id="sheet" role="dialog" aria-modal="true" aria-label="Shop" hidden>
-  <div class="scrim"></div>
-  <div class="panel" tabindex="-1"><div class="grab"></div><div class="body"></div></div>
-</div>
+<p id="boot" role="alert" hidden></p>
 <script>
 'use strict';
-const $ = id => document.getElementById(id), feed = $('feed');
-const I = {
-  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.4-4.6-9.2-9.1C1.6 8.2 3.6 4.8 7 4.8c2.1 0 3.6 1.2 5 3.1 1.4-1.9 2.9-3.1 5-3.1 3.4 0 5.4 3.4 4.2 6.6-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>',
-  chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 11.7a8.6 8.6 0 0 1-12.4 7.7l-4.8 1.3 1.4-4.6a8.6 8.6 0 1 1 15.8-4.4z"/></svg>',
-  send: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.4 2.9 10.3l7.2 3 3 7.3zM21.6 3.4 10.1 13.3"/></svg>',
-  save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6h12v17.2l-6-4.6-6 4.6z"/></svg>',
-  go: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg>',
-  on: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-  off: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
-};
-// The clips, in feed order (reels/sources.json says where each came from); the ads go in after AD_AT clips.
-const ZLOGO = '<svg class="zlogo" viewBox="0 6.95 24 9.9" role="img" aria-label="ZARA"><path fill="currentColor" d="M8.562 7l.002.006 2.794 7.621v-7.23h-1.15v-.07h3.96c1.903 0 3.231.976 3.231 2.375 0 1.02-.91 1.868-2.263 2.109l-.249.031.25.026c.821.094 1.473.346 1.935.75l.003.003L19.141 7h.07l.002.006 3.556 9.698H24v.07h-3.918v-.07h1.154l-1.17-3.189h-2.373v.002l.013.037c.094.281.142.576.139.873v1.196c0 .615.271 1.238.79 1.238.304 0 .547-.107.837-.372l.041.038c-.314.332-.695.473-1.266.473-.43 0-.8-.104-1.096-.308l-.056-.04c-.39-.296-.644-.778-.753-1.435l-.018-.106-.018-.16-.002-.028-.654 1.78h.928v.07h-1.942v-.07h.938l.718-1.954v-.005a6.35 6.35 0 01-.013-.346v-.854c0-1.049-.78-1.65-2.14-1.65h-1.337v4.81h1.158v.07H9.433v-.07h1.154l-1.17-3.189H6.172l-1.158 3.154.048-.008c1.521-.262 2.22-1.423 2.23-2.645h.07v2.758H0l5.465-9.377H3.268c-1.822 0-2.646 1.407-2.659 2.81H.54v-2.88h6.634l-.04.07-5.425 9.307h2.854c.071 0 .141-.003.212-.009l.072-.006.09-.01L8.491 7h.07zm9.883 2.095l-1.313 3.576.007.007.067.066c.193.197.347.43.452.684l.007.017h2.375l-1.595-4.35zm-10.648 0l-1.599 4.35h3.194l-1.595-4.35zm6.026-1.698h-1.02v4.427h1.336c1.353 0 1.767-.493 1.767-2.107 0-1.517-.72-2.32-2.083-2.32z"/></svg>';
-const CLIPS = [   // asked 30 Nov: "we dont want fasion reel. but some education video like CS, Electronice, quantum machanices"
-  { f: 'reels/e1.00d4d7b5.mp4', u: 'cs.in.a.minute', c: 'How do large language models work? They read your words as tokens and predict the next one, again and again.', by: 'Google DeepMind', n: ['31.4K', '512', '1,208'] },
-  { f: 'reels/e2.3fd87e5a.mp4', u: 'circuit.basics', c: 'Soldering 101: heat the pad and the lead together, then feed in the solder.', by: 'Gustavo Fring', n: ['12.9K', '206', '377'] },
-  { f: 'reels/e3.001e5e15.mp4', u: 'quantum.explained', c: 'A bit is 0 or 1. A qubit can be in a superposition of both until you measure it.', by: 'Google DeepMind', n: ['48.2K', '934', '2,641'] },
-  { f: 'reels/e4.6c4d4067.mp4', u: 'math.minute', c: 'If 3 = x/4, multiply both sides by 4: x = 12. Every equation is a balance.', by: 'Vanessa Garcia', n: ['8,716', '143', '95'] },
-];
-const AD_AT = [2, 4];   // two clips, an ad, two clips, an ad (asked 30 Nov)
-const script = src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = ok; document.head.append(s); });
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const act = (cls, icon, label, count, button) => {
-  const b = el(button ? 'button' : 'span', 'act ' + cls);
-  if (button) { b.type = 'button'; b.setAttribute('aria-pressed', 'false'); }
-  b.setAttribute('aria-label', label); b.innerHTML = icon;
-  if (count) b.append(el('span', '', count));
-  return b;
-};
-function reel(x, i, total) {
-  const s = el('section', 'reel' + (x.ad ? ' ad' : '')), v = el('video'), side = el('div', 'side'), meta = el('div', 'meta'), who = el('p', 'who'), id = el('span');
-  v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.dataset.src = x.f;
-  s.setAttribute('aria-label', `Reel ${i + 1} of ${total}, ${x.ad ? 'sponsored by ' : 'by '}${x.u}`);
-  side.append(act('like', I.heart, 'Like', x.n[0], true), act('', I.chat, 'Comments', x.n[1]), act('', I.send, 'Shares', x.n[2]), act('save', I.save, 'Save', '', true));
-  id.append(el('b', '', x.u), el('small', '', x.ad ? 'Sponsored' : 'Original audio'));
-  const f = el('button', 'follow', 'Follow'); f.type = 'button';
-  const av = el('span', 'av', x.ad ? null : x.u[0].toUpperCase()); if (x.ad) av.innerHTML = ZLOGO;
-  who.append(av, id, f);
-  meta.append(who, el('p', 'cap', x.c));
-  if (x.by) meta.append(el('p', 'credit', `Video: ${x.by} / Pexels`));
-  s.append(v, el('div', 'shade'), side, meta);
-  if (x.ad) {
-    const hl = el('div', 'hl'), cta = el('a', 'cta');
-    hl.append(el('small', '', x.kicker), el('b', '', x.big), el('span', '', x.sub));
-    cta.href = x.href; cta.dataset.cat = x.cat; cta.append(el('span', '', x.cta)); cta.insertAdjacentHTML('beforeend', I.go);
-    meta.prepend(cta); s.append(hl);                  // the CTA sits on top of the company name
-  }
-  return s;
-}
-// The ads: one per category the home page has (m/cats.json), each from its m.json, in that order: the main ad is Tops and
-// opens the hub on Tops (asked 30 Nov: "a video of tops not dresses", "the experience should play with the top category").
-async function ads() {
-  await script('shop/js/products-data.js');
-  const P = Object.fromEntries((window.ZC_PRODUCTS || []).map(p => [p.sku, p]));
-  const fresh = { cache: 'no-cache' };                        // python's server sends no cache headers: a phone kept an old m.json
-  const cats = await fetch('m/cats.json', fresh).then(r => r.ok ? r.json() : []).catch(() => []);
-  const out = [];
-  for (const c of cats) {
-    const m = await fetch(`m/${c.dir}/m.json`, fresh).then(r => r.ok ? r.json() : null).catch(() => null);
-    if (!m || !m.ad) continue;
-    const ps = m.looks.filter(l => l.s).map(l => P[l.s]).filter(Boolean);
-    const off = Math.max(0, ...ps.map(p => p.originalPrice > p.price ? Math.floor((1 - p.price / p.originalPrice) * 100) : 0));   // as the shop rounds
-    const styles = m.looks.filter(l => l.s).length;
-    out.push({ ad: true, off, f: `m/${c.dir}/${m.ad}`, u: 'zara', n: ['48.9K', '1,204', '3,310'],
-      kicker: off ? 'Christmas Sale' : 'Christmas Edit', big: off ? `Up to\n${off}% off` : 'New in', sub: `${c.name} · ${styles} styles`,
-      c: off ? `Christmas Sale: up to ${off}% off. See every style on the runway, then pick yours.` : 'The Christmas edit is here. See every style on the runway, then pick yours.',
-      cta: off ? 'Shop the sale' : 'Shop now', href: `shop.html?c=${encodeURIComponent(c.name.toLowerCase())}`, cat: c.name.toLowerCase() });
-  }
-  return out;
-}
-let soundOn = false, cur = null;
-const fill = v => { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } };
-function play(v) {
-  if (open) return;                                          // the drawer is up: the feed waits
-  const r = v.closest('.reel');
-  fill(v);                                                   // the first clip can be seen before it is near
-  v.muted = !soundOn;
-  v.play().then(() => r.classList.remove('paused')).catch(() => {
-    if (v.muted) return r.classList.add('paused');          // even muted play refused (Low Power Mode): a tap plays it
-    v.muted = true; v.play().then(() => r.classList.remove('paused')).catch(() => r.classList.add('paused'));
-  });
-}
-const paintSnd = () => { $('snd').innerHTML = soundOn ? I.on : I.off; $('snd').setAttribute('aria-pressed', String(soundOn)); };
-$('snd').onclick = () => { soundOn = !soundOn; paintSnd(); for (const v of feed.querySelectorAll('video')) v.muted = !soundOn || v !== cur; if (cur && soundOn) play(cur); };
-feed.addEventListener('click', e => {
-  const a = e.target.closest('.cta');
-  if (a) { e.preventDefault(); if (window.Hub) Hub.unlock(); openSheet(a.dataset.cat, a.href); return; }   // in the tap: the hub's sound may start
-  const b = e.target.closest('button');
-  if (b) {
-    if (b.classList.contains('follow')) b.textContent = b.textContent === 'Follow' ? 'Following' : 'Follow';
-    else if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-    return;
-  }
-  const r = !e.target.closest('a') && e.target.closest('.reel'), v = r && r.querySelector('video');
-  if (!v) return;
-  if (v.paused) play(v); else { v.pause(); r.classList.add('paused'); }
-});
-(async () => {
-  paintSnd();
-  const A = await ads(), list = [];
-  // Zara Tops flow only: the feed is just the Tops ad, so the shopper lands on it with no reels to scroll past
-  const tops = A.find(a => a.cat === 'tops'); if (tops) list.push(tops);
-  feed.replaceChildren(...list.map((x, i) => reel(x, i, list.length)));
-  // a clip loads when it is a screen away, plays when it fills most of the screen, pauses when it leaves
-  const near = new IntersectionObserver(es => { for (const e of es) { if (e.isIntersecting) fill(e.target.querySelector('video')); } },
-    { root: feed, rootMargin: '100% 0px' });
-  const seen = new IntersectionObserver(es => { for (const e of es) { const v = e.target.querySelector('video'); if (e.intersectionRatio >= 0.6) { cur = v; play(v); } else { v.pause(); v.muted = true; } } },
-    { root: feed, threshold: [0, 0.6, 1] });
-  for (const s of feed.children) { near.observe(s); seen.observe(s); }
-  feed.focus({ preventScroll: true });
-})();
-
-// The shop drawer: the hub (hub.js, loaded once) mounted in it on the ad's category, let go when it closes.
-const sheet = $('sheet'), panel = sheet.querySelector('.panel'), grab = sheet.querySelector('.grab'), body = sheet.querySelector('.body');
-let open = false, hub = null, hubJs = null;
-const hubScript = () => hubJs || (hubJs = new Promise((ok, no) => {
-  const s = document.createElement('script'); s.src = 'hub.js?v=' + Date.now(); s.onload = ok; s.onerror = () => { hubJs = null; no(Error('hub')); }; document.head.append(s);
-}));
-hubScript().then(() => Hub.preload()).catch(() => {});   // the drawer's files start loading on arrival, Tops first (asked 30 Nov)
-async function openSheet(cat, href, look) {
-  if (open) return;
-  open = true;
-  for (const v of feed.querySelectorAll('video')) v.pause();
-  sheet.hidden = false; void panel.offsetWidth; sheet.classList.add('open');
-  panel.focus({ preventScroll: true });              // the dialog holds the focus (no x since 30 Nov)
-  try { await hubScript(); } catch (e) { location.href = href; return; }     // no hub script: the home page itself
-  if (open) hub = Hub.mount(body, { cat, look, onBack: closeSheet });
-}
-function closeSheet() {
-  if (!open) return;
-  open = false;
-  if (hub) { hub.unmount(); hub = null; }
-  sheet.classList.remove('open'); panel.style.transition = ''; panel.style.transform = '';
-  setTimeout(() => { if (!open) sheet.hidden = true; }, 360);
-  feed.focus({ preventScroll: true });
-  if (cur) play(cur);
-}
-sheet.querySelector('.scrim').onclick = closeSheet;
-addEventListener('keydown', e => { if (open && e.key === 'Escape') closeSheet(); });
-let pull = null;                                             // a drag down on the handle: far or fast enough closes it
-grab.addEventListener('pointerdown', e => { pull = { id: e.pointerId, y: e.clientY, t: e.timeStamp }; grab.setPointerCapture(e.pointerId); panel.style.transition = 'none'; });
-grab.addEventListener('pointermove', e => { if (pull && e.pointerId === pull.id) panel.style.transform = `translateY(${Math.max(0, e.clientY - pull.y)}px)`; });
-const letGo = e => {
-  if (!pull || e.pointerId !== pull.id) return;
-  const d = Math.max(0, e.clientY - pull.y), fast = d / Math.max(1, e.timeStamp - pull.t) > 0.5;
-  pull = null; panel.style.transition = '';
-  if (d > 110 || (fast && d > 30)) closeSheet(); else panel.style.transform = '';
-};
-grab.addEventListener('pointerup', letGo);
-grab.addEventListener('pointercancel', letGo);
-
-// Back from the shop (30 Nov: on an iPhone the hub showed E22 after the cart: a page Safari restores from its back/forward
-// cache cannot load its videos again). The page is never resumed: the site serves it no-store (Safari does not cache an
-// https no-store page), a page restored anyway reloads itself, and the drawer opens again on its category and look. The
-// bag survives both (hub.js keeps it on a Back, and on this reload through 'hub-back').
-addEventListener('pagehide', () => { try {
-  if (open && hub) { const s = hub.state(); sessionStorage.setItem('hub-restore', JSON.stringify({ cat: (s.cat || '').toLowerCase(), look: s.sel })); }
-  else sessionStorage.removeItem('hub-restore');
-} catch (e) {} });
-addEventListener('pageshow', e => {
-  if (!e.persisted) return;
-  if (open && hub) { try { sessionStorage.setItem('hub-back', '1'); } catch (er) {} location.reload(); }
-  else if (cur) play(cur);
-});
+const s = document.createElement('script');
+s.src = 'hub.js?v=' + Date.now();                   // never a cached copy
+const mount = (cat, look) => Hub.mount(document.body, { cat, look, inset: true, deep: false });
+// Back from the shop or the bag: the hub comes back on its category and look, and the bag survives (hub-back).
+let back = null;
 try {
-  const r = JSON.parse(sessionStorage.getItem('hub-restore') || 'null'), t = (performance.getEntriesByType('navigation')[0] || {}).type;
-  sessionStorage.removeItem('hub-restore');
-  if (r && (t === 'back_forward' || (t === 'reload' && sessionStorage.getItem('hub-back')))) openSheet(r.cat, `shop.html?c=${encodeURIComponent(r.cat)}`, r.look);
+  const t = (performance.getEntriesByType('navigation')[0] || {}).type;
+  back = JSON.parse(sessionStorage.getItem('hub-restore') || 'null'); sessionStorage.removeItem('hub-restore');
+  if (!(t === 'back_forward' || (t === 'reload' && sessionStorage.getItem('hub-back')))) back = null;
 } catch (e) {}
+s.onload = () => { window.hub = back ? mount(back.cat, back.look) : mount(new URLSearchParams(location.search).get('c') || 'tops'); };
+addEventListener('pagehide', () => { try { if (window.hub) { const st = hub.state(); sessionStorage.setItem('hub-restore', JSON.stringify({ cat: (st.cat || '').toLowerCase(), look: st.sel })); } } catch (e) {} });
+addEventListener('pageshow', e => { if (e.persisted) { try { sessionStorage.setItem('hub-back', '1'); } catch (er) {} location.reload(); } });
+s.onerror = () => { const b = document.getElementById('boot'); b.hidden = false; b.textContent = 'Something went wrong. Reload the page.'; };
+document.head.append(s);
 </script>
 </body>
 </html>
