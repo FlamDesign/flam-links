@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Jupiter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b10;--card:#17161d;--card2:#201f28;--line:#2a2833;--mut:#9b98a8;--mut2:#6c6979;--or:#ff7a45;--or2:#ffb36b;--pk:#f2547d;--gem:#7ad7ff;--ok:#3ccf8e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#050507;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#stage{position:fixed;inset:0;background:radial-gradient(1200px 700px at 50% 30%,#1a1424 0,#050507 70%)}
+#device{position:absolute;left:50%;top:50%;width:418px;height:872px;margin:-436px 0 0 -209px;border-radius:64px;padding:14px;background:#0a0a0b;box-shadow:0 0 0 2px #2c2c30,0 0 0 9px #141416,0 40px 120px rgba(0,0,0,.6);transform-origin:center}
+#screen{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:var(--bg)}
+body.mobile #device{position:fixed;inset:0;left:0;top:0;margin:0;width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;transform:none!important}
+body.mobile #screen{width:100%;height:100%;border-radius:0}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px;z-index:20;background:var(--bg)}
+.sb .r{display:flex;gap:6px;align-items:center}
+.island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:21}
+body.mobile .sb,body.mobile .island{display:none}
+#scroller{position:absolute;top:50px;left:0;right:0;bottom:84px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+body.mobile #scroller{top:env(safe-area-inset-top)}
+#scroller::-webkit-scrollbar{display:none}
+.top{position:sticky;top:0;z-index:10;background:linear-gradient(var(--bg) 85%,rgba(12,11,16,0));padding:8px 16px 10px;display:flex;align-items:center;gap:12px}
+.top h1{flex:1;margin:0;font-size:18px;font-weight:700;letter-spacing:-.2px}
+.ib{width:36px;height:36px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.jewels{display:flex;align-items:center;gap:6px;padding:7px 11px 7px 9px;border-radius:999px;background:var(--card);font-weight:700;font-size:13px}
+.gem{width:16px;height:16px}
+.cc{margin:4px 16px 0;border-radius:20px;padding:16px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2b1d3d 0%,#1a1424 45%,#3a1b22 100%);border:1px solid rgba(255,255,255,.06)}
+.cc:before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb36b,#ff7a45 40%,#f2547d 75%,transparent 76%);opacity:.9}
+.cc .row{position:relative;display:flex;justify-content:space-between;align-items:flex-start}
+.cc .nm{font-size:12px;color:#d9d3e6;font-weight:500}
+.cc .big{font-size:22px;font-weight:800;margin-top:2px;letter-spacing:-.3px}
+.cc .num{font-size:13px;color:#cfc9da;letter-spacing:2px;margin-top:26px;position:relative}
+.cc .net{position:relative;font-weight:800;font-style:italic;font-size:15px;letter-spacing:-.3px}
+.cc .perks{position:relative;display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.cc .perks span{font-size:11.5px;font-weight:600;padding:6px 9px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.chips{display:flex;gap:8px;padding:16px 16px 4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:999px;background:var(--card);font-size:13px;font-weight:600;color:#d8d5e2;display:flex;gap:6px;align-items:center}
+.chip.on{background:#fff;color:#111}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:22px 16px 10px}
+.sec h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.2px}
+.sec a{font-size:13px;color:var(--or);font-weight:600;text-decoration:none}
+.sec small{display:block;color:var(--mut);font-size:12px;font-weight:500;margin-top:3px}
+.offer{margin:0 16px 14px;border-radius:20px;background:var(--card);overflow:hidden;border:1px solid rgba(255,255,255,.05);scroll-margin-top:70px}
+.offer .media{position:relative;background:#0f0e13}
+.offer .body{padding:12px 14px 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.bl{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:11px;letter-spacing:-.3px;flex:none;color:#fff}
+.brand .t{flex:1;min-width:0}
+.brand .t b{display:block;font-size:14px;font-weight:700}
+.brand .t span{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.tagj{font-size:11px;font-weight:700;color:#111;background:linear-gradient(90deg,var(--or2),var(--or));padding:5px 8px;border-radius:8px;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.ofr{margin-top:10px;font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.meta .code{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.meta .code i{font-style:normal;font-weight:700;color:#fff;border:1px dashed #555;padding:3px 7px;border-radius:6px;letter-spacing:.5px}
+.cta{padding:10px 16px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:13px}
+.spon{position:absolute;left:10px;top:10px;z-index:5;font-size:10.5px;font-weight:600;padding:4px 7px;border-radius:6px;background:rgba(0,0,0,.55);color:#e9e6f2;backdrop-filter:blur(6px);pointer-events:none}
+.hero .media{border-radius:0}
+.feat{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--or2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.dest{margin:0 16px 14px;border-radius:22px;overflow:hidden;position:relative;background:#101018;border:1px solid rgba(255,255,255,.05);scroll-margin-top:70px}
+.dest .hd{padding:14px 14px 10px;display:flex;justify-content:space-between;align-items:center}
+.dest .hd b{font-size:15px}
+.dest .hd span{font-size:12px;color:var(--mut)}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{display:none}
+.mini{flex:none;width:250px;border-radius:18px;background:var(--card);overflow:hidden;scroll-snap-align:start;border:1px solid rgba(255,255,255,.05)}
+.mini .body{padding:10px 12px 12px}
+.mini .ofr{font-size:13.5px;margin-top:8px}
+.list .li{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.list .li:first-child{border-top:0}
+.list .li .t{flex:1}
+.list .li b{font-size:14px;display:block}
+.list .li span{font-size:12px;color:var(--mut)}
+.list{margin:0 16px;border-radius:18px;background:var(--card);overflow:hidden}
+.fine{color:var(--mut2);font-size:11px;padding:16px 20px 30px;line-height:1.5}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(14,13,19,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;z-index:30}
+body.mobile .tabs{height:calc(62px + env(safe-area-inset-bottom))}
+body.mobile #scroller{bottom:calc(62px + env(safe-area-inset-bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--mut2);width:64px}
+.tab.on{color:#fff}
+.tab .scan{width:46px;height:46px;margin-top:-6px;border-radius:16px;background:linear-gradient(135deg,var(--or2),var(--or) 50%,var(--pk));display:grid;place-items:center;box-shadow:0 8px 22px rgba(255,122,69,.35)}
+/* Flick hosts */
+.fhost{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#0f0e13;transition:aspect-ratio .2s}
+.fhost iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;display:block}
+.fstate{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;transition:opacity .3s}
+.fstate.load:after{content:"";width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--or);animation:sp .8s linear infinite}
+.fstate.hide{opacity:0}
+.fstate.err{background:#1a1016;color:#ffb4b4;font-size:12px;text-align:center;padding:16px;pointer-events:auto}
+.fwarn{position:absolute;left:8px;bottom:8px;z-index:4;font-size:11px;background:#7a1d1d;color:#fff;padding:4px 8px;border-radius:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* offer detail */
+#detail{position:absolute;inset:0;z-index:60;background:var(--bg);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#detail.on{transform:none}
+#detail .dtop{padding:58px 16px 10px;display:flex;align-items:center;gap:12px}
+body.mobile #detail .dtop{padding-top:calc(env(safe-area-inset-top) + 10px)}
+#detail .dtop h1{flex:1;margin:0;font-size:17px;font-weight:700}
+#detail .dsc{flex:1;overflow-y:auto;scrollbar-width:none}
+#detail .dsc::-webkit-scrollbar{display:none}
+#detail .dmedia{margin:0 16px;border-radius:20px;overflow:hidden}
+#detail .db{padding:16px}
+#detail .db h3{margin:16px 0 8px;font-size:14px}
+#detail .db ul{margin:0;padding-left:18px;color:#cfccd8;font-size:13px;line-height:1.6}
+#detail .steps{display:flex;gap:8px;margin-top:14px}
+#detail .steps div{flex:1;background:var(--card);border-radius:14px;padding:10px;font-size:11.5px;color:#cfccd8;line-height:1.35}
+#detail .steps b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+#detail .dbar{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;background:var(--bg)}
+#detail .dbar .earn{flex:1;font-size:12px;color:var(--mut)}
+#detail .dbar .earn b{display:block;color:#fff;font-size:15px}
+#detail .dbar .cta{padding:14px 22px;font-size:14px;background:linear-gradient(90deg,var(--or2),var(--or));color:#111}
+/* Explore Flicks */
+#fmtBtn{position:fixed;z-index:9000;right:24px;bottom:24px;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:linear-gradient(90deg,var(--or),var(--pk));font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2)}
+#fmtBtn .n{background:rgba(0,0,0,.25);border-radius:999px;padding:1px 8px;font-size:12px}
+body.mobile #fmtBtn{right:auto;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);bottom:auto;padding:7px 12px;font-size:13px}
+#sheet{position:fixed;inset:0;z-index:9500;display:none}
+#sheet.on{display:block}
+#sheet .bk{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#sheet .in{position:absolute;right:24px;bottom:84px;width:300px;background:#15141b;border:1px solid #2c2a35;border-radius:20px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+body.mobile #sheet .in{left:0;right:0;bottom:0;width:auto;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#sheet h4{margin:2px 4px 10px;font-size:15px}
+#sheet .it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 10px;border-radius:12px;font-size:14px;font-weight:600}
+#sheet .it:hover,#sheet .it.on{background:#24222d}
+#sheet .it i{font-style:normal;width:24px;height:24px;border-radius:8px;background:#2a2833;display:grid;place-items:center;font-size:12px;color:var(--or2)}
+.flash{animation:fl 1.4s ease}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(255,122,69,0)}20%,60%{box-shadow:0 0 0 3px rgba(255,122,69,.95)}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="device"><div id="screen">
+  <div class="island"></div>
+  <div class="sb"><span id="clock">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.6c2.2 0 4.2.9 5.7 2.3l1.2-1.2A9.7 9.7 0 0 0 8 1 9.7 9.7 0 0 0 1.1 3.7l1.2 1.2A8.1 8.1 0 0 1 8 2.6Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.2-1.2A6.5 6.5 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.7l1.2 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c-.5 0-1 .2-1.3.5L8 11l1.3-1.5c-.3-.3-.8-.5-1.3-.5Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#fff" opacity=".5"/></svg></span></div>
+
+  <div id="scroller">
+    <div class="top">
+      <button class="ib" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Card offers</h1>
+      <div class="jewels"><svg class="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7ad7ff"/><path d="M2 9h20M8.5 3 12 21 15.5 3" stroke="#0c0b10" stroke-width="1" fill="none" opacity=".35"/></svg>2,840</div>
+    </div>
+
+    <div class="cc">
+      <div class="row"><div><div class="nm">Edge+ CSB Bank Credit Card</div><div class="big">Travel on Edge+</div></div><div class="net">RuPay</div></div>
+      <div class="num">•••• •••• •••• 4417</div>
+      <div class="perks"><span>25% Jewels on Jupiter Flights</span><span>Zero forex</span><span>Lounge access</span></div>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip">All</button>
+      <button class="chip on">✈︎ Travel</button>
+      <button class="chip">Shopping</button>
+      <button class="chip">Food &amp; dining</button>
+      <button class="chip">Fuel</button>
+      <button class="chip">Entertainment</button>
+    </div>
+
+    <div class="sec"><div><h2>Top travel offer</h2><small>Handpicked for your Edge+ card</small></div></div>
+    <div id="p1" class="offer hero" data-fmt="1">
+      <div class="media"><span class="spon">Featured</span><div data-flick="mmt"></div></div>
+      <div class="body">
+        <div class="brand"><div class="bl" style="background:#e7262a">mmt</div><div class="t"><b>MakeMyTrip</b><span>Flights, hotels and holidays</span></div><div class="tagj">◆ 10% Jewels</div></div>
+        <div class="ofr">Up to 10% Jewels on holiday packages paid with Edge+</div>
+        <div class="meta"><div class="code">Code <i>EDGETRAVEL</i></div><button class="cta" onclick="openDetail('mmt')">Book now</button></div>
+      </div>
+    </div>
+
+    <div class="sec"><div><h2>Stays you'll love</h2><small>Extra Jewels on hotel bookings</small></div><a href="#" onclick="return false">See all</a></div>
+    <div class="rail" id="p2" data-fmt="2">
+      <div class="mini">
+        <div class="media" style="position:relative"><span class="spon">Ad</span><div data-flick="marriott"></div></div>
+        <div class="body"><div class="brand"><div class="bl" style="background:#1c1c1c;font-size:15px">M</div><div class="t"><b>Marriott Bonvoy</b><span>Hotels worldwide</span></div></div><div class="ofr">Zero forex on international stays + 5% Jewels</div><div class="meta"><div class="code">Ends 31 Jan</div><button class="cta" onclick="openDetail('marriott')">View</button></div></div>
+      </div>
+      <div class="mini">
+        <div class="media" style="position:relative"><span class="spon">Ad</span><div data-flick="hyatt"></div></div>
+        <div class="body"><div class="brand"><div class="bl" style="background:#0b3b60;font-size:10px">HYATT</div><div class="t"><b>Hyatt</b><span>Resorts and hotels</span></div></div><div class="ofr">Extra 5% Jewels on resort stays paid with Edge+</div><div class="meta"><div class="code">Ends 15 Feb</div><button class="cta" onclick="openDetail('hyatt')">View</button></div></div>
+      </div>
+    </div>
+
+    <div class="sec"><div><h2>Destination of the month</h2><small>Fly with Jupiter Flights, earn 25% Jewels</small></div></div>
+    <div id="p3" class="dest" data-fmt="3">
+      <div style="position:relative"><span class="spon">Sponsored</span><div data-flick="cayman"></div></div>
+      <div class="hd"><div><b>Cayman Islands</b><br><span>Beaches, reefs and island food</span></div><button class="cta" onclick="openDetail('cayman')">Explore</button></div>
+    </div>
+
+    <div class="sec"><div><h2>Homes for your next trip</h2></div></div>
+    <div id="p4" class="offer" data-fmt="4">
+      <div class="media"><span class="spon">Ad</span><div data-flick="airbnb"></div></div>
+      <div class="body">
+        <div class="brand"><div class="bl" style="background:#ff385c;font-size:10px">airbnb</div><div class="t"><b>Airbnb</b><span>Stays and experiences</span></div><div class="tagj">◆ 5% Jewels</div></div>
+        <div class="ofr">Pay in rupees, zero forex on your Edge+ Mastercard</div>
+        <div class="meta"><div class="code">On bookings above ₹10,000</div><button class="cta" onclick="openDetail('airbnb')">Book now</button></div>
+      </div>
+    </div>
+
+    <div class="sec"><div><h2>Pack for the trip</h2><small>Travel essentials with Edge+</small></div></div>
+    <div id="p5" class="offer" data-fmt="5">
+      <div class="media"><span class="spon">Ad</span><div data-flick="samsonite"></div></div>
+      <div class="body">
+        <div class="brand"><div class="bl" style="background:#0d2240;font-size:9px">SAMSO</div><div class="t"><b>Samsonite</b><span>Luggage and travel gear</span></div><div class="tagj">◆ 10% Jewels</div></div>
+        <div class="ofr">Flat 10% Jewels + No Cost EMI on luggage</div>
+        <div class="meta"><div class="code">Code <i>EDGEPACK</i></div><button class="cta" onclick="openDetail('samsonite')">Shop now</button></div>
+      </div>
+    </div>
+
+    <div class="sec"><div><h2>More travel offers</h2></div></div>
+    <div class="list">
+      <div class="li"><div class="bl" style="background:#2c6ed5">✈︎</div><div class="t"><b>Jupiter Flights</b><span>25% Jewels on every booking</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="li"><div class="bl" style="background:#5a3fd1">◎</div><div class="t"><b>Airport lounge</b><span>Complimentary visits each quarter</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="li"><div class="bl" style="background:#1d8f6a">₹</div><div class="t"><b>Flight cancellation cover</b><span>Included with Edge+ Mastercard</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#777" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></div>
+    </div>
+    <div class="fine">Jewels are credited within 30 days of the transaction. Offers are valid on Edge+ CSB Bank Credit Card spends made through the Jupiter app. T&amp;C apply.</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>Payments</button>
+    <button class="tab"><span class="scan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></span></button>
+    <button class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>Card</button>
+    <button class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>Rewards</button>
+  </div>
+
+  <div id="detail">
+    <div class="dtop"><button class="ib" onclick="closeDetail()" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="dTitle">Offer</h1><button class="ib" aria-label="Share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button></div>
+    <div class="dsc">
+      <div class="dmedia" id="dMedia"></div>
+      <div class="db">
+        <div class="brand" id="dBrand"></div>
+        <div class="ofr" id="dOffer" style="font-size:18px"></div>
+        <div class="steps"><div><b>1</b>Choose your trip on the partner site</div><div><b>2</b>Pay with your Edge+ card</div><div><b>3</b>Jewels land in your account</div></div>
+        <h3>Offer details</h3>
+        <ul id="dTerms"></ul>
+      </div>
+    </div>
+    <div class="dbar"><div class="earn">You earn<b id="dEarn"></b></div><button class="cta" id="dCta">Book now</button></div>
+  </div>
+</div></div></div>
+
+<button id="fmtBtn" onclick="openSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Explore Flicks <span class="n">6</span></button>
+<div id="sheet"><div class="bk" onclick="closeSheet()"></div><div class="in"><h4>Explore Flicks</h4><div id="sheetList"></div></div></div>
+
+<script>
+/* ---------- Flicks ---------- */
+const URL_CLICKTAG = `var ExitApi=window.ExitApi||{exit:function(){}};var clickTag=(function(){try{var s=(location.search||"")+"&"+((location.hash||"").replace(/^#/,""));var m=/[?&]clickTag=([^&]*)/.exec(s);return m?decodeURIComponent(m[1]):"";}catch(e){return "";}})();`;
+const FONT_SCAN = `(function(){var seen={},head=document.head||document.documentElement,until=Date.now()+3e4;function add(css){if(seen[css])return;seen[css]=1;var s=document.createElement("style");s.setAttribute("data-vertex-fonts","");s.textContent=css;head.appendChild(s)}function scan(){try{var ps=document.getElementsByTagName("vertex-player");for(var i=0;i<ps.length;i++){var r=ps[i].shadowRoot;if(!r)continue;var n=r.querySelectorAll("style,link[rel=stylesheet]");for(var j=0;j<n.length;j++){var el=n[j];if(el.tagName==="LINK"){if(/fonts\\.googleapis\\.com/.test(el.href)&&!seen[el.href]){seen[el.href]=1;var l=document.createElement("link");l.rel="stylesheet";l.href=el.href;head.appendChild(l)}continue}var m=(el.textContent||"").match(/@font-face\\s*\\{[^}]*\\}/g);if(m)add(m.join(""))}}}catch(e){}if(Date.now()<until)setTimeout(scan,250)}scan()})();`;
+const FLICKS = {
+  mmt:      { name:"MakeMyTrip", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_kdspdf/ad.js", font:true, site:"https://www.makemytrip.com/holidays-india/" },
+  marriott: { name:"Marriott Bonvoy", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_k05h3p/ad.js", site:"https://www.marriott.com/" },
+  hyatt:    { name:"Hyatt", src:"https://flicks.flamapp.live/s/6b0f112b945ce428795ec5be/ad.js", site:"https://www.hyatt.com/" },
+  cayman:   { name:"Cayman Islands", src:"https://native-ads.appless.workers.dev/6aa776159846b99b24d49ce4_m1ugyq/ad.js", site:"https://www.visitcaymanislands.com/" },
+  airbnb:   { name:"Airbnb", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_ddladj/ad.js", font:true, site:"https://www.airbnb.co.in/" },
+  samsonite:{ name:"Samsonite", src:"https://native-ads.appless.workers.dev/6aa776159846b99b24d49ce4_sloc6q/ad.js", site:"https://www.samsonite.in/" }
+};
+const OFFERS = {
+  mmt:{ title:"MakeMyTrip", bl:['#e7262a','mmt',''], sub:"Flights, hotels and holidays", offer:"Up to 10% Jewels on holiday packages paid with Edge+", earn:"Up to 10% Jewels", cta:"Book on MakeMyTrip", terms:["Valid on domestic and international holiday packages","Use code EDGETRAVEL at checkout","Maximum 5,000 Jewels per transaction","Valid till 31 January"] },
+  marriott:{ title:"Marriott Bonvoy", bl:['#1c1c1c','M','15px'], sub:"Hotels worldwide", offer:"Zero forex on international stays + 5% Jewels", earn:"5% Jewels + zero forex", cta:"Book on Marriott", terms:["Pay with your Edge+ Mastercard for zero forex markup","5% Jewels on the room amount","Valid on stays booked till 31 January"] },
+  hyatt:{ title:"Hyatt", bl:['#0b3b60','HYATT','10px'], sub:"Resorts and hotels", offer:"Extra 5% Jewels on resort stays paid with Edge+", earn:"5% Jewels", cta:"Book on Hyatt", terms:["Valid on resort bookings in India and abroad","Jewels on the final amount paid","Valid till 15 February"] },
+  cayman:{ title:"Cayman Islands", bl:['#00a6c8','KY','12px'], sub:"Destination of the month", offer:"Plan your Cayman escape and earn 25% Jewels on Jupiter Flights", earn:"25% Jewels on flights", cta:"Plan the trip", terms:["25% Jewels on flights booked through Jupiter Flights","Zero forex on spends abroad with Edge+ Mastercard","Flight cancellation cover included"] },
+  airbnb:{ title:"Airbnb", bl:['#ff385c','airbnb','10px'], sub:"Stays and experiences", offer:"Pay in rupees, zero forex on your Edge+ Mastercard", earn:"5% Jewels + zero forex", cta:"Book on Airbnb", terms:["On bookings above ₹10,000","5% Jewels on the booking amount","Valid till 31 January"] },
+  samsonite:{ title:"Samsonite", bl:['#0d2240','SAMSO','9px'], sub:"Luggage and travel gear", offer:"Flat 10% Jewels + No Cost EMI on luggage", earn:"10% Jewels", cta:"Shop on Samsonite", terms:["Use code EDGEPACK at checkout","No Cost EMI on 3 and 6 months","Valid till 31 January"] }
+};
+
+function tagDoc(slot, f){
+  const bridge = `(function(){var av=function(s){return /av01|av1/i.test(String(s||''))};try{if(window.VideoDecoder&&VideoDecoder.isConfigSupported){var o=VideoDecoder.isConfigSupported.bind(VideoDecoder);VideoDecoder.isConfigSupported=function(q){return q&&av(q.codec)?Promise.resolve({supported:false,config:q}):o(q)}}}catch(e){}try{var mc=navigator.mediaCapabilities;if(mc&&mc.decodingInfo){var od=mc.decodingInfo.bind(mc);mc.decodingInfo=function(q){return q&&q.video&&av(q.video.contentType)?Promise.resolve({supported:false,smooth:false,powerEfficient:false}):od(q)}}}catch(e){}try{for(var i=sessionStorage.length-1;i>=0;i--){var k=sessionStorage.key(i);if(k&&k.indexOf('vrtx_cap_')===0)sessionStorage.removeItem(k)}}catch(e){}})();(function(){var S=${JSON.stringify(slot)};function t(m){m.flam=1;m.slot=S;try{parent.postMessage(m,"*")}catch(e){}}
+window.open=function(u){t({type:"cta",url:String(u||"")});return null};
+window.__vxOpen=function(u){t({type:"cta",url:u||""});return true};
+window.ExitApi={exit:function(n,u){t({type:"cta",url:u||""})}};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[target=_blank]");if(a){e.preventDefault();t({type:"cta",url:a.href})}},true);
+var lastAr=0;function pick(r){var b=r.getElementById&&r.getElementById('vp-container');var m=b&&b.style&&/([\\d.]+)\\s*\\/\\s*([\\d.]+)/.exec(b.style.aspectRatio||'');if(m&&+m[1]>0&&+m[2]>0)return +m[1]/+m[2];var c=r.querySelector('canvas');var w=c&&c.width||0,h=c&&c.height||0;if(w>300&&h>150)return w/h;return 0}
+function arLoop(v,n){try{var r=v.shadowRoot;if(r){var ar=pick(r);if(ar&&Math.abs(ar-lastAr)>.01){lastAr=ar;t({type:"ar",ar:ar})}}}catch(e){}if(n<150)setTimeout(function(){arLoop(v,n+1)},120)}
+function hook(v){if(v.__flam)return;v.__flam=1;arLoop(v,0);(function nocta(){var r=v.shadowRoot;if(r&&!r.querySelector("style[data-flam-nocta]")){var st=document.createElement("style");st.setAttribute("data-flam-nocta","");st.textContent="[data-vertex-trigger=cta],[data-click-action=link],.vx-cta,a.vx-cta{display:none!important}";r.appendChild(st)}setTimeout(nocta,400)})();
+v.addEventListener("vertex-ready",function(){t({type:"ready"})});
+v.addEventListener("vertex-error",function(e){var d=e.detail||{};if(d.recovered||d.severity==="warning")return;t({type:"error",msg:(d.message||d.code||"render error")+""})});
+v.addEventListener("vertex-cta",function(e){var d=e.detail||{};t({type:"cta",url:d.url||""})});}
+new MutationObserver(function(){var v=document.querySelector("vertex-player");if(v)hook(v)}).observe(document.documentElement,{childList:true,subtree:true});
+window.addEventListener("error",function(e){var s=e.target;if(s&&s.tagName==="SCRIPT")t({type:"error",msg:"Could not load "+s.src})},true);})();`;
+  return `<!doctype html>
+<meta charset=utf-8>
+<meta name=ad.orientation content=portrait,landscape>
+<style>html,body{margin:0;width:100%;height:100%;background:#0f0e13;overflow:hidden}body{display:flex;align-items:center;justify-content:center}vertex-player{display:block!important;width:100vw!important;height:100vh!important}</style>
+<script>${bridge}<\/script>
+<script>${URL_CLICKTAG}<\/script>
+${f.font ? `<script>${FONT_SCAN}<\/script>` : ""}
+<script src=${f.src}><\/script>`;
+}
+
+const SLOTS = {}; let slotN = 0;
+const AR = {}; // remembered aspect per Flick
+function makeHost(key){
+  const id = "s" + (++slotN);
+  SLOTS[id] = { key, mounted:false, ready:false, error:false, timer:null };
+  const d = document.createElement("div");
+  d.className = "fhost"; d.dataset.slot = id;
+  if(AR[key]) d.style.aspectRatio = AR[key];
+  d.innerHTML = `<div class="fstate load"></div>`;
+  return d;
+}
+function mount(host){
+  const id = host.dataset.slot, s = SLOTS[id]; if(!s || s.mounted) return;
+  const f = FLICKS[s.key];
+  s.mounted = true; s.ready = false; s.error = false;
+  const fr = document.createElement("iframe");
+  fr.title = f.name + " Flick";
+  fr.setAttribute("allow","autoplay; fullscreen"); fr.setAttribute("scrolling","no");
+  fr.srcdoc = tagDoc(id, f);
+  const fit = () => { fr.style.width = host.clientWidth + "px"; fr.style.height = host.clientHeight + "px"; };
+  fit(); s.ro = new ResizeObserver(fit); s.ro.observe(host);
+  host.prepend(fr);
+  s.timer = setTimeout(() => {
+    if(s.ready || s.error || !s.mounted) return;
+    host.querySelector(".fstate")?.classList.add("hide");
+    if(!host.querySelector(".fwarn")) host.insertAdjacentHTML("beforeend", `<span class="fwarn">Flick not responding yet</span>`);
+    console.warn("[flicks] no ready signal from", s.key, f.src);
+  }, 10000);
+}
+function unmount(host){
+  const id = host.dataset.slot, s = SLOTS[id]; if(!s || !s.mounted) return;
+  clearTimeout(s.timer); s.mounted = false; s.ready = false; s.ro?.disconnect();
+  host.querySelector("iframe")?.remove(); host.querySelector(".fwarn")?.remove();
+  const st = host.querySelector(".fstate"); if(st) st.className = "fstate load";
+}
+function setReady(id){
+  const s = SLOTS[id]; if(!s) return; s.ready = true; clearTimeout(s.timer);
+  const host = document.querySelector(`.fhost[data-slot="${id}"]`);
+  host?.querySelector(".fstate")?.classList.add("hide"); host?.querySelector(".fwarn")?.remove();
+}
+window.addEventListener("message", e => {
+  const m = e.data; if(!m || m.flam !== 1) return;
+  const s = SLOTS[m.slot]; if(!s) return;
+  const host = document.querySelector(`.fhost[data-slot="${m.slot}"]`);
+  if(!host || e.source !== host.querySelector("iframe")?.contentWindow) return;
+  if(m.type === "ready") setReady(m.slot);
+  else if(m.type === "ar"){ const ar = Math.max(0.5, Math.min(2, +m.ar)); AR[s.key] = String(ar); host.style.aspectRatio = String(ar); setReady(m.slot); }
+  else if(m.type === "error"){
+    s.error = true; clearTimeout(s.timer); console.error("[flicks] render error", s.key, m.msg);
+    const st = host.querySelector(".fstate"); st.className = "fstate err";
+    st.innerHTML = `<div><b>This Flick could not load</b><br>${esc(m.msg)}</div>`;
+  }
+  else if(m.type === "cta"){
+    const real = /^https?:\/\//.test(m.url||"") && !/\$\{/.test(m.url) ? m.url : "";
+    const now = Date.now(); if(now - (s.lastCta||0) < 900) return; s.lastCta = now;
+    window.open(real || FLICKS[s.key].site, "_blank", "noopener");
+  }
+});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* build feed slots */
+document.querySelectorAll("[data-flick]").forEach(el => { const h = makeHost(el.dataset.flick); el.replaceWith(h); });
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? mount(e.target) : unmount(e.target)), { root: document.getElementById("scroller"), rootMargin: "300px 0px" });
+document.querySelectorAll("#scroller .fhost").forEach(h => io.observe(h));
+
+/* ---------- offer detail ---------- */
+let dHost = null;
+function openDetail(k){
+  const o = OFFERS[k];
+  document.getElementById("dTitle").textContent = o.title;
+  document.getElementById("dBrand").innerHTML = `<div class="bl" style="background:${o.bl[0]};${o.bl[2]?'font-size:'+o.bl[2]:''}">${o.bl[1]}</div><div class="t"><b>${o.title}</b><span>${o.sub}</span></div>`;
+  document.getElementById("dOffer").textContent = o.offer;
+  document.getElementById("dEarn").textContent = o.earn;
+  document.getElementById("dTerms").innerHTML = o.terms.map(t => `<li>${esc(t)}</li>`).join("");
+  const c = document.getElementById("dCta"); c.textContent = o.cta; c.onclick = () => window.open(FLICKS[k].site, "_blank", "noopener");
+  const m = document.getElementById("dMedia");
+  if(dHost){ unmount(dHost); dHost.remove(); }
+  dHost = makeHost(k); m.appendChild(dHost);
+  document.querySelectorAll("#scroller .fhost").forEach(unmount);
+  document.getElementById("detail").classList.add("on");
+  document.querySelector("#detail .dsc").scrollTop = 0;
+  setTimeout(() => mount(dHost), 120);
+}
+function closeDetail(){
+  document.getElementById("detail").classList.remove("on");
+  if(dHost){ unmount(dHost); }
+  document.querySelectorAll("#scroller .fhost").forEach(h => { io.unobserve(h); io.observe(h); });
+}
+
+/* ---------- Explore Flicks ---------- */
+const FMTS = [
+  ["p1","Featured offer"],["p2","Hotel offers rail"],["p3","Destination spotlight"],["p4","Offer card"],["p5","Travel essentials"],["detail","Offer details page"]
+];
+document.getElementById("sheetList").innerHTML = FMTS.map((f,i)=>`<button class="it" onclick="goFmt('${f[0]}')"><i>${i+1}</i>${f[1]}</button>`).join("");
+function openSheet(){ document.getElementById("sheet").classList.add("on"); }
+function closeSheet(){ document.getElementById("sheet").classList.remove("on"); }
+function goFmt(id){
+  closeSheet();
+  if(id === "detail"){ openDetail("mmt"); return; }
+  if(document.getElementById("detail").classList.contains("on")) closeDetail();
+  const el = document.getElementById(id), sc = document.getElementById("scroller");
+  sc.scrollTo({ top: el.offsetTop - 60, behavior:"smooth" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+
+/* ---------- layout ---------- */
+function layout(){
+  const mobile = window.innerWidth < 600 || (matchMedia("(pointer:coarse)").matches && window.innerWidth < 900);
+  document.body.classList.toggle("mobile", mobile);
+  const dev = document.getElementById("device");
+  if(!mobile){ const s = Math.min(1, (window.innerHeight - 40) / 872, (window.innerWidth - 40) / 418); dev.style.transform = `scale(${s})`; }
+}
+addEventListener("resize", layout); layout();
+</script>
+</body>
+</html>
