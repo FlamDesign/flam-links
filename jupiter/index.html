@@ -158,11 +158,11 @@ body.mobile #sheet .in{left:0;right:0;bottom:0;width:auto;border-radius:22px 22p
 
     <div class="sec"><div><h2>Top travel offer</h2><small>Handpicked for your Edge+ card</small></div></div>
     <div id="p1" class="offer hero" data-fmt="1">
-      <div class="media"><span class="spon">Featured</span><div data-flick="mmt"></div></div>
+      <div class="media"><span class="spon">Featured</span><div data-flick="cayman"></div></div>
       <div class="body">
-        <div class="brand"><div class="bl" style="background:#e7262a">mmt</div><div class="t"><b>MakeMyTrip</b><span>Flights, hotels and holidays</span></div><div class="tagj">◆ 10% Jewels</div></div>
-        <div class="ofr">Up to 10% Jewels on holiday packages paid with Edge+</div>
-        <div class="meta"><div class="code">Code <i>EDGETRAVEL</i></div><button class="cta" onclick="openDetail('mmt')">Book now</button></div>
+        <div class="brand"><div class="bl" style="background:#00a6c8;font-size:12px">KY</div><div class="t"><b>Cayman Islands</b><span>Destination of the month</span></div><div class="tagj">◆ 25% Jewels</div></div>
+        <div class="ofr">Fly to the Cayman Islands with Jupiter Flights and earn 25% Jewels</div>
+        <div class="meta"><div class="code">Zero forex with Edge+</div><button class="cta" onclick="openDetail('cayman')">Plan trip</button></div>
       </div>
     </div>
 
@@ -176,14 +176,8 @@ body.mobile #sheet .in{left:0;right:0;bottom:0;width:auto;border-radius:22px 22p
       </div>
     </div>
 
-    <div class="sec"><div><h2>Destination of the month</h2><small>Fly with Jupiter Flights, earn 25% Jewels</small></div></div>
-    <div id="p3" class="dest" data-fmt="3">
-      <div style="position:relative"><span class="spon">Sponsored</span><div data-flick="cayman"></div></div>
-      <div class="hd"><div><b>Cayman Islands</b><br><span>Beaches, reefs and island food</span></div><button class="cta" onclick="openDetail('cayman')">Explore</button></div>
-    </div>
-
     <div class="sec"><div><h2>Homes for your next trip</h2></div></div>
-    <div id="p4" class="offer" data-fmt="4">
+    <div id="p3" class="offer" data-fmt="3">
       <div class="media"><span class="spon">Ad</span><div data-flick="airbnb"></div></div>
       <div class="body">
         <div class="brand"><div class="bl" style="background:#ff385c;font-size:10px">airbnb</div><div class="t"><b>Airbnb</b><span>Stays and experiences</span></div><div class="tagj">◆ 5% Jewels</div></div>
@@ -193,12 +187,12 @@ body.mobile #sheet .in{left:0;right:0;bottom:0;width:auto;border-radius:22px 22p
     </div>
 
     <div class="sec"><div><h2>Pack for the trip</h2><small>Travel essentials with Edge+</small></div></div>
-    <div id="p5" class="offer" data-fmt="5">
-      <div class="media"><span class="spon">Ad</span><div data-flick="samsonite"></div></div>
+    <div id="p4" class="offer" data-fmt="4">
+      <div class="media"><span class="spon">Ad</span><div data-flick="tumi"></div></div>
       <div class="body">
-        <div class="brand"><div class="bl" style="background:#0d2240;font-size:9px">SAMSO</div><div class="t"><b>Samsonite</b><span>Luggage and travel gear</span></div><div class="tagj">◆ 10% Jewels</div></div>
+        <div class="brand"><div class="bl" style="background:#111;font-size:10px;border:1px solid #333">TUMI</div><div class="t"><b>TUMI</b><span>Luggage and travel gear</span></div><div class="tagj">◆ 10% Jewels</div></div>
         <div class="ofr">Flat 10% Jewels + No Cost EMI on luggage</div>
-        <div class="meta"><div class="code">Code <i>EDGEPACK</i></div><button class="cta" onclick="openDetail('samsonite')">Shop now</button></div>
+        <div class="meta"><div class="code">Code <i>EDGEPACK</i></div><button class="cta" onclick="openDetail('tumi')">Shop now</button></div>
       </div>
     </div>
 
@@ -235,7 +229,7 @@ body.mobile #sheet .in{left:0;right:0;bottom:0;width:auto;border-radius:22px 22p
   </div>
 </div></div></div>
 
-<button id="fmtBtn" onclick="openSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Explore Flicks <span class="n">6</span></button>
+<button id="fmtBtn" onclick="openSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Explore Flicks <span class="n">5</span></button>
 <div id="sheet"><div class="bk" onclick="closeSheet()"></div><div class="in"><h4>Explore Flicks</h4><div id="sheetList"></div></div></div>
 
 <script>
@@ -248,7 +242,7 @@ const FLICKS = {
   hyatt:    { name:"Hyatt", src:"https://flicks.flamapp.live/s/6b0f112b945ce428795ec5be/ad.js", site:"https://www.hyatt.com/" },
   cayman:   { name:"Cayman Islands", src:"https://native-ads.appless.workers.dev/6aa776159846b99b24d49ce4_m1ugyq/ad.js", site:"https://www.visitcaymanislands.com/" },
   airbnb:   { name:"Airbnb", src:"https://native-ads.appless.workers.dev/6aa2aef14954ac6f0d9dcd05_ddladj/ad.js", font:true, site:"https://www.airbnb.co.in/" },
-  samsonite:{ name:"Samsonite", src:"https://native-ads.appless.workers.dev/6aa776159846b99b24d49ce4_sloc6q/ad.js", site:"https://www.samsonite.in/" }
+  tumi:     { name:"TUMI", src:"https://native-ads.appless.workers.dev/6a9955cb71d2f0e66165226a_liv069/ad.js", site:"https://www.tumi.com/" }
 };
 const OFFERS = {
   mmt:{ title:"MakeMyTrip", bl:['#e7262a','mmt',''], sub:"Flights, hotels and holidays", offer:"Up to 10% Jewels on holiday packages paid with Edge+", earn:"Up to 10% Jewels", cta:"Book on MakeMyTrip", terms:["Valid on domestic and international holiday packages","Use code EDGETRAVEL at checkout","Maximum 5,000 Jewels per transaction","Valid till 31 January"] },
@@ -256,7 +250,7 @@ const OFFERS = {
   hyatt:{ title:"Hyatt", bl:['#0b3b60','HYATT','10px'], sub:"Resorts and hotels", offer:"Extra 5% Jewels on resort stays paid with Edge+", earn:"5% Jewels", cta:"Book on Hyatt", terms:["Valid on resort bookings in India and abroad","Jewels on the final amount paid","Valid till 15 February"] },
   cayman:{ title:"Cayman Islands", bl:['#00a6c8','KY','12px'], sub:"Destination of the month", offer:"Plan your Cayman escape and earn 25% Jewels on Jupiter Flights", earn:"25% Jewels on flights", cta:"Plan the trip", terms:["25% Jewels on flights booked through Jupiter Flights","Zero forex on spends abroad with Edge+ Mastercard","Flight cancellation cover included"] },
   airbnb:{ title:"Airbnb", bl:['#ff385c','airbnb','10px'], sub:"Stays and experiences", offer:"Pay in rupees, zero forex on your Edge+ Mastercard", earn:"5% Jewels + zero forex", cta:"Book on Airbnb", terms:["On bookings above ₹10,000","5% Jewels on the booking amount","Valid till 31 January"] },
-  samsonite:{ title:"Samsonite", bl:['#0d2240','SAMSO','9px'], sub:"Luggage and travel gear", offer:"Flat 10% Jewels + No Cost EMI on luggage", earn:"10% Jewels", cta:"Shop on Samsonite", terms:["Use code EDGEPACK at checkout","No Cost EMI on 3 and 6 months","Valid till 31 January"] }
+  tumi:{ title:"TUMI", bl:['#111','TUMI','10px'], sub:"Luggage and travel gear", offer:"Flat 10% Jewels + No Cost EMI on luggage", earn:"10% Jewels", cta:"Shop on TUMI", terms:["Use code EDGEPACK at checkout","No Cost EMI on 3 and 6 months","Valid till 31 January"] }
 };
 
 function tagDoc(slot, f){
@@ -374,14 +368,14 @@ function closeDetail(){
 
 /* ---------- Explore Flicks ---------- */
 const FMTS = [
-  ["p1","Featured offer"],["p2","Stays offer"],["p3","Destination spotlight"],["p4","Offer card"],["p5","Travel essentials"],["detail","Offer details page"]
+  ["p1","Featured offer"],["p2","Stays offer"],["p3","Offer card"],["p4","Travel essentials"],["detail","Offer details page"]
 ];
 document.getElementById("sheetList").innerHTML = FMTS.map((f,i)=>`<button class="it" onclick="goFmt('${f[0]}')"><i>${i+1}</i>${f[1]}</button>`).join("");
 function openSheet(){ document.getElementById("sheet").classList.add("on"); }
 function closeSheet(){ document.getElementById("sheet").classList.remove("on"); }
 function goFmt(id){
   closeSheet();
-  if(id === "detail"){ openDetail("mmt"); return; }
+  if(id === "detail"){ openDetail("cayman"); return; }
   if(document.getElementById("detail").classList.contains("on")) closeDetail();
   const el = document.getElementById(id), sc = document.getElementById("scroller");
   sc.scrollTo({ top: el.offsetTop - 60, behavior:"smooth" });
