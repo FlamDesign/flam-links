@@ -329,7 +329,7 @@ window.addEventListener("message", e => {
   const host = document.querySelector(`.fhost[data-slot="${m.slot}"]`);
   if(!host || e.source !== host.querySelector("iframe")?.contentWindow) return;
   if(m.type === "ready") setReady(m.slot);
-  else if(m.type === "ar"){ const ar = Math.max(host.closest("#detail") ? 0.5 : 0.8, Math.min(2, +m.ar)); AR[s.key] = String(ar); host.style.aspectRatio = String(ar); setReady(m.slot); }
+  else if(m.type === "ar"){ const ar = Math.max(0.5, Math.min(2, +m.ar)); AR[s.key] = String(ar); host.style.aspectRatio = String(ar); setReady(m.slot); }
   else if(m.type === "error"){
     s.error = true; clearTimeout(s.timer); console.error("[flicks] render error", s.key, m.msg);
     const st = host.querySelector(".fstate"); st.className = "fstate err";
