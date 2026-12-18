@@ -277,25 +277,27 @@ section{padding:76px 0 0}
 <!-- SPEED -->
 <style>
 .speed{border-top:1px solid var(--line);margin-top:76px;padding-top:64px}
-.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;align-items:center}
-.feat button{text-align:left;height:220px;border-radius:20px;background:#141414;border:1px solid var(--line);padding:30px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;transition:all .25s;position:relative;overflow:hidden}
-.feat button h3{font:400 27px/1.04 var(--hf);opacity:.45;transition:opacity .25s}
-.feat button p{font-size:13px;line-height:1.5;color:#f3f3f3;opacity:.45;margin:0;transition:opacity .25s}
-.feat button[aria-pressed=true]{height:260px;border-color:#f3f7ff;background:linear-gradient(180deg,#0f0f0f 20%,#0f0f0fb3 60%,#0f0f0f00 120%),radial-gradient(120% 80% at 50% 110%,#f57300,#b33c0c 45%,#2a1209 80%);background-size:100% 100%,100% 160%;animation:gl 5s ease-in-out infinite alternate;box-shadow:0 0 50px -6px #e46b1f88}
-.feat button[aria-pressed=true] h3,.feat button[aria-pressed=true] p{opacity:1}
-.feat button[aria-pressed=true] h3{font-size:32px}
-@keyframes gl{to{background-position:0 0,0 100%}}
-@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat button,.feat button[aria-pressed=true]{height:190px}.feat button h3,.feat button[aria-pressed=true] h3{font-size:24px}}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.ft{position:relative;overflow:hidden;isolation:isolate;height:220px;border-radius:20px;background:#131313;border:1px solid #2a2726;padding:28px 24px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.ft::before{content:"";position:absolute;z-index:-1;width:150%;aspect-ratio:1;left:-25%;top:55%;border-radius:50%;background:radial-gradient(closest-side,#e46b1f73,#b33c0c33 55%,transparent);animation:ftg 9s ease-in-out infinite alternate}
+.ft::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff0d 50%,transparent 65%);background-size:250% 100%;animation:fts 7s ease-in-out infinite}
+.ft:nth-child(2)::before{animation-delay:-2.2s}.ft:nth-child(3)::before{animation-delay:-4.5s}.ft:nth-child(4)::before{animation-delay:-6.7s}
+.ft:nth-child(2)::after{animation-delay:-1.7s}.ft:nth-child(3)::after{animation-delay:-3.5s}.ft:nth-child(4)::after{animation-delay:-5.2s}
+.ft h3{font:400 26px/1.06 var(--hf);color:#f3efe9}
+.ft p{margin:0;font-size:13px;line-height:1.5;color:#b5b0aa}
+@keyframes ftg{0%{transform:translate(-12%,8%) scale(.9);opacity:.55}100%{transform:translate(12%,-6%) scale(1.1);opacity:1}}
+@keyframes fts{0%,60%{background-position:120% 0}100%{background-position:-20% 0}}
+@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{height:190px}.ft h3{font-size:22px}}
 </style>
 <section class="speed">
   <div class="wrap">
     <h2>Built for speed.<br>Designed for performance.</h2>
     <p class="sub">Your interactive content can run everywhere now.</p>
     <div class="feat" id="feat">
-      <button aria-pressed="false"><h3>Instant switching</h3><p>Switching between variants takes under 5ms.</p></button>
-      <button aria-pressed="true"><h3>Flexible interactions</h3><p>Tap, swipe and explore. Swap the product, person or scene inside one creative.</p></button>
-      <button aria-pressed="false"><h3>AI-native compression</h3><p>Up to 10x lighter ads, even with just 3 variants, packed into one Flick.</p></button>
-      <button aria-pressed="false"><h3>No bandwidth hogging</h3><p>Publisher pages stay fast and the content always loads.</p></button>
+      <div class="ft"><h3>Instant switching</h3><p>Switching between variants takes under 5ms.</p></div>
+      <div class="ft"><h3>Flexible interactions</h3><p>Tap, swipe and explore. Swap the product, person or scene inside one creative.</p></div>
+      <div class="ft"><h3>AI-native compression</h3><p>Up to 10x lighter ads, even with just 3 variants, packed into one Flick.</p></div>
+      <div class="ft"><h3>No bandwidth hogging</h3><p>Publisher pages stay fast and the content always loads.</p></div>
     </div>
   </div>
 </section>
@@ -417,10 +419,12 @@ h2,.final h2,.live h3{text-wrap:balance}
   .uc{gap:12px}
   .uc-main{aspect-ratio:4/5;border-radius:20px}
   .uc-main .pick{width:calc(100% - 24px);left:12px;bottom:12px}
-  .uc-side{background:none;border:0}
-  .uc-side .f{display:none}
-  .uc-side .end{padding:0}
-  .uc-side .end small{display:none}
+  .uc-side{border-radius:20px}
+  .uc-side .f{padding:16px 18px 14px}
+  .uc-side .f h3{font-size:15px}
+  .uc-side .f p{font-size:13px;margin-top:4px}
+  .uc-side .end{padding:16px 14px 14px}
+  .uc-side .end small{font-size:13px;margin-bottom:10px}
   .uc-side .cta{min-height:52px}
   /* how it works: swipe carousel */
   .steps{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
@@ -432,10 +436,10 @@ h2,.final h2,.live h3{text-wrap:balance}
   #how::before{top:120px;height:420px}
   /* speed: 2x2 compact, no size jump */
   .speed{margin-top:56px;padding-top:48px}
-  .feat{gap:10px;margin-top:24px;align-items:stretch}
-  .feat button,.feat button[aria-pressed=true]{height:150px;padding:18px 14px 14px;border-radius:16px}
-  .feat button h3,.feat button[aria-pressed=true] h3{font-size:18px;line-height:1.1}
-  .feat button p{font-size:12px;line-height:1.35}
+  .feat{gap:10px;margin-top:24px}
+  .ft{height:150px;padding:16px 14px 14px;border-radius:16px}
+  .ft h3{font-size:18px;line-height:1.1}
+  .ft p{font-size:12px;line-height:1.35}
   /* faq */
   #faq .list{margin-top:20px}
   #faq summary{padding:18px 4px 18px 0;font-size:16px}
@@ -569,9 +573,6 @@ document.getElementById('logoRow').innerHTML = row + row;
 
 
 /* Speed cards */
-const feat = document.getElementById('feat');
-feat.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; feat.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); });
-feat.querySelectorAll('button').forEach(b => b.addEventListener('mouseenter', () => feat.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b))));
 
 /* Typed prompt */
 const typed = document.getElementById('typed');
