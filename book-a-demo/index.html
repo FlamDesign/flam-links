@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flicks by Flam: book a demo</title>
+<meta name="claude:search" content="Landing page for Flicks by Flam, interactive videos where one tap switches the product, person or scene while the video keeps playing. Visitors try live tap-to-swap demos, see results and use cases, and book a demo through a short form that opens a scheduling calendar. Dark, cinematic product marketing page with orange glow accents, similar to a SaaS ad landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f0f0f;--card:#141414;--line:#272727;--ink:#fafaf9;--ink2:#a9a6a2;--ink3:#797673;--gold:#ccb580;--orange:#e46b1f;--hf:'Arimo',Helvetica,Arial,sans-serif;--bf:'Golos Text',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:400;margin:0}
+h2{font:400 clamp(32px,4.2vw,48px)/1.05 var(--hf);text-align:center;letter-spacing:-.5px}
+.sub{color:var(--ink2);font-size:17px;text-align:center;max-width:560px;margin:16px auto 0}
+.eyebrow{display:block;text-align:center;font:500 14px/1.5 var(--bf);letter-spacing:2px;text-transform:uppercase;background:linear-gradient(90deg,#e5c4a2,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+section{padding:76px 0 0}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:#0f0f0f;font:500 16px/1 var(--bf);border:0;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px #e46b1f99}
+.cta.glow{background:#0f0f0f;color:#ebebeb;border:1px solid var(--gold);position:relative;isolation:isolate}
+.cta.glow::before{content:"";position:absolute;inset:4px -2px -6px;z-index:-1;border-radius:99px;background:linear-gradient(90deg,#ccb580,#e46b1f,#f57300);filter:blur(10px);opacity:.6}
+.cta:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<style>
+.nav{position:sticky;top:0;z-index:40;background:#0f0f0fd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;height:72px;max-width:1300px}
+.nav img{width:70px;height:auto}
+.nav .cta{min-height:42px;font-size:15px;padding:0 20px}
+</style>
+<header class="nav"><div class="wrap">
+  <img src="assets/flam-logo.svg" alt="Flam" width="70" height="23">
+  <button class="cta" data-demo="nav">Book a demo</button>
+</div></header>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;min-height:min(600px,72vh);display:flex;align-items:center;overflow:hidden;padding:40px 0 48px}
+.hero-media{position:absolute;inset:0 0 0 auto;width:min(1180px,82%)}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .12s}
+.hero-media video.on{opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#0f0f0fcc 28%,#0f0f0f00 62%,#0f0f0f00 80%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0%,#0f0f0f00 30%)}
+.hero .wrap{position:relative;width:100%;max-width:1300px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+.hero-copy{max-width:460px}
+.hero h1{font:400 clamp(44px,5.4vw,62px)/1 var(--bf);letter-spacing:-.6px}
+.hero h1 b{font-weight:500;background:linear-gradient(90deg,#e9d5af -4%,#f9f7f9 30%,#8d7f74 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c4c2c2;font-size:18px;line-height:26px;margin:26px 0 36px;max-width:440px}
+.hero .note{display:flex;gap:12px;align-items:center;margin-top:30px;color:#ebebeb;font-size:14px;border-left:2px solid var(--gold);padding-left:12px}
+.rail{position:relative;z-index:2;flex:none;width:129px;padding:18px 0 14px;border-radius:24px;background:#37333329;backdrop-filter:blur(4px);border:1px solid #ffffff14;display:flex;flex-direction:column;align-items:center;gap:14px}
+.rail button{width:84px;height:84px;border-radius:16px;border:1px solid #2c2727;background:#0f0f0f;padding:0;overflow:hidden;transition:border-color .2s,transform .2s}
+.rail button img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.rail button[aria-pressed=true]{border-color:var(--gold);transform:scale(1.04)}
+.rail button[aria-pressed=true] img{opacity:1}
+.rail span{font:500 11px/1.4 var(--bf);color:#ebebeb}
+@media(max-width:820px){.hero{min-height:0;padding:0 0 64px;flex-direction:column}.hero-media{position:relative;width:100%;aspect-ratio:16/10}.hero-media::after{background:linear-gradient(0deg,var(--bg) 2%,#0f0f0f00 40%)}.hero .wrap{flex-direction:column;align-items:stretch}.rail{position:absolute;top:-170px;right:16px;width:auto;flex-direction:row;padding:8px;gap:8px}.rail button{width:56px;height:56px;border-radius:12px}.rail span{display:none}}
+</style>
+<section class="hero" aria-label="Flicks">
+  <div class="hero-media" id="heroMedia">
+    <video class="on" src="assets/p1.mp4" poster="assets/p1-poster.webp" muted playsinline loop preload="auto" autoplay></video>
+    <video src="assets/p2.mp4" muted playsinline loop preload="auto"></video>
+    <video src="assets/p3.mp4" muted playsinline loop preload="auto"></video>
+  </div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Video your audience can <b>Switch.</b></h1>
+      <p>Flicks are interactive videos. One tap switches the product, the person or the scene, instantly, while the video keeps playing.</p>
+      <button class="cta glow" data-demo="hero">Book a demo ↗</button>
+      <div class="note">See your own ads as Flicks in a 30 minute walkthrough.</div>
+    </div>
+    <div class="rail" role="group" aria-label="Tap to swap the person in the video">
+      <button aria-pressed="true" data-i="0"><img src="assets/p1.webp" alt="Variant 1"></button>
+      <button aria-pressed="false" data-i="1"><img src="assets/p2.webp" alt="Variant 2"></button>
+      <button aria-pressed="false" data-i="2"><img src="assets/p3.webp" alt="Variant 3"></button>
+      <span>Tap to Swap</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<style>
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1440px;margin:0 auto}
+.stats .s{padding:30px 0 28px 6%;border-right:1px solid var(--line);position:relative}
+.stats .s:last-child{border:0}
+.stats .s::after{content:"";position:absolute;right:-2.5px;top:-2.5px;width:4px;height:4px;border-radius:50%;background:#5e5b58}
+.stats .s:last-child::after{display:none}
+.stats b{display:block;font:400 clamp(36px,4vw,48px)/1.02 'Helvetica Neue',var(--hf);color:#f1ede5}
+.stats small{display:block;margin-top:14px;color:#cbc8c4;font:500 14px/1.5 var(--bf)}
+@media(max-width:760px){.stats .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .s{padding:22px 0 20px 20px}.stats .s:nth-child(2){border-right:0}.stats .s:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<section class="stats" id="results" aria-label="Results">
+  <div class="grid">
+    <div class="s"><b>4x</b><small>higher ROAS</small></div>
+    <div class="s"><b>3x</b><small>higher watch time</small></div>
+    <div class="s"><b>&lt;5ms</b><small>to switch between variants</small></div>
+    <div class="s"><b>20%</b><small>interaction rate</small></div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<style>
+.logos{padding:26px 0 0}
+.logos h3{display:flex;align-items:center;gap:24px;font:500 14px/1.5 var(--bf);letter-spacing:2px;text-transform:uppercase;color:#5e5b58;white-space:nowrap}
+.logos h3::before,.logos h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.marq{overflow:hidden;padding:22px 0 26px;border-bottom:1px solid var(--line);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq div{display:flex;gap:26px;width:max-content;animation:mq 38s linear infinite}
+.marq img{height:33px;width:166px;object-fit:contain;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="logos">
+  <h3>Trusted by 150+ enterprises</h3>
+  <div class="marq"><div id="logoRow"></div></div>
+</div>
+
+<!-- LIVE FLICK DEMO -->
+<style>
+.live{margin:64px auto 0;max-width:1116px;border-radius:24px;background:linear-gradient(180deg,#262828cc,#161717cc);border:1px solid #ffffff12;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:48px;padding:48px 64px;overflow:hidden;position:relative}
+.live::before{content:"";position:absolute;width:520px;height:420px;left:-120px;top:20%;border-radius:50%;background:#cd632d;filter:blur(90px);opacity:.25}
+.phone{position:relative;justify-self:center;width:min(300px,100%);aspect-ratio:432/768;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 1px #ffffff1f}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .1s}
+.phone video.on{opacity:1}
+.sw{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;border-radius:14px;background:#fafaf933;backdrop-filter:blur(6px)}
+.sw button{flex:1;aspect-ratio:1;border-radius:10px;border:2px solid transparent;padding:0;overflow:hidden;background:#0f0f0f}
+.sw button img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.sw button[aria-pressed=true]{border-color:#fff}
+.phone .tap{position:absolute;left:14px;top:12px;font:500 12px var(--bf);background:#0f0f0f99;padding:4px 10px;border-radius:99px}
+.live h3{font:400 clamp(28px,3vw,38px)/1.08 var(--hf)}
+.live p{color:var(--ink2);margin:16px 0 28px}
+.live ul{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:10px;color:#d2d2d2;font-size:15px}
+.live li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:12px;vertical-align:middle}
+@media(max-width:820px){.phone{width:min(250px,80%)}.live{grid-template-columns:minmax(0,1fr);padding:28px 20px;margin:48px 16px 0;gap:28px}}
+</style>
+<div class="live">
+  <div class="phone" id="shoe">
+    <video class="on" src="assets/s1.mp4" muted playsinline loop preload="auto" autoplay></video>
+    <video src="assets/s2.mp4" muted playsinline loop preload="auto"></video>
+    <video src="assets/s3.mp4" muted playsinline loop preload="auto"></video>
+    <span class="tap">Try it: tap a shoe</span>
+    <div class="sw" role="group" aria-label="Pick a shoe">
+      <button aria-pressed="true" data-i="0"><img src="assets/s1.webp" alt="Hyper X-3.0"></button>
+      <button aria-pressed="false" data-i="1"><img src="assets/s2.webp" alt="Xoom N.1"></button>
+      <button aria-pressed="false" data-i="2"><img src="assets/s3.webp" alt="Venom 2.0"></button>
+    </div>
+  </div>
+  <div>
+    <h3>One ad. Every option your buyer wants to see.</h3>
+    <p>A Flick holds multiple versions of a shot. The viewer picks, the video keeps playing, and you learn which variant each person chose.</p>
+    <ul>
+      <li>Product, person or scene switches inside one creative</li>
+      <li>Preference data on every tap, per variant</li>
+      <li>Runs as one tag across your existing media buys</li>
+    </ul>
+    <button class="cta" data-demo="live-demo">Book a demo ↗</button>
+  </div>
+</div>
+
+<!-- USE CASES -->
+<style>
+.tabs{display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;margin:28px auto 24px;overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;color:#8a8784;font-size:13px;padding:0 20px;min-height:40px;border-radius:999px;white-space:nowrap;flex:none}
+.tabs button[aria-selected=true]{background:var(--ink);color:#0f0f0f;font-weight:500}
+.uc{display:grid;grid-template-columns:minmax(0,828fr) minmax(0,356fr);gap:16px}
+.uc-main{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:828/600;background:#000}
+.uc-main{background:radial-gradient(70% 70% at 50% 40%,#2a1d16,#0c0c0c)}
+.uc-main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .1s}
+.uc-main video.on{opacity:1}
+.uc-main.contain video{object-fit:contain}
+.uc-main .lbl{position:absolute;left:20px;top:18px;font:500 13px var(--bf);background:#0f0f0fa6;backdrop-filter:blur(4px);padding:6px 12px;border-radius:99px}
+.uc-main .pick{position:absolute;left:5%;bottom:5%;width:min(412px,90%)}
+.uc-main .pick small{display:block;margin-bottom:8px;font-size:16px}
+.uc-main .pick div{display:flex;gap:12px;padding:9px;border-radius:16px;background:#fafaf966;backdrop-filter:blur(3px)}
+.uc-main .pick button{flex:1;aspect-ratio:1;max-width:104px;border-radius:14px;border:2px solid transparent;background:#ffffff22;padding:0;overflow:hidden}
+.uc-main .pick button img{width:100%;height:100%;object-fit:cover;object-position:50% 65%}
+.uc-main .pick button[aria-pressed=true]{background:#fff;border-color:#fff}
+.uc-side{background:var(--card);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column}
+.uc-side .f{padding:26px 28px 22px;border-bottom:1px solid var(--line)}
+.uc-side .f h3{font:500 16px/1.2 var(--bf);color:#d7d7d2}
+.uc-side .f p{margin:8px 0 0;font-size:13px;line-height:1.4;color:#8d8a87}
+.uc-side .end{margin-top:auto;padding:24px 18px 18px;text-align:center}
+.uc-side .end small{display:block;color:#9b9795;font-size:13px;margin-bottom:12px}
+.uc-side .cta{width:100%;justify-content:center}
+@media(max-width:860px){.uc{grid-template-columns:minmax(0,1fr)}.uc-main{aspect-ratio:4/5}}
+</style>
+<section id="usecases">
+  <div class="wrap">
+    <span class="eyebrow">Use cases</span>
+    <h2>Every video, playing at once</h2>
+    <p class="sub">A Flick holds multiple versions of a shot. Switch to the next one instantly without loading.</p>
+    <div class="tabs" role="tablist" id="ucTabs"></div>
+    <div class="uc">
+      <div class="uc-main" id="ucMain"></div>
+      <div class="uc-side">
+        <div class="f"><h3>Instant switch</h3><p>Zero latency between versions. The cut lands on the same moment of the video.</p></div>
+        <div class="f"><h3>Product, people or scenes</h3><p>Change what is shown, who shows it, where it happens, or all three.</p></div>
+        <div class="f"><h3>People stay longer</h3><p>Viewers watch up to 3x longer when they choose what they see.</p></div>
+        <div class="end"><small>Want one like this for your brand?</small><button class="cta" data-demo="usecases">Book a demo ↗</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+<style>
+#how{position:relative}
+#how::before{content:"";position:absolute;left:-5%;right:-5%;top:160px;height:520px;background:radial-gradient(50% 50% at 50% 50%,#cd632d55,transparent 70%);filter:blur(40px);pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;position:relative}
+.step{display:block}
+.step .card{background:#0e0b0b;border:1px solid #252221;border-radius:24px;padding:10px}
+.step .stage{position:relative;height:260px;border-radius:18px;background:#1d1918;border:1px solid #252221;overflow:hidden;display:grid;place-items:center}
+.step .tag{position:absolute;left:24px;top:18px;display:flex;align-items:center;gap:8px;font:600 14px var(--bf)}
+.step .tag i{width:25px;height:25px;border-radius:7px;background:linear-gradient(135deg,#f3e2c8,#e46b1f 55%,#7a2c10);display:grid;place-items:center;font-style:normal}
+.step .txt{padding:20px 14px 12px}
+.step h3{font:500 21px/1.15 var(--bf);color:#f1ede5}.step h3 span{color:var(--orange);margin-right:8px}
+.step p{margin:8px 0 0;color:#8a8783;font-size:15px;line-height:1.45}
+.prompt{width:88%;background:#0f0d0c;border:1px solid #2d2826;border-radius:16px;padding:18px 18px 14px;box-shadow:0 30px 60px -20px #000}
+.prompt div{min-height:88px;color:#e8e4df;font-size:14px}
+.prompt div::after{content:"";display:inline-block;width:2px;height:1em;background:var(--orange);margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.prompt footer{display:flex;justify-content:space-between;align-items:center;color:#6f6a66;font-size:12px}
+.prompt footer span:last-child{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#0f0f0f;display:grid;place-items:center;font-size:16px}
+.vars{display:flex;gap:14px;align-items:flex-end}
+.step .bgv{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(14px) brightness(.45)}
+.step .prompt,.step .tag{position:relative;z-index:1}.step .tag{position:absolute}
+.vars video{width:clamp(64px,6.5vw,88px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px -10px #000}
+.vars video:nth-child(2){transform:translateY(-18px)}
+.code{width:90%;background:#0f0d0c;border:1px solid #2d2826;border-radius:14px;padding:14px;font:11.5px/1.6 ui-monospace,Menlo,monospace;color:#bdb6ae;overflow:hidden}
+.code em{font-style:normal;color:#e5c4a2}
+.code .ok{margin-top:12px;color:#7fc49a;font-family:var(--bf)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.step .stage{height:220px}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>Create your content together with the Flicks agent</h2>
+    <p class="sub">No storyboard, no video shoot, no separate edit for each variant.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="card"><div class="stage"><video class="bgv" src="assets/s1.mp4" muted playsinline loop autoplay preload="metadata"></video>
+          <span class="tag"><i>⚡</i>Flicks</span>
+          <div class="prompt"><div id="typed"></div><footer><span>Flicks agent</span><span>↑</span></footer></div>
+        </div>
+        <div class="txt"><h3><span>1</span>Tell your idea</h3><p>Prompt it, paste a product link or upload clips. The Flicks agent works out concepts for you.</p></div></div>
+      </div>
+      <div class="step">
+        <div class="card"><div class="stage">
+          <span class="tag"><i>⚡</i>Flicks</span>
+          <div class="vars"><video src="assets/s1.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Variant one"></video><video src="assets/s2.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Variant two"></video><video src="assets/s3.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Variant three"></video></div>
+        </div>
+        <div class="txt"><h3><span>2</span>Generate variants in one click</h3><p>Say what should change. Every variant is generated together, with the same motion and camera.</p></div></div>
+      </div>
+      <div class="step">
+        <div class="card"><div class="stage">
+          <span class="tag"><i>⚡</i>Flicks</span>
+          <div class="code">&lt;!doctype html&gt;<br>&lt;meta name=<em>ad.orientation</em> content=portrait,landscape&gt;<br>&lt;script&gt;var clickTag="<em>${CLICK_URL}</em>";&lt;/script&gt;<br>&lt;script src=<em>…/ad.js</em>&gt;&lt;/script&gt;<div class="ok">✓ One tag. All variants inside.</div></div>
+        </div>
+        <div class="txt"><h3><span>3</span>Export and run</h3><p>One HTML tag for your DSP, or the Flam SDK for your site. All variants inside.</p></div></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:36px"><button class="cta glow" data-demo="how">Book a demo ↗</button></p>
+  </div>
+</section>
+
+<!-- SPEED -->
+<style>
+.speed{border-top:1px solid var(--line);margin-top:76px;padding-top:64px}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;align-items:center}
+.feat button{text-align:left;height:220px;border-radius:20px;background:#141414;border:1px solid var(--line);padding:30px 24px 24px;display:flex;flex-direction:column;justify-content:space-between;transition:all .25s;position:relative;overflow:hidden}
+.feat button h3{font:400 27px/1.04 var(--hf);opacity:.45;transition:opacity .25s}
+.feat button p{font-size:13px;line-height:1.5;color:#f3f3f3;opacity:.45;margin:0;transition:opacity .25s}
+.feat button[aria-pressed=true]{height:260px;border-color:#f3f7ff;background:linear-gradient(180deg,#0f0f0f 20%,#0f0f0fb3 60%,#0f0f0f00 120%),radial-gradient(120% 80% at 50% 110%,#f57300,#b33c0c 45%,#2a1209 80%);background-size:100% 100%,100% 160%;animation:gl 5s ease-in-out infinite alternate;box-shadow:0 0 50px -6px #e46b1f88}
+.feat button[aria-pressed=true] h3,.feat button[aria-pressed=true] p{opacity:1}
+.feat button[aria-pressed=true] h3{font-size:32px}
+@keyframes gl{to{background-position:0 0,0 100%}}
+@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat button,.feat button[aria-pressed=true]{height:190px}.feat button h3,.feat button[aria-pressed=true] h3{font-size:24px}}
+</style>
+<section class="speed">
+  <div class="wrap">
+    <h2>Built for speed.<br>Designed for performance.</h2>
+    <p class="sub">Your interactive content can run everywhere now.</p>
+    <div class="feat" id="feat">
+      <button aria-pressed="false"><h3>Instant switching</h3><p>Switching between variants takes under 5ms.</p></button>
+      <button aria-pressed="true"><h3>Flexible interactions</h3><p>Tap, swipe and explore. Swap the product, person or scene inside one creative.</p></button>
+      <button aria-pressed="false"><h3>AI-native compression</h3><p>Up to 10x lighter ads, even with just 3 variants, packed into one Flick.</p></button>
+      <button aria-pressed="false"><h3>No bandwidth hogging</h3><p>Publisher pages stay fast and the content always loads.</p></button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+#faq .list{max-width:1034px;margin:36px auto 0}
+#faq details{border-bottom:1px solid var(--line)}
+#faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px 22px 28px;font:500 clamp(17px,1.6vw,21px)/1.25 var(--bf);cursor:pointer;border-radius:16px}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";font:400 30px/1 var(--bf);transition:transform .2s;flex:none}
+#faq details[open] summary::after{transform:rotate(45deg)}
+#faq summary:hover{background:#151515}
+#faq details p{margin:0;padding:0 64px 24px 28px;color:var(--ink2);font-size:17px;max-width:820px}
+</style>
+<section id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Get to know Flicks, from creation to analytics.</p>
+    <div class="list">
+      <details><summary>What is Flicks?</summary><p>Flicks are zero latency interactive videos. One Flick holds several versions of the same shot, and a tap switches the product, the person or the scene without the video stopping. Because the video itself changes, the switch is instant and picks up at the same moment.</p></details>
+      <details><summary>How quickly can I create a Flick?</summary><p>In minutes. Describe what you want, paste a product link or upload your own clips, and the Flicks agent generates every variant together. You do not need a shoot or a separate edit for each version.</p></details>
+      <details><summary>What kind of analytics do I get?</summary><p>Views, switches and clicks for every variant, plus preference data on which option each viewer engaged with most. It adds to what your attribution and measurement partners already report, and returning viewers can see the variant they preferred.</p></details>
+      <details><summary>Where can I run a Flick?</summary><p>Anywhere you run video and display today. Export one HTML tag for your DSP (VAST 4.2 is supported), add it to your website or app with the Flam SDK, or share it as a link.</p></details>
+      <details><summary>Do I need my own footage?</summary><p>No. The agent can generate the visuals for you. If you bring your own clips, they should match in size, length and motion so the switch stays seamless.</p></details>
+      <details><summary>What happens on the demo call?</summary><p>We walk you through Flicks built for brands like yours, show the analytics, and pick one of your current ads to turn into your first Flick, on us. It takes about 30 minutes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<style>
+.final{position:relative;margin-top:56px;padding:56px 0 8px;text-align:center;overflow:hidden}
+.final h2{font:400 clamp(40px,5vw,62px)/1.02 var(--bf);letter-spacing:-1.2px;max-width:760px;margin:0 auto;background:linear-gradient(90deg,#ccb580,#fafaf9 34%,#6b6865 106%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{color:var(--ink2);margin:20px auto 34px;max-width:480px;font-size:17px}
+</style>
+<section class="final">
+  <h2>Your first Flick is on us</h2>
+  <p>Book a demo and we will turn one of your current ads into a Flick, free.</p>
+  <button class="cta glow" data-demo="final">Book a demo ↗</button>
+</section>
+
+<!-- FOOTER (styled after flicks.flamapp.ai) -->
+<style>
+footer.f{position:relative;overflow:hidden;color:#ffffffe6;font-size:15px;line-height:1.5;padding:clamp(160px,18vw,266px) 0 28px;background:radial-gradient(55% 60% at 14% 62%,#f4be8499,transparent 72%),radial-gradient(50% 55% at 88% 70%,#e2843e8c,transparent 72%),linear-gradient(var(--bg) 0,var(--bg) 30px,#2a150a 110px,#a2551f clamp(160px,18vw,266px),#7a3a18 calc(40% + 200px),#45200f 100%)}
+footer.f::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;mix-blend-mode:soft-light;-webkit-mask:linear-gradient(#0000,#000 260px);mask:linear-gradient(#0000,#000 260px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+footer.f .fw{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px}
+footer.f .fcta{text-align:right}footer.f .fcta p{margin:0 0 14px;font-size:17px;color:#fff}
+footer.f .legal a{color:inherit;text-decoration:none}footer.f .legal a:hover{text-decoration:underline}
+footer.f .brand img{width:142px;height:48px;display:block}
+footer.f .brand p{margin:16px 0 18px;max-width:340px}
+footer.f .soc{display:flex;flex-wrap:wrap;gap:8px}
+footer.f .soc a{display:flex;align-items:center;min-height:34px;padding:0 14px;border:1px solid #ffffff52;border-radius:999px;color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+footer.f .soc a:hover{background:#ffffff1f}
+footer.f .end{position:relative;z-index:1;max-width:1200px;margin:clamp(48px,6vw,82px) auto 0;padding:0 40px}
+footer.f .mark{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#0000006b,#0000000f);mask:linear-gradient(#0000006b,#0000000f)}
+footer.f .legal{display:flex;justify-content:space-between;margin-top:24px;font-size:13px;color:#ffffffcc}
+footer.f .legal p{margin:0}
+@media(max-width:760px){footer.f .fw{padding:0 20px;align-items:flex-start}footer.f .fcta{text-align:left}footer.f .legal{flex-direction:column;gap:6px}footer.f .end{padding:0 20px}footer.f{padding-bottom:96px}}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:flex;position:fixed;z-index:39;left:12px;right:12px;bottom:12px;transform:translateY(140%);transition:transform .3s}.mbar.show{transform:none}.mbar .cta{flex:1;justify-content:center;min-height:52px;box-shadow:0 10px 30px #000}}
+</style>
+<footer class="f">
+  <div class="fw">
+    <div class="brand">
+      <img src="assets/flicks-logo.svg" alt="Flicks by Flam" width="142" height="48">
+      <p>Flicks is made by Flam, an AI interactive content company based in San Francisco.</p>
+      <div class="soc" aria-label="Social">
+        <a href="https://www.linkedin.com/company/flamappofficial" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/flamappofficial/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/flamappofficial" target="_blank" rel="noopener">X</a>
+        <a href="https://www.youtube.com/c/FlamAppOfficial" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="fcta"><button class="cta" data-demo="footer">Book a demo ↗</button></div>
+  </div>
+  <div class="end">
+    <img class="mark" src="assets/flicks-wordmark.svg" alt="" width="944" height="268">
+    <div class="legal"><p>© 2026 Flam · San Francisco</p><p><a href="https://flamapp.ai/legal/terms" target="_blank" rel="noopener">Terms</a> · <a href="https://flamapp.ai/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a></p></div>
+  </div>
+</footer>
+<div class="mbar" id="mbar"><button class="cta" data-demo="mobile-bar">Book a demo</button></div>
+
+<!-- DEMO MODAL -->
+<style>
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid #2e2b29;border-radius:24px;background:#121212;color:var(--ink);box-shadow:0 40px 120px #000}
+dialog.wide{width:min(1020px,calc(100% - 24px))}
+dialog::backdrop{background:#000000b3;backdrop-filter:blur(6px)}
+.dlg{padding:36px 36px 30px;position:relative}
+.dlg .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#1f1f1f;font-size:22px}
+.dlg h3{font:400 30px/1.1 var(--hf);padding-right:40px}
+.dlg>p{color:var(--ink2);margin:10px 0 24px;font-size:15px}
+.dlg form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dlg label{display:grid;gap:6px;font-size:13px;color:#cbc8c4}
+.dlg label.full{grid-column:1/-1}
+.dlg input,.dlg select{font:16px var(--bf);color:var(--ink);background:#0c0c0c;border:1px solid #2e2b29;border-radius:12px;min-height:48px;padding:0 14px;width:100%}
+.dlg input:focus,.dlg select:focus{border-color:var(--gold);outline:none}
+.dlg .err{grid-column:1/-1;color:#ff8f6b;font-size:13px;min-height:1em;margin:0}
+.dlg form .cta{grid-column:1/-1;justify-content:center;min-height:52px}
+.dlg .trust{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;color:#6f6c69;font-size:12px;margin:2px 0 0}
+.cal{height:min(680px,70vh);border-radius:16px;overflow:hidden;background:#fff;margin-top:8px}
+.cal iframe{width:100%;height:100%;border:0}
+.open{display:grid;gap:14px;justify-items:start}
+.open .cta{min-height:56px;font-size:17px}
+.open small{color:#8a8783}
+@media(max-width:560px){.dlg{padding:28px 20px 22px}.dlg form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="demo" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div id="step1">
+      <h3 id="dlgTitle">Book your Flicks demo</h3>
+      <p>30 minutes with the Flam team. Tell us who you are, then pick a time that suits you.</p>
+      <form id="demoForm" novalidate>
+        <label>Full name<input id="fName" name="name" autocomplete="name" required></label>
+        <label>Work email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+        <label>Company<input id="fCompany" name="company" autocomplete="organization" required></label>
+        <label>Role<select id="fRole" name="role"><option value="">Select</option><option>Brand or marketing</option><option>Agency</option><option>Media or publisher</option><option>Ad tech or platform</option><option>Other</option></select></label>
+        <p class="err" id="fErr" role="alert"></p>
+        <button class="cta" type="submit">Pick a time →</button>
+        <p class="trust"><span>No commitment</span><span>·</span><span>Live walkthrough</span><span>·</span><span>Your brand, as a Flick</span></p>
+      </form>
+    </div>
+    <div id="step2" hidden>
+      <h3>Pick a time, <span id="who"></span></h3>
+      <p id="calNote">Choose a slot below. Your details are already filled in.</p>
+      <div class="cal" id="calBox" hidden></div>
+      <div class="open" id="calOpen" hidden>
+        <a class="cta glow" id="calLink" href="#" target="_blank" rel="noopener">Open the calendar ↗</a>
+        <small>Opens Calendly in a new tab with your name and email filled in.</small>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+/* Booking link. Change this one line to use a team or round-robin Calendly link. */
+const CAL = "https://calendly.com/aditya-kansal-flamapp/30min";
+
+/* Pages on claude.ai block third-party iframes, so there the calendar opens in a new tab. Anywhere else it embeds inline. */
+const sandboxed = /claude|anthropic/.test(location.hostname) || !!window.claude;
+
+/* Synced variant switcher: keeps the same moment of the video when switching */
+function flick(root, auto) {
+  const vids = [...root.querySelectorAll('video')];
+  const btns = [...document.querySelectorAll(root.dataset.btns || '')];
+  let cur = 0, timer = null;
+  vids.forEach(v => { v.muted = true; v.play().catch(()=>{}); });
+  function go(i) {
+    if (i === cur) return;
+    const t = vids[cur].currentTime;
+    vids[i].currentTime = t; vids[i].play().catch(()=>{});
+    vids[i].classList.add('on'); vids[cur].classList.remove('on');
+    btns.forEach((b,j) => b.setAttribute('aria-pressed', j === i));
+    cur = i;
+  }
+  btns.forEach((b,j) => b.addEventListener('click', () => { clearInterval(timer); timer = null; go(j); }));
+  if (auto && !matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setInterval(() => go((cur+1) % vids.length), auto);
+  /* keep hidden variants in step */
+  setInterval(() => { const t = vids[cur].currentTime; vids.forEach((v,j) => { if (j!==cur && Math.abs(v.currentTime - t) > .25) v.currentTime = t; }); }, 1000);
+}
+const hm = document.getElementById('heroMedia'); hm.dataset.btns = '.rail button'; flick(hm, 3500);
+const sh = document.getElementById('shoe'); sh.dataset.btns = '#shoe .sw button'; flick(sh, 3000);
+
+/* Use case tabs: every tab is live video from flicks.flamapp.ai */
+const UC = [
+  {n:'Fashion', fit:'contain', lbl:'Evening wear', v:['fashion.mp4']},
+  {n:'Cars', lbl:'Off-road launch', v:['car.mp4']},
+  {n:'Lifestyle', lbl:'Tap to swap the star', v:['p1.mp4','p2.mp4','p3.mp4'], th:['p1.webp','p2.webp','p3.webp']},
+  {n:'Sportswear', fit:'contain', lbl:'Tap to swap the shoe', v:['s1.mp4','s2.mp4','s3.mp4'], th:['s1.webp','s2.webp','s3.webp']}
+];
+const ucTabs = document.getElementById('ucTabs'), ucMain = document.getElementById('ucMain');
+ucTabs.innerHTML = UC.map((u,i) => `<button role="tab" aria-selected="${i===0}" data-i="${i}">${u.n}</button>`).join('');
+let ucSync = null;
+function showUC(i) {
+  const u = UC[i];
+  clearInterval(ucSync);
+  ucTabs.querySelectorAll('button').forEach((b,j) => b.setAttribute('aria-selected', j===i));
+  ucMain.className = 'uc-main' + (u.fit === 'contain' ? ' contain' : '');
+  ucMain.innerHTML = u.v.map((v,j) => `<video src="assets/${v}" muted playsinline loop autoplay preload="auto" class="${j===0?'on':''}"></video>`).join('') +
+    `<span class="lbl">${u.lbl}</span>` +
+    (u.th ? `<div class="pick"><small>Tap to swap!</small><div>${u.th.map((t,j)=>`<button aria-pressed="${j===0}" data-j="${j}"><img src="assets/${t}" alt="Option ${j+1}"></button>`).join('')}</div></div>` : '');
+  const vids = [...ucMain.querySelectorAll('video')]; let cur = 0;
+  vids.forEach(v => v.play().catch(()=>{}));
+  ucMain.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => {
+    const j = +b.dataset.j; if (j === cur) return;
+    vids[j].currentTime = vids[cur].currentTime; vids[j].play().catch(()=>{});
+    vids[j].classList.add('on'); vids[cur].classList.remove('on'); cur = j;
+    ucMain.querySelectorAll('.pick button').forEach((x,k) => x.setAttribute('aria-pressed', k===j));
+  }));
+  if (vids.length > 1) ucSync = setInterval(() => { const t = vids[cur].currentTime; vids.forEach((v,j) => { if (j!==cur && Math.abs(v.currentTime - t) > .25) v.currentTime = t; }); }, 1000);
+}
+ucTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showUC(+b.dataset.i); });
+showUC(0);
+
+/* Logos marquee */
+const LOGOS = ['logo1.svg','logo2.svg','logo3.svg','dentsu.webp','logo4.svg','logo5.svg','logo6.svg','logo7.svg'];
+const row = LOGOS.map(l => `<img src="assets/${l}" alt="" ${l.endsWith('webp')?'style="width:111px;height:24px;object-fit:cover;opacity:.55;margin:5px 27px;mix-blend-mode:screen"':''}>`).join('');
+document.getElementById('logoRow').innerHTML = row + row;
+
+
+/* Speed cards */
+const feat = document.getElementById('feat');
+feat.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; feat.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); });
+feat.querySelectorAll('button').forEach(b => b.addEventListener('mouseenter', () => feat.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b))));
+
+/* Typed prompt */
+const typed = document.getElementById('typed');
+const PROMPTS = ['A runner mid-stride at sunset. Same shot in three shoe colourways: white, magenta, lime.','Our new SUV on a coastal road. Let viewers switch between city, mountain and beach.'];
+let pi = 0, ci = 0;
+(function tick(){ const s = PROMPTS[pi]; typed.textContent = s.slice(0, ci); ci++; if (ci > s.length + 40) { ci = 0; pi = (pi+1) % PROMPTS.length; } setTimeout(tick, ci > s.length ? 60 : 38); })();
+
+/* Play videos only while on screen */
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(()=>{}); else v.pause(); }), {rootMargin:'200px'});
+const watch = () => document.querySelectorAll('video').forEach(v => io.observe(v));
+watch(); new MutationObserver(watch).observe(document.getElementById('ucMain'), {childList:true});
+
+/* Mobile sticky bar */
+const mbar = document.getElementById('mbar');
+addEventListener('scroll', () => mbar.classList.toggle('show', scrollY > 600), {passive:true});
+
+/* Demo modal */
+const dlg = document.getElementById('demo'), form = document.getElementById('demoForm'), err = document.getElementById('fErr');
+const s1 = document.getElementById('step1'), s2 = document.getElementById('step2');
+let source = '';
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-demo]'); if (!b) return;
+  source = b.dataset.demo;
+  s1.hidden = false; s2.hidden = true; dlg.classList.remove('wide');
+  dlg.showModal(); setTimeout(() => document.getElementById('fName').focus(), 50);
+});
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+
+const FREE = /@(gmail|yahoo|hotmail|outlook|icloud|aol|proton|protonmail|live|msn)\./i;
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('fName').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  const company = document.getElementById('fCompany').value.trim();
+  if (!name || !company) { err.textContent = 'Please add your name and company.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email.'; return; }
+  if (FREE.test(email) && !form.dataset.warned) { form.dataset.warned = 1; err.textContent = 'A work email helps us prepare examples for your brand. Press again to continue with this one.'; return; }
+  err.textContent = '';
+  const p = new URLSearchParams({ name, email, hide_gdpr_banner: '1', background_color: '121212', text_color: 'fafaf9', primary_color: 'e46b1f' });
+  /* pass ad campaign UTMs through to Calendly for attribution */
+  const q = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (q.get(k)) p.set(k, q.get(k)); });
+  if (!p.get('utm_content')) p.set('utm_content', source);
+  const url = CAL + '?' + p.toString();
+  document.getElementById('who').textContent = name.split(' ')[0];
+  s1.hidden = true; s2.hidden = false;
+  const box = document.getElementById('calBox'), open = document.getElementById('calOpen');
+  document.getElementById('calLink').href = url;
+  if (sandboxed) {
+    box.hidden = true; open.hidden = false;
+    document.getElementById('calNote').textContent = 'One more step: choose a slot in the calendar.';
+  } else {
+    dlg.classList.add('wide'); open.hidden = false; box.hidden = false;
+    box.innerHTML = `<iframe title="Book a demo" src="${url}&embed_type=Inline&embed_domain=${encodeURIComponent(location.hostname)}"></iframe>`;
+    open.querySelector('small').textContent = 'Calendar not loading? Open it in a new tab.';
+  }
+  form.reset(); delete form.dataset.warned;
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
