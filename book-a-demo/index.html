@@ -533,12 +533,10 @@ function flick(root, auto) {
 const hm = document.getElementById('heroMedia'); hm.dataset.btns = '.rail button'; flick(hm, 3500);
 const sh = document.getElementById('shoe'); sh.dataset.btns = '#shoe .sw button'; flick(sh, 3000);
 
-/* Use case tabs: every tab is live video from flicks.flamapp.ai */
+/* Use case tabs: real Flicks only, every tab has tap-to-swap variants */
 const UC = [
-  {n:'Fashion', fit:'contain', lbl:'Evening wear', v:['fashion.mp4']},
-  {n:'Cars', lbl:'Off-road launch', v:['car.mp4']},
-  {n:'Lifestyle', lbl:'Tap to swap the star', v:['p1.mp4','p2.mp4','p3.mp4'], th:['p1.webp','p2.webp','p3.webp']},
-  {n:'Sportswear', fit:'contain', lbl:'Tap to swap the shoe', v:['s1.mp4','s2.mp4','s3.mp4'], th:['s1.webp','s2.webp','s3.webp']}
+  {n:'Swap the product', fit:'contain', lbl:'Running shoes', v:['s1.mp4','s2.mp4','s3.mp4'], th:['s1.webp','s2.webp','s3.webp']},
+  {n:'Swap the person', lbl:'Selfie walk', v:['p1.mp4','p2.mp4','p3.mp4'], th:['p1.webp','p2.webp','p3.webp']}
 ];
 const ucTabs = document.getElementById('ucTabs'), ucMain = document.getElementById('ucMain');
 ucTabs.innerHTML = UC.map((u,i) => `<button role="tab" aria-selected="${i===0}" data-i="${i}">${u.n}</button>`).join('');
