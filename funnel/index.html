@@ -41,9 +41,16 @@ h3{margin-top:34px;font-size:13px;font-weight:600;letter-spacing:.8px;color:#8a8
 .path li{display:flex;gap:14px;align-items:baseline;padding:14px 16px;border-radius:12px;background:#141414;border:1px solid #2a2726}
 .path span{flex:none;width:74px;font-size:11px;font-weight:600;letter-spacing:.8px;color:#8a8580}
 .path b{font-weight:500;font-size:15px;line-height:1.4}
+
+.know{margin-top:34px;display:grid;gap:10px}
+.kc{padding:18px;border-radius:14px;background:#141414;border:1px solid #2a2726}
+.kc h3{margin:0 0 10px;font-size:16px;font-weight:600;color:#fafaf9;letter-spacing:0;text-transform:none}
+.kc p{font-size:14px;line-height:1.45;color:#b5b0aa;margin-top:6px}
+.kc b{color:#fafaf9;font-weight:600}
 footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0f0f0f;border:1px solid #ccb580;box-shadow:0 6px 22px -6px #e46b1fb3;color:#fafaf9;text-decoration:none;font-size:15px;font-weight:500}
 @media (min-width:1000px){
+ .know{grid-template-columns:1fr 1fr}
  .track{overflow:visible;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
  .slide{width:auto}
  .chips{display:none}
@@ -396,7 +403,7 @@ footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-
 </div></div></div>
 </article></div>
 
-</section>
+</section><section class="know"><div class="kc"><h3>What each platform tells the landing page</h3><p><b>Google:</b> The keyword and campaign that was clicked.</p><p><b>Meta:</b> The campaign, ad set and ad that was clicked.</p><p><b>LinkedIn ads:</b> The campaign and ad that was clicked. Not on Thought Leader ads.</p><p><b>LinkedIn InMails sent one by one:</b> We know who we wrote to, so each link can carry their company.</p><p><b>Never passed:</b> the visitor's name, email or company.</p></div><div class="kc"><h3>What we need so the page matches the ad</h3><p><b>Page versions:</b> A few headline and Flick pairs: footwear, beauty, agency, plus a default.</p><p><b>A tag on every ad link:</b> Set once per campaign, pointing to the matching version.</p><p><b>The page reads the tag:</b> Opens that version. No tag, or an unknown one, opens the default.</p></div></section>
 <footer><a class="cta" href="../book-a-demo/">Open the live landing page ↗</a></footer>
 </main>
 <script>
