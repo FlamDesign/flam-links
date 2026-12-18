@@ -269,7 +269,8 @@ section{padding:76px 0 0}
         <div class="txt"><h3><span>3</span>Export and run</h3><p>One HTML tag for your DSP, or the Flam SDK for your site. All variants inside.</p></div></div>
       </div>
     </div>
-    <p style="text-align:center;margin-top:36px"><button class="cta glow" data-demo="how">Book a demo ↗</button></p>
+    <p class="swipe">Swipe to see all 3 steps →</p>
+    <p style="text-align:center;margin-top:28px"><button class="cta glow" data-demo="how">Book a demo ↗</button></p>
   </div>
 </section>
 
@@ -377,6 +378,83 @@ footer.f .legal p{margin:0}
 </footer>
 <div class="mbar" id="mbar"><button class="cta" data-demo="mobile-bar">Book a demo</button></div>
 
+
+<!-- MOBILE FIRST: phone layout for ad traffic -->
+<style>
+h2,.final h2,.live h3{text-wrap:balance}
+@media(max-width:760px){
+  section{padding-top:56px}
+  h2{font-size:30px}
+  .sub{font-size:15px;margin-top:10px}
+  .eyebrow{font-size:12px;margin-bottom:8px}
+  /* hero: full-screen video, copy and CTA at the bottom, rail top right */
+  .hero{min-height:min(calc(100svh - 72px),760px);padding:0;display:block}
+  .hero-media{position:absolute;inset:0;width:100%;aspect-ratio:auto}
+  .hero-media::after{background:linear-gradient(0deg,var(--bg) 0%,#0f0f0fe6 30%,#0f0f0f66 55%,#0f0f0f00 75%)}
+  .hero .wrap{position:static;display:block;padding:0}
+  .hero-copy{position:absolute;left:20px;right:20px;bottom:28px;max-width:none}
+  .hero h1{font-size:44px;letter-spacing:-.5px}
+  .hero p{font-size:16px;line-height:1.45;margin:14px 0 22px;color:#d6d3d1}
+  .hero .cta{width:100%;justify-content:center;min-height:54px;font-size:17px}
+  .hero .note{display:none}
+  .rail{position:absolute;top:14px;right:14px;flex-direction:row;width:auto;padding:6px;gap:6px;border-radius:16px;background:#0f0f0f80}
+  .rail button{width:52px;height:52px;border-radius:11px}
+  .rail span{display:none}
+  /* stats */
+  .stats .s{padding:18px 0 16px 20px}
+  .stats b{font-size:32px}.stats small{margin-top:6px;font-size:13px}
+  .logos{padding-top:16px}.marq{padding:14px 0 18px}.marq img{height:26px}
+  /* live demo: phone and copy side by side, short */
+  .live{margin:40px 16px 0;padding:20px 16px;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:16px;align-items:center}
+  .phone{width:100%;border-radius:16px}
+  .sw{left:6px;right:6px;bottom:6px;gap:4px;padding:4px;border-radius:10px}
+  .sw button{border-radius:7px}
+  .phone .tap{font-size:10px;left:8px;top:8px;padding:3px 8px}
+  .live h3{font-size:21px}
+  .live p{font-size:14px;margin:8px 0 14px}
+  .live ul{display:none}
+  .live .cta{min-height:44px;padding:0 18px;font-size:15px}
+  /* use cases: video first, one CTA, no feature list */
+  .tabs{margin:20px auto 16px;width:100%;justify-content:space-between}
+  .tabs button{padding:0 12px;flex:1}
+  .uc{gap:12px}
+  .uc-main{aspect-ratio:4/5;border-radius:20px}
+  .uc-main .pick{width:calc(100% - 24px);left:12px;bottom:12px}
+  .uc-side{background:none;border:0}
+  .uc-side .f{display:none}
+  .uc-side .end{padding:0}
+  .uc-side .end small{display:none}
+  .uc-side .cta{min-height:52px}
+  /* how it works: swipe carousel */
+  .steps{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 82%;scroll-snap-align:center}
+  .step .stage{height:200px}
+  .step h3{font-size:19px}.step p{font-size:14px}
+  .swipe{display:block;text-align:center;color:#6f6c69;font-size:12px;margin-top:10px}
+  #how::before{top:120px;height:420px}
+  /* speed: 2x2 compact, no size jump */
+  .speed{margin-top:56px;padding-top:48px}
+  .feat{gap:10px;margin-top:24px;align-items:stretch}
+  .feat button,.feat button[aria-pressed=true]{height:150px;padding:18px 14px 14px;border-radius:16px}
+  .feat button h3,.feat button[aria-pressed=true] h3{font-size:18px;line-height:1.1}
+  .feat button p{font-size:12px;line-height:1.35}
+  /* faq */
+  #faq .list{margin-top:20px}
+  #faq summary{padding:18px 4px 18px 0;font-size:16px}
+  #faq details p{padding:0 8px 18px 0;font-size:15px}
+  /* final */
+  .final{margin-top:32px;padding-top:40px}
+  .final h2{font-size:34px;padding:0 20px;max-width:100%}
+  .final .cta{min-height:54px;padding:0 32px}
+  .final p{font-size:15px;margin:14px 20px 24px}
+  /* sticky bar room */
+  footer.f{padding-bottom:100px}
+  footer.f .fcta{display:none}
+}
+.swipe{display:none}
+@media(max-width:760px){.swipe{display:block}}
+</style>
 <!-- DEMO MODAL -->
 <style>
 dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid #2e2b29;border-radius:24px;background:#121212;color:var(--ink);box-shadow:0 40px 120px #000}
@@ -514,7 +592,11 @@ watch(); new MutationObserver(watch).observe(document.getElementById('ucMain'), 
 
 /* Mobile sticky bar */
 const mbar = document.getElementById('mbar');
-addEventListener('scroll', () => mbar.classList.toggle('show', scrollY > 600), {passive:true});
+const heroCta = document.querySelector('.hero .cta');
+let heroGone = false, finalIn = false;
+const upd = () => mbar.classList.toggle('show', heroGone && !finalIn);
+new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(heroCta);
+new IntersectionObserver(es => { finalIn = es.some(e => e.isIntersecting); upd(); }).observe(document.querySelector('.final'));
 
 /* Demo modal */
 const dlg = document.getElementById('demo'), form = document.getElementById('demoForm'), err = document.getElementById('fErr');
