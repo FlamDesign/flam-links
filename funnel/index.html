@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flicks mobile funnels: Meta and LinkedIn</title>
+<meta name="description" content="How Flicks ads on Meta and LinkedIn lead to a booked demo.">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="icon" href="../book-a-demo/assets/flicks-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f0f0f;color:#fafaf9;font-family:'Golos Text',system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 14px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#d6d3d1}
+.brand img{height:22px}
+h1{font-family:Arimo,sans-serif;font-weight:400;font-size:clamp(28px,7vw,46px);line-height:1.05;letter-spacing:-.4px;margin-top:16px}
+.sub{margin-top:10px;font-size:15px;line-height:1.45;color:#b5b0aa;max-width:620px}
+.bar{position:sticky;top:0;z-index:5;background:#0f0f0fee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid #1d1b1a}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#1a1918;width:max-content}
+.tab{border:0;background:none;min-height:40px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;color:#a8a29e}
+.tab[aria-selected=true]{background:#fafaf9;color:#0f0f0f}
+.who{margin-top:16px;font-size:14px;color:#8a8580}
+.chips{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #2a2726;background:#141414;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;color:#b5b0aa}
+.chip.on{border-color:#ccb580;color:#fafaf9;background:#1d1a14}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:14px -18px 0;padding:0 18px 8px;scroll-padding:0 18px;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:none;width:min(84vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px}
+.k{font-size:11px;font-weight:600;letter-spacing:.8px;color:#8a8580}
+.slide h2{font-size:18px;font-weight:600;margin-top:5px}
+.d{font-size:14px;line-height:1.45;color:#b5b0aa;margin-top:4px;min-height:40px}
+.phone{--s:.8;width:280px;aspect-ratio:390/844;border-radius:calc(34px * var(--s) + 6px);overflow:hidden;position:relative;box-shadow:0 0 0 6px #1b1a19,0 0 0 7px #2e2b29,0 24px 50px -20px #000;margin:6px 0 0 7px;background:#000}
+.scr{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0}
+.scr a,.scr button{-webkit-tap-highlight-color:transparent}
+h3{margin-top:34px;font-size:13px;font-weight:600;letter-spacing:.8px;color:#8a8580;text-transform:uppercase}
+.path{list-style:none;padding:0;margin-top:10px;display:grid;gap:8px}
+.path li{display:flex;gap:14px;align-items:baseline;padding:14px 16px;border-radius:12px;background:#141414;border:1px solid #2a2726}
+.path span{flex:none;width:74px;font-size:11px;font-weight:600;letter-spacing:.8px;color:#8a8580}
+.path b{font-weight:500;font-size:15px;line-height:1.4}
+footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0f0f0f;border:1px solid #ccb580;box-shadow:0 6px 22px -6px #e46b1fb3;color:#fafaf9;text-decoration:none;font-size:15px;font-weight:500}
+@media (min-width:1000px){
+ .track{overflow:visible;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+ .slide{width:auto}
+ .chips{display:none}
+ .path{grid-template-columns:repeat(5,1fr)}
+ .path li{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><img src="../book-a-demo/assets/flicks-logo.svg" alt="Flicks by Flam"></div>
+<h1>Flicks mobile funnels: Meta and LinkedIn</h1>
+<p class="sub">The feeds can't play a Flick, so the ad is a recording of one. People tap the real Flick on the page.</p>
+</header>
+</div>
+<div class="bar"><div class="wrap"><div class="tabs" role="tablist"><button class="tab" role="tab" data-s="meta" aria-selected="true">Meta</button><button class="tab" role="tab" data-s="linkedin" aria-selected="false">LinkedIn</button></div></div></div>
+<main class="wrap"><section class="stream" data-s="meta" >
+<p class="who">D2C and ecommerce brands · Instagram and Facebook</p>
+<div class="chips"><button class="chip" data-j="0">1 Ad</button><button class="chip" data-j="1">2 Landing</button><button class="chip" data-j="2">3 Form</button><button class="chip" data-j="3">4 Retarget</button></div>
+<div class="track"><article class="slide" id="meta-1" data-i="0">
+<div class="txt"><p class="k">1 · AD</p><h2>Reels video</h2><p class="d">Screen recording of a Flick being tapped. CTA Learn more.</p></div>
+<div class="phone"><div class="scr"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b0b0b; color: #f5f2ee; font-family: 'Golos Text', system-ui, sans-serif">
+  <video class="lv " muted loop playsinline preload="none" poster="../book-a-demo/assets/s3.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%"><source src="../book-a-demo/assets/s3.mp4" type="video/mp4"></video>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #000000c7 0%, #00000000 30%, #00000000 55%, #000000d9 100%)"></div>
+
+  <div style="position: absolute; top: 18px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="font-family: Arimo, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.12; letter-spacing: -0.3px">Your ad shows one shoe. Your buyer wanted the lime one.</h1>
+  </div>
+
+  <div style="position: absolute; left: 14px; right: 70px; top: 470px; display: flex; gap: 6px; padding: 5px; border-radius: 12px; background: #ffffff2e">
+    <div style="flex: 1; height: 58px; border-radius: 8px; overflow: hidden"><img src="../book-a-demo/assets/s1.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+    <div style="flex: 1; height: 58px; border-radius: 8px; overflow: hidden"><img src="../book-a-demo/assets/s2.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+    <div style="position: relative; flex: 1; height: 58px; border-radius: 8px; overflow: hidden; outline: 2px solid #fff; outline-offset: -2px"><img src="../book-a-demo/assets/s3.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+  </div>
+  <div style="position: absolute; left: 238px; top: 506px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #ffffffd9; background: #ffffff40" aria-hidden="true"></div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #f3e2c8, #e46b1f); flex: none"></div>
+      <p style="font-size: 14px; font-weight: 600">flicks.by.flam</p>
+      <p style="font-size: 12px; color: #d6d3d1">Sponsored</p>
+    </div>
+    <p style="font-size: 14px; line-height: 1.45; color: #ece8e3">One video ad, every colourway your buyer wants. Tap the real thing on our page. Your first Flick is free.</p>
+    <a href="#meta-2" data-go="meta-2" style="min-height: 48px; border-radius: 10px; background: #f5f2ee; color: #0b0b0b; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Learn more</a>
+  </div>
+</div></div></div>
+</article><article class="slide" id="meta-2" data-i="1">
+<div class="txt"><p class="k">2 · LANDING</p><h2>Flicks page, ?v=footwear</h2><p class="d">Opens on the same Flick, live. Tap the shoes.</p></div>
+<div class="phone"><div class="scr"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0f0f0f; color: #fafaf9; font-family: 'Golos Text', system-ui, sans-serif">
+  <video class="lv sw" muted loop playsinline preload="none" poster="../book-a-demo/assets/s1.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; opacity:0"><source src="../book-a-demo/assets/s1.mp4" type="video/mp4"></video><video class="lv sw" muted loop playsinline preload="none" poster="../book-a-demo/assets/s2.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; opacity:0"><source src="../book-a-demo/assets/s2.mp4" type="video/mp4"></video><video class="lv sw" muted loop playsinline preload="none" poster="../book-a-demo/assets/s3.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; opacity:1"><source src="../book-a-demo/assets/s3.mp4" type="video/mp4"></video>
+  <div style="position: absolute; inset: 0; background: linear-gradient(0deg, #0f0f0f 0%, #0f0f0fe6 32%, #0f0f0f55 58%, #0f0f0f00 78%)"></div>
+
+  <div style="position: absolute; top: 14px; left: 12px; right: 12px; height: 52px; padding: 0 8px 0 14px; border-radius: 999px; background: #171615c4; box-shadow: 0 0 0 1px #ffffff1f; display: flex; align-items: center; justify-content: space-between">
+    <p style="font-size: 17px; font-weight: 600">Flicks <span style="font-size: 11px; font-weight: 500; color: #b5b0aa">by Flam</span></p>
+    <a href="#meta-3" data-go="meta-3" style="min-height: 38px; padding: 0 16px; border-radius: 999px; background: #fafaf9; color: #0f0f0f; font-size: 14px; font-weight: 600; display: flex; align-items: center; text-decoration: none">Book a demo</a>
+  </div>
+
+  <div style="position: absolute; top: 80px; right: 12px; display: flex; gap: 6px; padding: 6px; border-radius: 16px; background: #0f0f0f80">
+    
+      <button aria-label="White shoe" aria-pressed="false" data-pick="0" style="width: 52px; height: 52px; padding: 0; border-radius: 11px; overflow: hidden; background: #000; border: 2px solid transparent">
+        <img src="../book-a-demo/assets/s1.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+      </button>
+    
+      <button aria-label="Magenta shoe" aria-pressed="false" data-pick="1" style="width: 52px; height: 52px; padding: 0; border-radius: 11px; overflow: hidden; background: #000; border: 2px solid transparent">
+        <img src="../book-a-demo/assets/s2.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+      </button>
+    
+      <button aria-label="Lime shoe" aria-pressed="true" data-pick="2" style="width: 52px; height: 52px; padding: 0; border-radius: 11px; overflow: hidden; background: #000; border: 2px solid #ccb580">
+        <img src="../book-a-demo/assets/s3.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+      </button>
+    
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 26px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="font-family: Arimo, sans-serif; font-weight: 400; font-size: 36px; line-height: 1.04; letter-spacing: -0.4px">Your ad shows one shoe. Your buyer wanted the <span class="sn" style="color: #c6f25a">lime</span> one.</h1>
+    <p style="font-size: 15px; line-height: 1.45; color: #d6d3d1">One Flick holds every colourway. Shoppers tap, the video keeps playing, and you learn which one each of them wanted.</p>
+    <a href="#meta-3" data-go="meta-3" style="min-height: 54px; border-radius: 999px; background: #0f0f0f; border: 1px solid #ccb580; box-shadow: 0 6px 22px -6px #e46b1fb3; color: #fafaf9; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Book a demo ↗</a>
+    <p style="font-size: 13px; color: #e5c4a2; text-align: center">Your first Flick is free · 30-minute video call</p>
+  </div>
+</div></div></div>
+</article><article class="slide" id="meta-3" data-i="2">
+<div class="txt"><p class="k">3 · FORM</p><h2>First Flick free</h2><p class="d">Name, work email, product link. Pick a time for a 30-minute video call.</p></div>
+<div class="phone"><div class="scr"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0f0f0f; color: #fafaf9; font-family: 'Golos Text', system-ui, sans-serif">
+  <img src="../book-a-demo/assets/s3.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3) blur(2px)">
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; top: 44px; padding: 10px 20px 22px; border-radius: 24px 24px 0 0; background: #121212; display: flex; flex-direction: column; gap: 14px">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #3a3634"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="font-family: Arimo, sans-serif; font-weight: 400; font-size: 27px; line-height: 1.1">Book your Flicks demo</h1>
+      <p style="font-size: 13px; color: #b5b0aa">30 min · video call · we bring your first Flick</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Full name
+        <input type="text" value="Jordan Lee" autocomplete="name" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Work email
+        <input type="email" value="jordan@stridelabs.com" autocomplete="email" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Product link
+        <input type="url" value="stridelabs.com/hyper-x" autocomplete="url" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
+      </label>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Mon</span>
+          <span style="font-size: 16px; font-weight: 600">5</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #e46b1f; background: #2a170c; color: #f6c39a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Tue</span>
+          <span style="font-size: 16px; font-weight: 600">6</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Wed</span>
+          <span style="font-size: 16px; font-weight: 600">7</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Thu</span>
+          <span style="font-size: 16px; font-weight: 600">8</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Fri</span>
+          <span style="font-size: 16px; font-weight: 600">9</span>
+        </button>
+      
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">9:00</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #e46b1f; background: #2a170c; color: #f6c39a; font-size: 14px; font-weight: 500">10:30</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">12:00</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">1:30</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">3:00</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">4:30</button>
+      
+    </div>
+
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+      <a href="#" data-go="" style="min-height: 54px; border-radius: 999px; background: #e46b1f; color: #0f0f0f; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Book Tue 6 Jan, 10:30 am</a>
+    </div>
+  </div>
+</div></div></div>
+</article><article class="slide" id="meta-4" data-i="3">
+<div class="txt"><p class="k">4 · RETARGET</p><h2>7 days</h2><p class="d">Non-bookers see the Flick again with Book now.</p></div>
+<div class="phone"><div class="scr"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0b0b0b; color: #f5f2ee; font-family: 'Golos Text', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr))">
+    <div style="position: relative; overflow: hidden">
+      <img src="../book-a-demo/assets/s2.webp" alt="The magenta shoe Flick the visitor already watched" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%">
+    </div>
+    <div style="position: relative; overflow: hidden; background: repeating-linear-gradient(135deg, #1b1b1b 0 14px, #212121 14px 28px); border-top: 2px solid #0b0b0b; display: flex; align-items: center; justify-content: center">
+      <p style="font-size: 17px; font-weight: 500; color: #e8e4df">Your product here</p>
+    </div>
+  </div>
+  <div style="position: absolute; inset: 0; background: linear-gradient(180deg, #000000cc 0%, #00000000 26%, #00000000 62%, #000000e0 100%)"></div>
+
+  <div style="position: absolute; top: 18px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="font-family: Arimo, sans-serif; font-weight: 600; font-size: 28px; line-height: 1.12">You watched it. Now tap it on your product.</h1>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 22px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #f3e2c8, #e46b1f); flex: none"></div>
+      <p style="font-size: 14px; font-weight: 600">flicks.by.flam</p>
+      <p style="font-size: 12px; color: #d6d3d1">Sponsored</p>
+    </div>
+    <p style="font-size: 14px; line-height: 1.45; color: #ece8e3">Send us one product link. We build your first Flick and walk you through it on a 30-minute call.</p>
+    <a href="#meta-3" data-go="meta-3" style="min-height: 48px; border-radius: 10px; background: #f5f2ee; color: #0b0b0b; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Book now</a>
+  </div>
+</div></div></div>
+</article></div>
+<h3>Full path</h3><ol class="path"><li><span>AD</span><b>Reels video</b></li><li><span>LANDING</span><b>Flicks page, ?v=footwear</b></li><li><span>OFFER</span><b>First Flick free, 30-minute video call</b></li><li><span>FORM</span><b>Name, work email, product link</b></li><li><span>NEXT</span><b>Calendly in the same sheet. Retarget non-bookers for 7 days.</b></li></ol>
+</section><section class="stream" data-s="linkedin" hidden>
+<p class="who">Agencies and brand media teams · mobile feed</p>
+<div class="chips"><button class="chip" data-j="0">1 Ad</button><button class="chip" data-j="1">2 Landing</button><button class="chip" data-j="2">3 Form</button><button class="chip" data-j="3">4 Retarget</button></div>
+<div class="track"><article class="slide" id="linkedin-1" data-i="0">
+<div class="txt"><p class="k">1 · AD</p><h2>Video ad</h2><p class="d">Static ad next to the same ad as a Flick. CTA Learn more.</p></div>
+<div class="phone"><div class="scr"><div style="width: 390px; height: 844px; box-sizing: border-box; background: #0d1114; color: #eef1f3; font-family: 'Golos Text', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 18px 16px 12px; display: flex; flex-direction: column; gap: 10px; opacity: 0.4">
+    <div style="height: 12px; width: 55%; border-radius: 6px; background: #1d2428"></div>
+    <div style="height: 54px; border-radius: 10px; background: #151b1f"></div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; padding: 8px 16px">
+    <div style="width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #f3e2c8, #e46b1f); flex: none"></div>
+    <div style="display: flex; flex-direction: column; gap: 1px">
+      <p style="font-size: 14px; font-weight: 600">Flicks by Flam</p>
+      <p style="font-size: 12px; color: #8b979e">Promoted</p>
+    </div>
+  </div>
+  <p style="padding: 4px 16px 12px; font-size: 14px; line-height: 1.45">Same budget, same slot. One ad gets scrolled past, the other gets explored. Flicks are zero latency interactive video ads.</p>
+
+  <div style="position: relative; height: 390px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #000">
+    <div style="position: relative; overflow: hidden">
+      <img src="../book-a-demo/assets/s1.webp" alt="Static ad: one shoe, no choice" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: grayscale(0.7) brightness(0.8)">
+      <p style="position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 99px; background: #000000a6; font-size: 12px">Static ad</p>
+      <p style="position: absolute; left: 10px; right: 10px; bottom: 12px; font-family: Arimo, sans-serif; font-size: 18px; font-weight: 600">Scrolled past.</p>
+    </div>
+    <div style="position: relative; overflow: hidden; border-left: 2px solid #0d1114">
+      <video class="lv " muted loop playsinline preload="none" poster="../book-a-demo/assets/s3.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%"><source src="../book-a-demo/assets/s3.mp4" type="video/mp4"></video>
+      <p style="position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 99px; background: #2a170c; color: #f6c39a; font-size: 12px">Flick</p>
+      <div style="position: absolute; left: 8px; right: 8px; bottom: 48px; display: flex; gap: 4px; padding: 4px; border-radius: 9px; background: #ffffff2e">
+        <div style="flex: 1; height: 38px; border-radius: 6px; overflow: hidden"><img src="../book-a-demo/assets/s1.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+        <div style="flex: 1; height: 38px; border-radius: 6px; overflow: hidden"><img src="../book-a-demo/assets/s2.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+        <div style="flex: 1; height: 38px; border-radius: 6px; overflow: hidden; outline: 2px solid #fff; outline-offset: -2px"><img src="../book-a-demo/assets/s3.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></div>
+      </div>
+      <p style="position: absolute; left: 10px; right: 10px; bottom: 12px; font-family: Arimo, sans-serif; font-size: 18px; font-weight: 600">Explored.</p>
+    </div>
+  </div>
+
+  <a href="#linkedin-2" data-go="linkedin-2" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #151b1f; color: #eef1f3; text-decoration: none">
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 14px; font-weight: 600">Tap a live Flick, then book a demo</span>
+      <span style="font-size: 12px; color: #8b979e">flamdesign.github.io</span>
+    </span>
+    <span style="min-height: 36px; padding: 0 16px; border-radius: 99px; border: 1px solid #8fb8d6; color: #b9d6ea; font-size: 14px; font-weight: 600; display: flex; align-items: center">Learn more</span>
+  </a>
+</div></div></div>
+</article><article class="slide" id="linkedin-2" data-i="1">
+<div class="txt"><p class="k">2 · LANDING</p><h2>Flicks page, ?v=agency</h2><p class="d">Same live Flick, agency headline.</p></div>
+<div class="phone"><div class="scr"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0f0f0f; color: #fafaf9; font-family: 'Golos Text', system-ui, sans-serif">
+  <video class="lv sw" muted loop playsinline preload="none" poster="../book-a-demo/assets/s1.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; opacity:0"><source src="../book-a-demo/assets/s1.mp4" type="video/mp4"></video><video class="lv sw" muted loop playsinline preload="none" poster="../book-a-demo/assets/s2.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; opacity:0"><source src="../book-a-demo/assets/s2.mp4" type="video/mp4"></video><video class="lv sw" muted loop playsinline preload="none" poster="../book-a-demo/assets/s3.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transition: opacity .25s; opacity:1"><source src="../book-a-demo/assets/s3.mp4" type="video/mp4"></video>
+  <div style="position: absolute; inset: 0; background: linear-gradient(0deg, #0f0f0f 0%, #0f0f0fe6 32%, #0f0f0f55 58%, #0f0f0f00 78%)"></div>
+
+  <div style="position: absolute; top: 14px; left: 12px; right: 12px; height: 52px; padding: 0 8px 0 14px; border-radius: 999px; background: #171615c4; box-shadow: 0 0 0 1px #ffffff1f; display: flex; align-items: center; justify-content: space-between">
+    <p style="font-size: 17px; font-weight: 600">Flicks <span style="font-size: 11px; font-weight: 500; color: #b5b0aa">by Flam</span></p>
+    <a href="#linkedin-3" data-go="linkedin-3" style="min-height: 38px; padding: 0 16px; border-radius: 999px; background: #fafaf9; color: #0f0f0f; font-size: 14px; font-weight: 600; display: flex; align-items: center; text-decoration: none">Book a demo</a>
+  </div>
+
+  <div style="position: absolute; top: 80px; right: 12px; display: flex; gap: 6px; padding: 6px; border-radius: 16px; background: #0f0f0f80">
+    
+      <button aria-label="White shoe" aria-pressed="false" data-pick="0" style="width: 52px; height: 52px; padding: 0; border-radius: 11px; overflow: hidden; background: #000; border: 2px solid transparent">
+        <img src="../book-a-demo/assets/s1.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+      </button>
+    
+      <button aria-label="Magenta shoe" aria-pressed="false" data-pick="1" style="width: 52px; height: 52px; padding: 0; border-radius: 11px; overflow: hidden; background: #000; border: 2px solid transparent">
+        <img src="../book-a-demo/assets/s2.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+      </button>
+    
+      <button aria-label="Lime shoe" aria-pressed="true" data-pick="2" style="width: 52px; height: 52px; padding: 0; border-radius: 11px; overflow: hidden; background: #000; border: 2px solid #ccb580">
+        <img src="../book-a-demo/assets/s3.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+      </button>
+    
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 26px; display: flex; flex-direction: column; gap: 14px">
+    <h1 style="font-family: Arimo, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: -0.4px">Give your clients an ad their buyers can tap.</h1>
+    <p style="font-size: 15px; line-height: 1.45; color: #d6d3d1">You just tapped to the <span class="sn" style="color: #c6f25a">lime</span> one. One Flick holds every variant, runs as one tag in the DSPs you already buy through, and reports what each viewer chose.</p>
+    <a href="#linkedin-3" data-go="linkedin-3" style="min-height: 54px; border-radius: 999px; background: #0f0f0f; border: 1px solid #ccb580; box-shadow: 0 6px 22px -6px #e46b1fb3; color: #fafaf9; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Book a demo ↗</a>
+    <p style="font-size: 13px; color: #e5c4a2; text-align: center">Your first Flick is free · 30-minute video call</p>
+  </div>
+</div></div></div>
+</article><article class="slide" id="linkedin-3" data-i="2">
+<div class="txt"><p class="k">3 · FORM</p><h2>First Flick free</h2><p class="d">Name, work email, product link. Pick a time for a 30-minute video call.</p></div>
+<div class="phone"><div class="scr"><div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0f0f0f; color: #fafaf9; font-family: 'Golos Text', system-ui, sans-serif">
+  <img src="../book-a-demo/assets/s3.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3) blur(2px)">
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; top: 44px; padding: 10px 20px 22px; border-radius: 24px 24px 0 0; background: #121212; display: flex; flex-direction: column; gap: 14px">
+    <div style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #3a3634"></div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="font-family: Arimo, sans-serif; font-weight: 400; font-size: 27px; line-height: 1.1">Book your Flicks demo</h1>
+      <p style="font-size: 13px; color: #b5b0aa">30 min · video call · we bring your first Flick</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Full name
+        <input type="text" value="Sam Rivera" autocomplete="name" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Work email
+        <input type="email" value="sam@agency-example.com" autocomplete="email" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Product link
+        <input type="url" value="stridelabs.com/hyper-x" autocomplete="url" style="min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
+      </label>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Mon</span>
+          <span style="font-size: 16px; font-weight: 600">5</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #e46b1f; background: #2a170c; color: #f6c39a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Tue</span>
+          <span style="font-size: 16px; font-weight: 600">6</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Wed</span>
+          <span style="font-size: 16px; font-weight: 600">7</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Thu</span>
+          <span style="font-size: 16px; font-weight: 600">8</span>
+        </button>
+      
+        <button style="min-height: 54px; border-radius: 12px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0">
+          <span style="font-size: 11px">Fri</span>
+          <span style="font-size: 16px; font-weight: 600">9</span>
+        </button>
+      
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">9:00</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #e46b1f; background: #2a170c; color: #f6c39a; font-size: 14px; font-weight: 500">10:30</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">12:00</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">1:30</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">3:00</button>
+      
+        <button style="min-height: 44px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #e8e4df; font-size: 14px; font-weight: 500">4:30</button>
+      
+    </div>
+
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+      <a href="#" data-go="" style="min-height: 54px; border-radius: 999px; background: #e46b1f; color: #0f0f0f; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Book Tue 6 Jan, 10:30 am</a>
+    </div>
+  </div>
+</div></div></div>
+</article><article class="slide" id="linkedin-4" data-i="3">
+<div class="txt"><p class="k">4 · RETARGET</p><h2>Conversation ad, 3 days</h2><p class="d">Non-bookers get a message with Pick a time.</p></div>
+<div class="phone"><div class="scr"><div style="width: 390px; height: 844px; box-sizing: border-box; padding: 20px 16px 24px; background: #0d1114; color: #eef1f3; font-family: 'Golos Text', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #1f282d">
+    <div style="width: 44px; height: 44px; border-radius: 50%; background: #2a2726; color: #e5c4a2; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none">F</div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <p style="font-size: 16px; font-weight: 600">[Sales lead name]</p>
+      <p style="font-size: 12px; color: #8b979e">Partnerships, Flam · Sponsored message</p>
+    </div>
+  </div>
+
+  <div style="align-self: flex-start; max-width: 320px; padding: 14px 16px; border-radius: 4px 16px 16px 16px; background: #151b1f; display: flex; flex-direction: column; gap: 10px">
+    <p style="font-size: 15px; line-height: 1.5">Hi Sam, thanks for checking out Flicks. Want to see one built on a product your team runs today?</p>
+    <p style="font-size: 15px; line-height: 1.5">I can hold a 30-minute slot this week and bring the Flick with me.</p>
+  </div>
+
+  <div style="align-self: flex-start; width: 220px; height: 150px; border-radius: 12px; overflow: hidden; position: relative">
+    <img src="../book-a-demo/assets/s2.webp" alt="Preview of the shoe Flick" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+    <p style="position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; border-radius: 99px; background: #000000a6; font-size: 11px">Tap to open the live Flick</p>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+    <a href="#linkedin-3" data-go="linkedin-3" style="min-height: 48px; border-radius: 999px; background: #eef1f3; color: #0d1114; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Pick a time</a>
+    <a href="#linkedin-2" data-go="linkedin-2" style="min-height: 48px; border-radius: 999px; border: 1px solid #3a4a53; color: #eef1f3; font-size: 15px; display: flex; align-items: center; justify-content: center; text-decoration: none">See a live Flick</a>
+    <a href="#" data-go="" style="min-height: 48px; border-radius: 999px; border: 1px solid #3a4a53; color: #a9b4ba; font-size: 15px; display: flex; align-items: center; justify-content: center; text-decoration: none">Not now</a>
+  </div>
+</div></div></div>
+</article></div>
+<h3>Full path</h3><ol class="path"><li><span>AD</span><b>Video ad</b></li><li><span>LANDING</span><b>Flicks page, ?v=agency</b></li><li><span>OFFER</span><b>First Flick free, 30-minute video call</b></li><li><span>FORM</span><b>Name, work email, product link</b></li><li><span>NEXT</span><b>Calendly. Retarget with a conversation ad for 3 days.</b></li></ol>
+</section>
+<footer><a class="cta" href="../book-a-demo/">Open the live landing page ↗</a></footer>
+</main>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function fit(){const avail=innerHeight-290;$$('.phone').forEach(p=>{const sw=p.parentElement.clientWidth-14;const w=Math.max(220,Math.min(sw,avail*390/844,340));p.style.width=w+'px';p.style.setProperty('--s',w/390)})}
+addEventListener('resize',fit);
+new ResizeObserver(fit).observe(document.body);fit();
+let cur='meta';
+function show(s){cur=s;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.s===s));$$('.stream').forEach(x=>x.hidden=x.dataset.s!==s);fit();vis();try{history.replaceState(null,'','#'+s)}catch(e){}}
+$$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.s));
+function go(id){const el=document.getElementById(id);if(!el)return;const s=id.split('-')[0];if(s!==cur)show(s);const tr=el.parentElement;
+ if(getComputedStyle(tr).display==='grid'){el.scrollIntoView({behavior:'smooth',block:'start'})}else{tr.scrollTo({left:el.offsetLeft-tr.firstElementChild.offsetLeft,behavior:'smooth'});
+ const top=tr.getBoundingClientRect().top+scrollY-130;if(Math.abs(scrollY-top)>200)scrollTo({top,behavior:'smooth'})}}
+$$('.chips').forEach(c=>{const sec=c.closest('.stream');$$('.chip',c).forEach(b=>b.onclick=()=>go(sec.dataset.s+'-'+(+b.dataset.j+1)))});
+$$('.track').forEach(tr=>{const sec=tr.closest('.stream');const upd=()=>{const i=Math.round(tr.scrollLeft/(tr.firstElementChild.offsetWidth+14));$$('.chip',sec).forEach((c,j)=>c.classList.toggle('on',j===i))};tr.addEventListener('scroll',upd,{passive:true});upd()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();if(a.dataset.go)go(a.dataset.go);return}
+ const b=e.target.closest('[data-pick]');if(b){const scr=b.closest('.scr'),i=+b.dataset.pick;const vs=$$('video.sw',scr);const t=vs.find(v=>v.style.opacity==='1');const ct=t?t.currentTime:0;
+  vs.forEach((v,j)=>{v.style.opacity=j===i?'1':'0';if(j===i){try{v.currentTime=ct%(v.duration||1e9)}catch(_){};v.play().catch(()=>{})}});
+  $$('[data-pick]',scr).forEach((x,j)=>{x.style.borderColor=j===i?'#ccb580':'transparent';x.setAttribute('aria-pressed',j===i)});
+  const sn=$('.sn',scr);if(sn){sn.textContent=['white','magenta','lime'][i];sn.style.color=['#f3efe9','#ff6fb5','#c6f25a'][i]}}
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const vs=$$('video',en.target);vs.forEach(v=>{if(en.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()})}),{threshold:.35});
+function vis(){$$('.phone').forEach(p=>{io.unobserve(p);if(!p.closest('.stream').hidden)io.observe(p);else $$('video',p).forEach(v=>v.pause())})}
+const h=location.hash.slice(1);if(h==='linkedin')show('linkedin');else vis();
+})();
+</script>
+</body></html>
