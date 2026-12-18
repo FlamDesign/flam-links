@@ -73,10 +73,9 @@ section{padding:76px 0 0}
   </div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Video your audience can <b>Switch.</b></h1>
-      <p>Flicks are interactive videos. One tap switches the product, the person or the scene, instantly, while the video keeps playing.</p>
+      <h1>Ads your buyers can <b>switch.</b></h1>
+      <p>One tap changes the product, the person or the scene while the video keeps playing. We build your first Flick free.</p>
       <button class="cta glow" data-demo="hero">Book a demo ↗</button>
-      <div class="note">See your own ads as Flicks in a 30 minute walkthrough.</div>
     </div>
     <div class="rail" role="group" aria-label="Tap to swap the person in the video">
       <button aria-pressed="true" data-i="0"><img src="assets/p1.webp" alt="Variant 1"></button>
@@ -157,9 +156,9 @@ section{padding:76px 0 0}
     <h3>One ad. Every option your buyer wants to see.</h3>
     <p>A Flick holds multiple versions of a shot. The viewer picks, the video keeps playing, and you learn which variant each person chose.</p>
     <ul>
-      <li>Product, person or scene switches inside one creative</li>
-      <li>Preference data on every tap, per variant</li>
-      <li>Runs as one tag across your existing media buys</li>
+      <li>Every variant in one ad: product, person or scene</li>
+      <li>Preference data on every tap</li>
+      <li>Retarget each viewer with the variant they chose</li>
     </ul>
     <button class="cta" data-demo="live-demo">Book a demo ↗</button>
   </div>
@@ -212,68 +211,6 @@ section{padding:76px 0 0}
 
 
 
-<!-- HOW IT WORKS -->
-<style>
-#how{position:relative;overflow:hidden}
-#how::before{content:"";position:absolute;left:0;right:0;top:160px;height:520px;background:radial-gradient(50% 50% at 50% 50%,#cd632d55,transparent 70%);filter:blur(40px);pointer-events:none}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;position:relative}
-.step{display:block}
-.step .card{background:#0e0b0b;border:1px solid #252221;border-radius:24px;padding:10px}
-.step .stage{position:relative;height:260px;border-radius:18px;background:#1d1918;border:1px solid #252221;overflow:hidden;display:grid;place-items:center}
-.step .tag{position:absolute;left:24px;top:18px;display:flex;align-items:center;gap:8px;font:600 14px var(--bf)}
-.step .tag i{width:25px;height:25px;border-radius:7px;background:linear-gradient(135deg,#f3e2c8,#e46b1f 55%,#7a2c10);display:grid;place-items:center;font-style:normal}
-.step .txt{padding:20px 14px 12px}
-.step h3{font:500 21px/1.15 var(--bf);color:#f1ede5}.step h3 span{color:var(--orange);margin-right:8px}
-.step p{margin:8px 0 0;color:#8a8783;font-size:15px;line-height:1.45}
-.prompt{width:88%;background:#0f0d0c;border:1px solid #2d2826;border-radius:16px;padding:18px 18px 14px;box-shadow:0 30px 60px -20px #000}
-.prompt div{min-height:88px;color:#e8e4df;font-size:14px}
-.prompt div::after{content:"";display:inline-block;width:2px;height:1em;background:var(--orange);margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.prompt footer{display:flex;justify-content:space-between;align-items:center;color:#6f6a66;font-size:12px}
-.prompt footer span:last-child{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#0f0f0f;display:grid;place-items:center;font-size:16px}
-.vars{display:flex;gap:14px;align-items:flex-end}
-.step .bgv{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(14px) brightness(.45)}
-.step .prompt,.step .tag{position:relative;z-index:1}.step .tag{position:absolute}
-.vars video{width:clamp(64px,6.5vw,88px);aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 20px 40px -10px #000}
-.vars video:nth-child(2){transform:translateY(-18px)}
-.code{width:90%;background:#0f0d0c;border:1px solid #2d2826;border-radius:14px;padding:14px;font:11.5px/1.6 ui-monospace,Menlo,monospace;color:#bdb6ae;overflow:hidden}
-.code em{font-style:normal;color:#e5c4a2}
-.code .ok{margin-top:12px;color:#7fc49a;font-family:var(--bf)}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.step .stage{height:220px}}
-</style>
-<section id="how">
-  <div class="wrap">
-    <span class="eyebrow">How it works</span>
-    <h2>Create your content together with the Flicks agent</h2>
-    <p class="sub">No storyboard, no video shoot, no separate edit for each variant.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="card"><div class="stage"><video class="bgv" src="assets/s1.mp4" muted playsinline loop autoplay preload="metadata"></video>
-          <span class="tag"><i>⚡</i>Flicks</span>
-          <div class="prompt"><div id="typed"></div><footer><span>Flicks agent</span><span>↑</span></footer></div>
-        </div>
-        <div class="txt"><h3><span>1</span>Tell your idea</h3><p>Prompt it, paste a product link or upload clips. The Flicks agent works out concepts for you.</p></div></div>
-      </div>
-      <div class="step">
-        <div class="card"><div class="stage">
-          <span class="tag"><i>⚡</i>Flicks</span>
-          <div class="vars"><video src="assets/s1.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Variant one"></video><video src="assets/s2.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Variant two"></video><video src="assets/s3.mp4" muted playsinline loop autoplay preload="metadata" aria-label="Variant three"></video></div>
-        </div>
-        <div class="txt"><h3><span>2</span>Generate variants in one click</h3><p>Say what should change. Every variant is generated together, with the same motion and camera.</p></div></div>
-      </div>
-      <div class="step">
-        <div class="card"><div class="stage">
-          <span class="tag"><i>⚡</i>Flicks</span>
-          <div class="code">&lt;!doctype html&gt;<br>&lt;meta name=<em>ad.orientation</em> content=portrait,landscape&gt;<br>&lt;script&gt;var clickTag="<em>${CLICK_URL}</em>";&lt;/script&gt;<br>&lt;script src=<em>…/ad.js</em>&gt;&lt;/script&gt;<div class="ok">✓ One tag. All variants inside.</div></div>
-        </div>
-        <div class="txt"><h3><span>3</span>Export and run</h3><p>One HTML tag for your DSP, or the Flam SDK for your site. All variants inside.</p></div></div>
-      </div>
-    </div>
-    <p class="swipe">Swipe to see all 3 steps →</p>
-    <p style="text-align:center;margin-top:28px"><button class="cta glow" data-demo="how">Book a demo ↗</button></p>
-  </div>
-</section>
-
 <!-- SPEED -->
 <style>
 .speed{border-top:1px solid var(--line);margin-top:76px;padding-top:64px}
@@ -291,14 +228,35 @@ section{padding:76px 0 0}
 </style>
 <section class="speed">
   <div class="wrap">
-    <h2>Built for speed.<br>Designed for performance.</h2>
-    <p class="sub">Your interactive content can run everywhere now.</p>
+    <h2>Under the hood</h2>
     <div class="feat" id="feat">
       <div class="ft"><h3>Instant switching</h3><p>Switching between variants takes under 5ms.</p></div>
-      <div class="ft"><h3>Flexible interactions</h3><p>Tap, swipe and explore. Swap the product, person or scene inside one creative.</p></div>
+      <div class="ft"><h3>One tag or the SDK</h3><p>One HTML tag for your DSP (VAST 4.2), or the Flam SDK for your site.</p></div>
       <div class="ft"><h3>AI-native compression</h3><p>Up to 10x lighter ads, even with just 3 variants, packed into one Flick.</p></div>
       <div class="ft"><h3>No bandwidth hogging</h3><p>Publisher pages stay fast and the content always loads.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- WHAT HAPPENS NEXT -->
+<style>
+.next{border-top:1px solid var(--line);margin-top:76px;padding-top:64px}
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:n}
+.nx div{background:#131313;border:1px solid #2a2726;border-radius:20px;padding:26px 24px}
+.nx div::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#2a170c;color:#f6c39a;font:600 15px var(--bf);margin-bottom:18px}
+.nx h3{font:500 20px/1.2 var(--bf);color:#f1ede5}
+.nx p{margin:8px 0 0;font-size:15px;line-height:1.45;color:#b5b0aa}
+@media(max-width:760px){.next{margin-top:56px;padding-top:48px}.nx{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:24px}.nx div{padding:18px;display:grid;grid-template-columns:34px 1fr;column-gap:14px}.nx div::before{margin:0;grid-row:span 2}.nx h3{font-size:17px}.nx p{margin-top:4px;font-size:14px}}
+</style>
+<section class="next">
+  <div class="wrap">
+    <h2>What happens next</h2>
+    <div class="nx">
+      <div><h3>Pick a time</h3><p>Choose a 30-minute slot that suits you.</p></div>
+      <div><h3>See Flicks for your category</h3><p>We walk you through Flicks for brands like yours and the data behind them.</p></div>
+      <div><h3>Get your first Flick</h3><p>We turn one of your current ads into a Flick, free.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:28px"><button class="cta glow" data-demo="next">Book a demo ↗</button></p>
   </div>
 </section>
 
@@ -316,7 +274,6 @@ section{padding:76px 0 0}
 <section id="faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
-    <p class="sub">Get to know Flicks, from creation to analytics.</p>
     <div class="list">
       <details><summary>What is Flicks?</summary><p>Flicks are zero latency interactive videos. One Flick holds several versions of the same shot, and a tap switches the product, the person or the scene without the video stopping. Because the video itself changes, the switch is instant and picks up at the same moment.</p></details>
       <details><summary>How quickly can I create a Flick?</summary><p>In minutes. Describe what you want, paste a product link or upload your own clips, and the Flicks agent generates every variant together. You do not need a shoot or a separate edit for each version.</p></details>
@@ -426,14 +383,6 @@ h2,.final h2,.live h3{text-wrap:balance}
   .uc-side .end{padding:16px 14px 14px}
   .uc-side .end small{font-size:13px;margin-bottom:10px}
   .uc-side .cta{min-height:52px}
-  /* how it works: swipe carousel */
-  .steps{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:28px -20px 0;padding:0 20px 6px;scrollbar-width:none}
-  .steps::-webkit-scrollbar{display:none}
-  .step{flex:0 0 82%;scroll-snap-align:center}
-  .step .stage{height:200px}
-  .step h3{font-size:19px}.step p{font-size:14px}
-  .swipe{display:block;text-align:center;color:#6f6c69;font-size:12px;margin-top:10px}
-  #how::before{top:120px;height:420px}
   /* speed: 2x2 compact, no size jump */
   .speed{margin-top:56px;padding-top:48px}
   .feat{gap:10px;margin-top:24px}
@@ -452,8 +401,6 @@ h2,.final h2,.live h3{text-wrap:balance}
   /* sticky bar room */
   footer.f .fcta{display:none}
 }
-.swipe{display:none}
-@media(max-width:760px){.swipe{display:block}}
 </style>
 <!-- DEMO MODAL -->
 <style>
@@ -487,7 +434,7 @@ dialog::backdrop{background:#000000b3;backdrop-filter:blur(6px)}
       <p>30 minutes with the Flam team. Tell us who you are, then pick a time that suits you.</p>
       <form id="demoForm" novalidate>
         <label>Full name<input id="fName" name="name" autocomplete="name" required></label>
-        <label>Work email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
+        <label>Company email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
         <label>Company<input id="fCompany" name="company" autocomplete="organization" required></label>
         <label>Role<select id="fRole" name="role"><option value="">Select</option><option>Brand or marketing</option><option>Agency</option><option>Media or publisher</option><option>Ad tech or platform</option><option>Other</option></select></label>
         <p class="err" id="fErr" role="alert"></p>
@@ -574,12 +521,6 @@ document.getElementById('logoRow').innerHTML = row + row;
 
 /* Speed cards */
 
-/* Typed prompt */
-const typed = document.getElementById('typed');
-const PROMPTS = ['A runner mid-stride at sunset. Same shot in three shoe colourways: white, magenta, lime.','Our new SUV on a coastal road. Let viewers switch between city, mountain and beach.'];
-let pi = 0, ci = 0;
-(function tick(){ const s = PROMPTS[pi]; typed.textContent = s.slice(0, ci); ci++; if (ci > s.length + 40) { ci = 0; pi = (pi+1) % PROMPTS.length; } setTimeout(tick, ci > s.length ? 60 : 38); })();
-
 /* Play videos only while on screen */
 const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(()=>{}); else v.pause(); }), {rootMargin:'200px'});
 const watch = () => document.querySelectorAll('video').forEach(v => io.observe(v));
@@ -598,7 +539,7 @@ document.addEventListener('click', e => {
 });
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
-const FREE = /@(gmail|yahoo|hotmail|outlook|icloud|aol|proton|protonmail|live|msn)\./i;
+const FREE = /@(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|yandex|zoho|tutanota|hey|fastmail|qq|163|126|rediffmail)\./i;
 form.addEventListener('submit', e => {
   e.preventDefault();
   const name = document.getElementById('fName').value.trim();
@@ -606,7 +547,7 @@ form.addEventListener('submit', e => {
   const company = document.getElementById('fCompany').value.trim();
   if (!name || !company) { err.textContent = 'Please add your name and company.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email.'; return; }
-  if (FREE.test(email) && !form.dataset.warned) { form.dataset.warned = 1; err.textContent = 'A work email helps us prepare examples for your brand. Press again to continue with this one.'; return; }
+  if (FREE.test(email)) { err.textContent = 'Please use your company email.'; return; }
   err.textContent = '';
   const p = new URLSearchParams({ name, email, hide_gdpr_banner: '1', background_color: '121212', text_color: 'fafaf9', primary_color: 'e46b1f' });
   /* pass ad campaign UTMs through to Calendly for attribution */
