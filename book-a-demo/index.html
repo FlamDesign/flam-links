@@ -11,8 +11,9 @@
 <style>
 :root{color-scheme:dark;--bg:#0f0f0f;--card:#141414;--line:#272727;--ink:#fafaf9;--ink2:#a9a6a2;--ink3:#797673;--gold:#ccb580;--orange:#e46b1f;--hf:'Arimo',Helvetica,Arial,sans-serif;--bf:'Golos Text',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -32,21 +33,21 @@ section{padding:76px 0 0}
 </head>
 <body>
 
-<!-- NAV -->
+<!-- NAV: floating pill, fixed, as on flicks.flamapp.ai -->
 <style>
-.nav{position:sticky;top:0;z-index:40;background:#0f0f0fd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;height:72px;max-width:1300px}
-.nav img{width:70px;height:auto}
-.nav .cta{min-height:42px;font-size:15px;padding:0 20px}
+.nav{position:fixed;z-index:40;top:26px;left:50%;transform:translateX(-50%);width:min(944px,calc(100% - 32px));height:56px;padding:0 10px 0 18px;display:flex;align-items:center;justify-content:space-between;border-radius:999px;background:#171615b8;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px #ffffff1f,0 12px 32px -16px #000000cc}
+.nav img{height:30px;width:auto;display:block}
+.nav .cta{min-height:38px;padding:0 18px;font-size:14px;font-weight:600}
+@media(max-width:760px){.nav{top:14px;width:calc(100% - 24px);height:52px;padding:0 8px 0 14px}.nav img{height:28px}}
 </style>
-<header class="nav"><div class="wrap">
-  <img src="assets/flam-logo.svg" alt="Flam" width="70" height="23">
+<header class="nav">
+  <img src="assets/flicks-logo.svg" alt="Flicks by Flam" width="89" height="30">
   <button class="cta" data-demo="nav">Book a demo</button>
-</div></header>
+</header>
 
 <!-- HERO -->
 <style>
-.hero{position:relative;min-height:min(600px,72vh);display:flex;align-items:center;overflow:hidden;padding:40px 0 48px}
+.hero{position:relative;min-height:min(700px,86vh);display:flex;align-items:center;overflow:hidden;padding:120px 0 48px}
 .hero-media{position:absolute;inset:0 0 0 auto;width:min(1180px,82%)}
 .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .12s}
 .hero-media video.on{opacity:1}
@@ -63,7 +64,6 @@ section{padding:76px 0 0}
 .rail button[aria-pressed=true]{border-color:var(--gold);transform:scale(1.04)}
 .rail button[aria-pressed=true] img{opacity:1}
 .rail span{font:500 11px/1.4 var(--bf);color:#ebebeb}
-@media(max-width:820px){.hero{min-height:0;padding:0 0 64px;flex-direction:column}.hero-media{position:relative;width:100%;aspect-ratio:16/10}.hero-media::after{background:linear-gradient(0deg,var(--bg) 2%,#0f0f0f00 40%)}.hero .wrap{flex-direction:column;align-items:stretch}.rail{position:absolute;top:-170px;right:16px;width:auto;flex-direction:row;padding:8px;gap:8px}.rail button{width:56px;height:56px;border-radius:12px}.rail span{display:none}}
 </style>
 <section class="hero" aria-label="Flicks">
   <div class="hero-media" id="heroMedia">
@@ -214,8 +214,8 @@ section{padding:76px 0 0}
 
 <!-- HOW IT WORKS -->
 <style>
-#how{position:relative}
-#how::before{content:"";position:absolute;left:-5%;right:-5%;top:160px;height:520px;background:radial-gradient(50% 50% at 50% 50%,#cd632d55,transparent 70%);filter:blur(40px);pointer-events:none}
+#how{position:relative;overflow:hidden}
+#how::before{content:"";position:absolute;left:0;right:0;top:160px;height:520px;background:radial-gradient(50% 50% at 50% 50%,#cd632d55,transparent 70%);filter:blur(40px);pointer-events:none}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;position:relative}
 .step{display:block}
 .step .card{background:#0e0b0b;border:1px solid #252221;border-radius:24px;padding:10px}
@@ -355,8 +355,6 @@ footer.f .mark{display:block;width:100%;height:auto;-webkit-mask:linear-gradient
 footer.f .legal{display:flex;justify-content:space-between;margin-top:24px;font-size:13px;color:#ffffffcc}
 footer.f .legal p{margin:0}
 @media(max-width:760px){footer.f .fw{padding:0 20px;align-items:flex-start}footer.f .fcta{text-align:left}footer.f .legal{flex-direction:column;gap:6px}footer.f .end{padding:0 20px}footer.f{padding-bottom:96px}}
-.mbar{display:none}
-@media(max-width:760px){.mbar{display:flex;position:fixed;z-index:39;left:12px;right:12px;bottom:12px;transform:translateY(140%);transition:transform .3s}.mbar.show{transform:none}.mbar .cta{flex:1;justify-content:center;min-height:52px;box-shadow:0 10px 30px #000}}
 </style>
 <footer class="f">
   <div class="fw">
@@ -376,7 +374,6 @@ footer.f .legal p{margin:0}
     <div class="legal"><p>© 2026 Flam · San Francisco</p><p><a href="https://flamapp.ai/legal/terms" target="_blank" rel="noopener">Terms</a> · <a href="https://flamapp.ai/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a></p></div>
   </div>
 </footer>
-<div class="mbar" id="mbar"><button class="cta" data-demo="mobile-bar">Book a demo</button></div>
 
 
 <!-- MOBILE FIRST: phone layout for ad traffic -->
@@ -388,7 +385,7 @@ h2,.final h2,.live h3{text-wrap:balance}
   .sub{font-size:15px;margin-top:10px}
   .eyebrow{font-size:12px;margin-bottom:8px}
   /* hero: full-screen video, copy and CTA at the bottom, rail top right */
-  .hero{min-height:min(calc(100svh - 72px),760px);padding:0;display:block}
+  .hero{min-height:min(100svh,820px);padding:0;display:block}
   .hero-media{position:absolute;inset:0;width:100%;aspect-ratio:auto}
   .hero-media::after{background:linear-gradient(0deg,var(--bg) 0%,#0f0f0fe6 30%,#0f0f0f66 55%,#0f0f0f00 75%)}
   .hero .wrap{position:static;display:block;padding:0}
@@ -397,7 +394,7 @@ h2,.final h2,.live h3{text-wrap:balance}
   .hero p{font-size:16px;line-height:1.45;margin:14px 0 22px;color:#d6d3d1}
   .hero .cta{width:100%;justify-content:center;min-height:54px;font-size:17px}
   .hero .note{display:none}
-  .rail{position:absolute;top:14px;right:14px;flex-direction:row;width:auto;padding:6px;gap:6px;border-radius:16px;background:#0f0f0f80}
+  .rail{position:absolute;top:80px;right:14px;flex-direction:row;width:auto;padding:6px;gap:6px;border-radius:16px;background:#0f0f0f80}
   .rail button{width:52px;height:52px;border-radius:11px}
   .rail span{display:none}
   /* stats */
@@ -449,7 +446,6 @@ h2,.final h2,.live h3{text-wrap:balance}
   .final .cta{min-height:54px;padding:0 32px}
   .final p{font-size:15px;margin:14px 20px 24px}
   /* sticky bar room */
-  footer.f{padding-bottom:100px}
   footer.f .fcta{display:none}
 }
 .swipe{display:none}
@@ -590,13 +586,6 @@ const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; 
 const watch = () => document.querySelectorAll('video').forEach(v => io.observe(v));
 watch(); new MutationObserver(watch).observe(document.getElementById('ucMain'), {childList:true});
 
-/* Mobile sticky bar */
-const mbar = document.getElementById('mbar');
-const heroCta = document.querySelector('.hero .cta');
-let heroGone = false, finalIn = false;
-const upd = () => mbar.classList.toggle('show', heroGone && !finalIn);
-new IntersectionObserver(([e]) => { heroGone = !e.isIntersecting && e.boundingClientRect.top < 0; upd(); }).observe(heroCta);
-new IntersectionObserver(es => { finalIn = es.some(e => e.isIntersecting); upd(); }).observe(document.querySelector('.final'));
 
 /* Demo modal */
 const dlg = document.getElementById('demo'), form = document.getElementById('demoForm'), err = document.getElementById('fErr');
