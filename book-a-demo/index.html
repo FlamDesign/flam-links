@@ -24,8 +24,8 @@ h2{font:400 clamp(32px,4.2vw,48px)/1.05 var(--hf);text-align:center;letter-spaci
 section{padding:76px 0 0}
 .cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:#0f0f0f;font:500 16px/1 var(--bf);border:0;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s}
 .cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px #e46b1f99}
-.cta.glow{background:#0f0f0f;color:#ebebeb;border:1px solid var(--gold);position:relative;isolation:isolate}
-.cta.glow::before{content:"";position:absolute;inset:4px -2px -6px;z-index:-1;border-radius:99px;background:linear-gradient(90deg,#ccb580,#e46b1f,#f57300);filter:blur(10px);opacity:.6}
+.cta.glow{background:#0f0f0f;color:#ebebeb;border:1px solid var(--gold);box-shadow:0 6px 22px -6px #e46b1fb3,0 0 18px -4px #ccb58066}
+.cta.glow:hover{box-shadow:0 8px 30px -4px #e46b1fcc,0 0 22px -2px #ccb58080}
 .cta:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -327,7 +327,7 @@ section{padding:76px 0 0}
 
 <!-- FINAL CTA -->
 <style>
-.final{position:relative;margin-top:56px;padding:56px 0 8px;text-align:center;overflow:hidden}
+.final{position:relative;margin-top:56px;padding:56px 0 24px;text-align:center}
 .final h2{font:400 clamp(40px,5vw,62px)/1.02 var(--bf);letter-spacing:-1.2px;max-width:760px;margin:0 auto;background:linear-gradient(90deg,#ccb580,#fafaf9 34%,#6b6865 106%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .final p{color:var(--ink2);margin:20px auto 34px;max-width:480px;font-size:17px}
 </style>
