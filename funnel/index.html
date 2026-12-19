@@ -19,8 +19,10 @@ header{padding:22px 0 14px}
 h1{font-family:Arimo,sans-serif;font-weight:400;font-size:clamp(28px,7vw,46px);line-height:1.05;letter-spacing:-.4px;margin-top:16px}
 .sub{margin-top:10px;font-size:15px;line-height:1.45;color:#b5b0aa;max-width:620px}
 .bar{position:sticky;top:0;z-index:5;background:#0f0f0fee;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 0;border-bottom:1px solid #1d1b1a}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#1a1918;width:max-content}
-.tab{border:0;background:none;min-height:40px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;color:#a8a29e}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#1a1918;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none}
+.tab{border:0;background:none;min-height:40px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:600;color:#a8a29e}
 .tab[aria-selected=true]{background:#fafaf9;color:#0f0f0f}
 .who{margin-top:16px;font-size:14px;color:#8a8580}
 .chips{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
@@ -47,9 +49,16 @@ h3{margin-top:34px;font-size:13px;font-weight:600;letter-spacing:.8px;color:#8a8
 .kc h3{margin:0 0 10px;font-size:16px;font-weight:600;color:#fafaf9;letter-spacing:0;text-transform:none}
 .kc p{font-size:14px;line-height:1.45;color:#b5b0aa;margin-top:6px}
 .kc b{color:#fafaf9;font-weight:600}
+.mrow{margin-top:14px;padding:16px;border-radius:14px;background:#141414;border:1px solid #2a2726}
+.mk{font-size:11px;font-weight:600;letter-spacing:.8px;color:#8a8580;text-transform:uppercase}
+.mcells{display:grid;gap:10px;margin-top:10px}
+.mc span{display:block;font-size:12px;color:#ccb580;font-weight:600}
+.mc p{margin-top:3px;font-size:15px;line-height:1.45;color:#fafaf9}
+.mpage{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.45;color:#fafaf9}
 footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px}
 .cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#0f0f0f;border:1px solid #ccb580;box-shadow:0 6px 22px -6px #e46b1fb3;color:#fafaf9;text-decoration:none;font-size:15px;font-weight:500}
 @media (min-width:1000px){
+ .mcells{grid-template-columns:repeat(3,1fr);gap:22px}
  .know{grid-template-columns:1fr 1fr}
  .track{overflow:visible;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
  .slide{width:auto}
@@ -66,7 +75,7 @@ footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-
 <h1>Flicks mobile funnels: Google, LinkedIn, Meta</h1>
 </header>
 </div>
-<div class="bar"><div class="wrap"><div class="tabs" role="tablist"><button class="tab" role="tab" data-s="google" aria-selected="true">Google Search</button><button class="tab" role="tab" data-s="linkedin" aria-selected="false">LinkedIn</button><button class="tab" role="tab" data-s="meta" aria-selected="false">Meta</button></div></div></div>
+<div class="bar"><div class="wrap"><div class="tabs" role="tablist"><button class="tab" role="tab" data-s="google" aria-selected="true">Google</button><button class="tab" role="tab" data-s="linkedin" aria-selected="false">LinkedIn</button><button class="tab" role="tab" data-s="meta" aria-selected="false">Meta</button><button class="tab" role="tab" data-s="messaging" aria-selected="false">Messaging</button></div></div></div>
 <main class="wrap"><section class="stream" data-s="google" >
 <div class="chips"><button class="chip" data-j="0">1 Ad</button><button class="chip" data-j="1">2 Landing</button><button class="chip" data-j="2">3 HubSpot</button></div>
 <div class="track"><article class="slide" id="google-1" data-i="0">
@@ -355,7 +364,7 @@ footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Full name
         <input type="text" value="Jordan Lee" autocomplete="name" style="min-height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
       </label>
-      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Work email
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Company email
         <input type="email" value="jordan@stridelabs.com" autocomplete="email" style="min-height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid #2e2b29; background: #0b0b0b; color: #fafaf9; font-size: 16px">
       </label>
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #cbc8c4">Product link
@@ -405,7 +414,7 @@ footer{margin:36px 0 calc(30px + env(safe-area-inset-bottom));display:flex;flex-
 </div></div></div>
 </article></div>
 
-</section><section class="know"><div class="kc"><h3>What each platform tells the landing page</h3><p><b>Google:</b> The keyword and campaign that was clicked.</p><p><b>Meta:</b> The campaign, ad set and ad that was clicked.</p><p><b>LinkedIn ads:</b> The campaign and ad that was clicked. Not on Thought Leader ads.</p><p><b>LinkedIn InMails sent one by one:</b> We know who we wrote to, so each link can carry their company.</p><p><b>Never passed:</b> the visitor's name, email or company.</p></div><div class="kc"><h3>What we need so the page matches the ad</h3><p><b>Page versions:</b> A few headline and Flick pairs: footwear, beauty, agency, plus a default.</p><p><b>A tag on every ad link:</b> Set once per campaign, pointing to the matching version.</p><p><b>The page reads the tag:</b> Opens that version. No tag, or an unknown one, opens the default.</p></div></section>
+</section><section class="stream" data-s="messaging" hidden><div class="mrow"><p class="mk">Ad</p><div class="mcells"><div class="mc"><span>Google Search</span><p>"Interactive shoppable video ads, built from your existing video."</p></div><div class="mc"><span>LinkedIn</span><p>Feed ad: "Same budget, same slot. One ad gets scrolled past, the other gets explored." InMail: "Send me one client product and I'll bring it as a Flick to a 30-minute call."</p></div><div class="mc"><span>Meta</span><p>Carousel: "Your product page still makes shoppers read." Retarget: "This ad would be better if you could tap it."</p></div></div></div><div class="mrow"><p class="mk">Hero</p><div class="mcells"><div class="mc"><span>Google Search</span><p>Ads your buyers can switch.</p></div><div class="mc"><span>LinkedIn</span><p>Ads your buyers can switch.</p></div><div class="mc"><span>Meta</span><p>Ads your buyers can switch.</p></div></div></div><div class="mrow"><p class="mk">Subtitle</p><div class="mcells"><div class="mc"><span>Google Search</span><p>One tap changes the product, the person or the scene while the video keeps playing. We build your first Flick free.</p></div><div class="mc"><span>LinkedIn</span><p>One tap changes the product, the person or the scene while the video keeps playing. We build your first Flick free.</p></div><div class="mc"><span>Meta</span><p>One tap changes the product, the person or the scene while the video keeps playing. Send one product link and we build your first Flick free.</p></div></div></div><div class="mrow"><p class="mk">CTA</p><div class="mcells"><div class="mc"><span>Google Search</span><p>Book a demo</p></div><div class="mc"><span>LinkedIn</span><p>Book a demo. In the InMail: Pick a time</p></div><div class="mc"><span>Meta</span><p>Get my free Flick. Then, by email: Book a pilot call</p></div></div></div><div class="mrow"><p class="mk">Post click</p><div class="mcells"><div class="mc"><span>Google Search</span><p>HubSpot: date and time, then name and company email. Free email addresses can't book.</p></div><div class="mc"><span>LinkedIn</span><p>HubSpot: date and time, then name and company email. Free email addresses can't book.</p></div><div class="mc"><span>Meta</span><p>Form: name, company email, product link. Flick sent by email, then HubSpot for the pilot call.</p></div></div></div><div class="mrow"><p class="mk">Page, top to bottom</p><ol class="mpage"><li>Hero: headline, subtitle, Book a demo, live Flick</li><li>Proof: 4x ROAS, 3x watch time, under 5ms switch, 20% interaction, 150+ enterprises</li><li>One ad, every option: variants in one ad, preference data on every tap, retargeting by chosen variant</li><li>Use cases: swap the product, swap the person</li><li>Under the hood: under 5ms switching, one tag (VAST 4.2) or the Flam SDK, 10x lighter</li><li>What happens next: pick a time, see Flicks for your category, get your first Flick free</li><li>FAQ, then "Your first Flick is on us"</li></ol></div></section><section class="know"><div class="kc"><h3>What each platform tells the landing page</h3><p><b>Google:</b> The keyword and campaign that was clicked.</p><p><b>Meta:</b> The campaign, ad set and ad that was clicked.</p><p><b>LinkedIn ads:</b> The campaign and ad that was clicked. Not on Thought Leader ads.</p><p><b>LinkedIn InMails sent one by one:</b> We know who we wrote to, so each link can carry their company.</p><p><b>Never passed:</b> the visitor's name, email or company.</p></div><div class="kc"><h3>What we need so the page matches the ad</h3><p><b>Page versions:</b> A few headline and Flick pairs: footwear, beauty, agency, plus a default.</p><p><b>A tag on every ad link:</b> Set once per campaign, pointing to the matching version.</p><p><b>The page reads the tag:</b> Opens that version. No tag, or an unknown one, opens the default.</p></div></section>
 <footer><a class="cta" href="../book-a-demo/">Open the live landing page ↗</a></footer>
 </main>
 <script>
@@ -430,7 +439,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a
 });
 const io=new IntersectionObserver(es=>es.forEach(en=>{const vs=$$('video',en.target);vs.forEach(v=>{if(en.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()})}),{threshold:.35});
 function vis(){$$('.phone').forEach(p=>{io.unobserve(p);if(!p.closest('.stream').hidden)io.observe(p);else $$('video',p).forEach(v=>v.pause())})}
-const h=location.hash.slice(1);if(['linkedin','meta'].includes(h))show(h);else vis();
+const h=location.hash.slice(1);if(['linkedin','meta','messaging'].includes(h))show(h);else vis();
 })();
 </script>
 </body></html>
